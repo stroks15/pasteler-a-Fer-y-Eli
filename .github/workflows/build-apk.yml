@@ -33,7 +33,7 @@ jobs:
         run: |
           if [ ! -f www/index.html ] && [ -f index.html ]; then
             mkdir -p www
-            cp index.html styles.css game.js logo.js www/
+            cp index.html styles.css game.js logo.js liam.js www/
           fi
           test -f www/index.html
 
@@ -45,6 +45,43 @@ jobs:
           if [ ! -d android ]; then
             npx cap add android
           fi
+
+      - name: Poner el icono de Fer y Eli (1ª imagen)
+        run: |
+          pip install --quiet pillow
+          python3 - <<'PY'
+          import base64, io, pathlib
+          from PIL import Image, ImageDraw
+          fuente = pathlib.Path("icono.b64")
+          if not fuente.exists():
+              print("Sin icono.b64: se conserva el icono por defecto")
+              raise SystemExit(0)
+          icono = Image.open(io.BytesIO(base64.b64decode(fuente.read_text()))).convert("RGB")
+          res = pathlib.Path("android/app/src/main/res")
+          for carpeta, lado in [("mipmap-mdpi",48),("mipmap-hdpi",72),("mipmap-xhdpi",96),
+                                ("mipmap-xxhdpi",144),("mipmap-xxxhdpi",192)]:
+              destino = res / carpeta; destino.mkdir(parents=True, exist_ok=True)
+              icono.resize((lado,lado), Image.LANCZOS).save(destino/"ic_launcher.png")
+              redondo = Image.new("RGBA",(lado,lado),(0,0,0,0))
+              mascara = Image.new("L",(lado,lado),0)
+              ImageDraw.Draw(mascara).ellipse((0,0,lado,lado),fill=255)
+              redondo.paste(icono.resize((lado,lado),Image.LANCZOS),(0,0),mascara)
+              redondo.save(destino/"ic_launcher_round.png")
+          for carpeta, lado in [("mipmap-mdpi",108),("mipmap-hdpi",162),("mipmap-xhdpi",216),
+                                ("mipmap-xxhdpi",324),("mipmap-xxxhdpi",432)]:
+              destino = res / carpeta; destino.mkdir(parents=True, exist_ok=True)
+              frente = Image.new("RGBA",(lado,lado),(0,0,0,0))
+              interior = int(lado*0.72)
+              frente.paste(icono.resize((interior,interior),Image.LANCZOS),
+                           ((lado-interior)//2,(lado-interior)//2))
+              frente.save(destino/"ic_launcher_foreground.png")
+          for xml in res.rglob("ic_launcher_background.xml"):
+              texto = xml.read_text(encoding="utf-8")
+              import re
+              texto = re.sub(r"#[0-9A-Fa-f]{6,8}", "#F7A8C4", texto)
+              xml.write_text(texto, encoding="utf-8")
+          print("Icono de Fer y Eli generado en todas las densidades")
+          PY
 
       - name: Bloquear la orientación horizontal en el manifiesto
         run: |
