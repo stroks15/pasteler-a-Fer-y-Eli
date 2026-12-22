@@ -450,9 +450,23 @@ function detenerTemporizadores() {
   if (Pasteleria.timer) { clearInterval(Pasteleria.timer); Pasteleria.timer = null; }
   if (Memorama.timer) { clearInterval(Memorama.timer); Memorama.timer = null; }
 }
+var ANCHO_ESCENA = 1280;
+function factorX() { return ANCHO_ESCENA / 1280; }
 function ajustarEscala() {
-  var escala = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
-  $("#escenario").style.transform = "scale(" + escala + ")";
+  var marco = $("#marco");
+  var estilo = getComputedStyle(marco);
+  var ancho = marco.clientWidth - parseFloat(estilo.paddingLeft) - parseFloat(estilo.paddingRight);
+  var alto = marco.clientHeight - parseFloat(estilo.paddingTop) - parseFloat(estilo.paddingBottom);
+  /* Pantalla completa sin barras ni deformar: la altura de diseño es 720 y
+     el ancho de diseño sigue la proporción real de la pantalla. */
+  ANCHO_ESCENA = Math.max(1024, Math.min(1680, Math.round(720 * ancho / alto)));
+  var escenario = $("#escenario");
+  escenario.style.width = ANCHO_ESCENA + "px";
+  escenario.style.setProperty("--fx", factorX());
+  var escala = Math.min(ancho / ANCHO_ESCENA, alto / 720);
+  escenario.style.transform = "scale(" + escala + ")";
+  if (typeof Memorama !== "undefined" && Memorama.cartas && Memorama.cartas.length &&
+      pantallaActual === "memorama") Memorama.pintar();
 }
 function pintarSonido() {
   var icono = AudioJuego.estaSilenciado() ? "✕" : "♪";
@@ -574,9 +588,9 @@ var Pasteleria = {
     $("#pas-liam").classList.add("oculto");
     $("#pas-dialogo-liam").classList.add("oculto");
     this.estacion = 0;
-    pastelEl.style.transition = "none"; pastelEl.style.left = "270px"; pastelEl.style.bottom = "46px";
+    pastelEl.style.transition = "none"; pastelEl.style.left = (270 * factorX()) + "px"; pastelEl.style.bottom = "46px";
     void pastelEl.offsetWidth;
-    pastelEl.style.transition = ""; pastelEl.style.left = this.estaciones()[0].x + "px";
+    pastelEl.style.transition = ""; pastelEl.style.left = (this.estaciones()[0].x * factorX()) + "px";
     AudioJuego.cinta();
     this.pintarTodo();
     if (this.timer) clearInterval(this.timer);
@@ -654,7 +668,7 @@ var Pasteleria = {
     var lista = this.estaciones();
     this.estacion = Math.max(0, Math.min(this.estacion, lista.length - 1));
     var est = lista[this.estacion];
-    $("#pas-pastel").style.left = est.x + "px";
+    $("#pas-pastel").style.left = (est.x * factorX()) + "px";
     $("#pas-estacion").textContent = "Estación: " + est.nombre + " (" + (this.estacion + 1) + " de " + lista.length + ")" +
       (est.id === "empaque" ? " · flecha derecha entrega" : "");
     $$("#pas-paneles .panel").forEach(function (panel) {
@@ -707,7 +721,7 @@ var Pasteleria = {
     AudioJuego.dispensador();
     var disp = document.querySelector('[data-disp="' + dispId + '"]');
     var zona = $("#pas-zona-cinta").getBoundingClientRect();
-    var escala = zona.width / 1280;
+    var escala = zona.width / ANCHO_ESCENA;
     var dRect = disp.getBoundingClientRect();
     var x = (dRect.left + dRect.width / 2 - zona.left) / escala;
     var chorro = $("#pas-chorro");
@@ -743,7 +757,7 @@ var Pasteleria = {
       this.mensaje("¡Pedido perfecto! +" + ganados + " ⭐" + extra, "bien");
       var cel = $("#pas-celebracion");
       cel.textContent = "✨ 🎉 ✨"; cel.classList.remove("visible"); void cel.offsetWidth; cel.classList.add("visible");
-      $("#pas-pastel").style.left = "1062px";
+      $("#pas-pastel").style.left = (1062 * factorX()) + "px";
       setTimeout(function () { self.nuevoPedido(); }, 1250);
     } else {
       this.entregando = true;
@@ -776,7 +790,7 @@ var Pasteleria = {
     setTimeout(function () { liam.classList.remove("entrando"); liam.classList.add("tirando"); }, 450);
     var pastelEl = $("#pas-pastel");
     setTimeout(function () {
-      pastelEl.style.left = "1188px"; pastelEl.style.bottom = "168px";
+      pastelEl.style.left = (ANCHO_ESCENA - 75) + "px"; pastelEl.style.bottom = "168px";
       pastelEl.classList.add("a-la-basura");
     }, 450);
   },
@@ -826,7 +840,7 @@ var Memorama = {
   pintar: function () {
     var cfg = NIVELES_MEMORAMA[this.nivel - 1];
     var tablero = $("#mem-tablero");
-    var ancho = Math.floor(880 / cfg.columnas) - 14;
+    var ancho = Math.floor((tablero.clientWidth || 880) / cfg.columnas) - 14;
     var alto = Math.floor(610 / cfg.filas) - 14;
     var lado = Math.min(ancho, alto);
     tablero.style.gridTemplateColumns = "repeat(" + cfg.columnas + ", " + lado + "px)";
@@ -1029,6 +1043,8 @@ function iniciarJuego() {
   Pasteleria.construir(); Memorama.construir(); Personaje.construir();
   pintarRecords(); ajustarEscala(); pintarSonido();
   window.addEventListener("resize", ajustarEscala);
+  window.addEventListener("orientationchange", ajustarEscala);
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", ajustarEscala);
   document.addEventListener("pointerdown", function () { AudioJuego.iniciar(); }, { once: false });
   $$("[data-ir]").forEach(function (btn) {
     btn.addEventListener("click", function () {

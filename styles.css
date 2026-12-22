@@ -607,3 +607,37 @@ body.oculta *{animation-play-state:paused!important}
 .panel-opciones.rejilla .opcion,.panel[data-panel="extras"] .opcion{min-height:60px}
 .panel-opciones.rejilla .op-icono{width:38px;height:34px}
 .panel-opciones.rejilla .op-icono svg{max-width:38px;max-height:34px}
+
+
+/* ===== v5: pantalla completa real, sin barras ni marco ===== */
+html,body{width:100dvw;height:100dvh;background:#f2b28c}
+#marco{position:fixed;inset:0;width:100dvw;height:100dvh;display:flex;align-items:center;justify-content:center;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background:linear-gradient(180deg,#f2b28c,#e58f66)}
+#escenario{border-radius:0;box-shadow:none}
+/* Menú: portada y piso cubren todo; botones flexibles */
+#logo-menu{height:76.2%}
+#menu-piso{height:24.8%}
+#menu-gancho{top:68%}
+#menu-botones{padding:0 3.2%}
+.btn-menu{flex:1 1 0;min-width:0;max-width:360px}
+.btn-pasteleria{flex:1.28 1 0;max-width:460px}
+.tarjeta-velo{width:min(640px,94%)}
+.tarjeta-ayuda{width:min(860px,96%)}
+#pas-demo{width:min(640px,92%)}
+/* Pastelería: posiciones horizontales proporcionales al ancho real (--fx) */
+#pas-dispensadores{left:calc(216px*var(--fx,1));right:calc(196px*var(--fx,1))}
+#pas-zona-cinta::after{left:calc(330px*var(--fx,1));width:calc(760px*var(--fx,1))}
+#pas-plataforma{right:calc(132px*var(--fx,1))}
+#pas-bote-wrap{right:calc(16px*var(--fx,1))}
+#pas-liam{right:calc(138px*var(--fx,1))}
+#pas-dialogo-liam{right:calc(348px*var(--fx,1));width:min(452px,46%)}
+#pas-celebracion{left:calc(1062px*var(--fx,1))}
+#pas-paneles{padding-left:calc(250px*var(--fx,1));padding-right:calc(190px*var(--fx,1))}
+#pas-pedal{margin-left:calc(120px*var(--fx,1))}
+#pas-ayuda{margin-right:calc(150px*var(--fx,1))}
+#pantalla-pasteleria .barra-superior .btn-sonido{margin-right:calc(196px*var(--fx,1))}
+/* Memorama y personaje aprovechan el ancho */
+#per-escenario{flex:1.05 1 0;width:auto;min-width:0}
+#per-panel{flex:1 1 0;min-width:0}
+.barra-superior{flex-wrap:nowrap;overflow:hidden}

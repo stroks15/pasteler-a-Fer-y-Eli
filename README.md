@@ -50,8 +50,13 @@ vuelve al menú.
 
 - HTML5 + Vanilla JS, sin dependencias de runtime (`www/`).
 - Empaquetado con **Capacitor 7** (`com.feryeli.purbleplace`).
-- Escenario 1280×720 con escalado *aspect-fit* (letterbox): no se deforma
-  en ningún teléfono. Orientación horizontal bloqueada.
+- **Pantalla completa real (v5)**: sin barras ni marco oscuro. La altura de
+  diseño es 720 y el ancho sigue la proporción real de la pantalla, así la
+  fábrica, la banda, los paneles y el piso ocupan todo el ancho (también en
+  20:9 y 21:9) sin deformar caras ni texto; respeta las zonas seguras del
+  notch. En Android el APK oculta las barras de estado y navegación con
+  modo inmersivo pegajoso (reaparecen al deslizar desde el borde) y la
+  orientación sigue bloqueada en horizontal.
 
 ## Descargar el APK
 
@@ -111,7 +116,7 @@ generación de video/guion con IA porque cuesta créditos y el juego
 no la necesita.
 
 De **awesome-gamedev-agent-skills** (skills ya auditadas en local):
-game-ui-ux (foco visible, modal con foco, letterbox), game-feel
+game-ui-ux (foco visible, modal con foco, pantalla completa), game-feel
 (pop del pastel, celebraciones, respeto a `prefers-reduced-motion`),
 audio-design (la música baja bajo campana/error, variación de tono),
 input-systems (Enter entrega, Esc vuelve, sin repetición de tecla),
