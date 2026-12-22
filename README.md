@@ -7,16 +7,29 @@ sintetizado con Web Audio API. Todo en español.
 
 ## Los tres minijuegos
 
-1. **La Pastelería** (el principal): cinta transportadora animada,
-   dispensadores que vierten, paneles metálicos con botones lavanda y
-   botones verdes grandes. Arma el pastel del pedido: forma
-   (corazón/círculo/cuadrado), masa (chocolate/vainilla/fresa), betún,
-   chispas y decoración (vela/corazón/trébol/carita).
-   - **Principiante**: forma, masa y betún · 90 s por pedido.
-   - **Intermedio**: + chispas · 75 s.
-   - **Avanzado**: + decoración · 60 s.
-   Puntuación con bono por tiempo y racha; al entregar mal se marcan los
-   paneles que hay que revisar.
+1. **La Pastelería** (el principal), con los mismos botones y funciones
+   del clásico de la captura de referencia: pared rosa con siluetas de
+   pasteles, dispensadores colgando, pantalla de pedido arriba a la
+   izquierda, banda gris segmentada, paneles azul claro metálicos con
+   botones amarillos y pedal verde con flechas y cable sobre piso de
+   ajedrez morado. El pastel avanza por estaciones con las flechas
+   (Molde → Masa → Relleno → Betún → Decoración → Empaque; en Empaque la
+   flecha derecha entrega y la izquierda regresa a corregir):
+   - **Forma**: círculo, cuadrado, corazón.
+   - **Masa**: chocolate, fresa, vainilla.
+   - **Relleno** entre capas: crema, mora, limón.
+   - **Betún**: chocolate, fresa, crema.
+   - **Decoración** 2×2: carita, dulces, corazón, trébol.
+   - **Chispas** (salero) y **vela**: botones de encender/apagar.
+   - **Principiante**: molde, masa y betún · 90 s por pedido.
+   - **Intermedio**: + relleno y chispas · 75 s.
+   - **Avanzado**: + decoración y vela · 60 s.
+   El pastel se ve por capas (masa, franja de relleno, betún
+   chorreando, chispas, decoración y vela). Puntuación con bono por
+   tiempo y racha; al entregar mal o acabarse el tiempo, **Liam el
+   pastelero tira el pastel al bote metálico** y se marcan los paneles
+   que hay que revisar. Al acertar, Liam celebra y el pastel va a la
+   caja. La primera vez hay una demo guiada de 3 pasos.
 2. **Memorama**: cartas con volteo animado, 4 niveles progresivos
    (6 a 15 parejas) y tres comodines por nivel: **Vistazo** (voltea todas
    2 s), **Reloj** (+20 s) y **Bufón** (mezcla las cartas sin emparejar).
@@ -24,7 +37,8 @@ sintetizado con Web Audio API. Todo en español.
    nariz, boca y sombrero. Tienes 6 intentos y cada uno dice cuántos de
    los 4 rasgos coinciden. Al ganar o perder se abre la cortina.
 
-Los récords de cada juego se guardan en el teléfono (`localStorage`).
+Los récords, la demo vista y el silencio se guardan en el teléfono en un
+JSON versionado con respaldo (`localStorage`), migrando los récords de la v1.
 El botón 🔊 silencia la música y los efectos. El botón atrás del teléfono
 vuelve al menú.
 
@@ -65,16 +79,41 @@ Enlaces directos para probar cada pantalla: `#pasteleria`, `#memorama`,
 ```
 www/
   index.html   pantallas: menú, pastelería, memorama, personaje
-  styles.css   estética Vista/Frutiger Aero (metal, lavanda, ajedrez)
+  styles.css   estética del clásico (pared rosa, paneles azules, pedal verde)
   game.js      lógica, arte SVG, audio sintetizado y navegación
-  logo.js      logo de Fer y Eli incrustado (data URI JPEG)
+  logo.js      portada madre e hija incrustada (data URI JPEG)
+  liam.js      Liam pastelero incrustado (data URI JPEG)
+icono.b64      icono de la app en base64 (lo decodifica Actions)
 tests/
   logica.test.js
 capacitor.config.json
 .github/workflows/build-apk.yml
 ```
 
-> Nota: el icono de la app Android es el predeterminado de Capacitor
-> (la carpeta `android/` se genera en Actions y no se versiona). Para
-> poner el icono cuadrado de Fer y Eli hay que generar los mipmaps y
-> versionar la carpeta `android/` o añadir un paso al workflow.
+> Icono: el workflow decodifica `icono.b64` (icono cuadrado de la
+> portada madre e hija) y genera los mipmaps de todas las densidades,
+> el icono redondo y el adaptable con fondo rosa, reemplazando el
+> predeterminado de Capacitor antes de compilar.
+
+## Ideas tomadas de kaloclip-skill y de gamedev-skills
+
+De **kaloclip-skill** (skill para videos publicitarios con API de pago;
+no se ejecutó su CLI ni se gastaron créditos/claves) se tomaron solo
+ideas gratuitas de presentación: gancho visual en los primeros
+segundos (portada madre e hija + «¡Toca un juego y a hornear!»),
+demo guiada de 3 pasos la primera vez y momentos de recompensa
+celebrados (Liam, corazones y campana al acertar). No se tomó la
+generación de video/guion con IA porque cuesta créditos y el juego
+no la necesita.
+
+De **awesome-gamedev-agent-skills** (skills ya auditadas en local):
+game-ui-ux (foco visible, modal con foco, letterbox), game-feel
+(pop del pastel, celebraciones, respeto a `prefers-reduced-motion`),
+audio-design (la música baja bajo campana/error, variación de tono),
+input-systems (Enter entrega, Esc vuelve, sin repetición de tecla),
+save-systems (guardado versionado con respaldo y migración),
+performance-optimization (animaciones pausadas con la pestaña oculta),
+level-design (enseñar antes de presionar: demo y dificultades
+progresivas) y web-game-playtest (playtest con clics reales y
+capturas). No aplican platformer ni physics-tuning: no hay saltos
+ni física de cuerpos en este juego.

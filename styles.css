@@ -292,3 +292,206 @@ button:active{transform:translateY(2px)}
 #per-opciones{display:flex;flex-direction:column;gap:10px}
 #per-acciones{display:flex;gap:16px;align-items:center;margin-top:auto}
 #per-adivinar{flex:1}
+
+/* ===== v2: portada madre e hija + fábrica estilo Purble + Liam ===== */
+#logo-menu{inset:0 0 auto 0;height:548px;object-fit:cover;object-position:center top}
+#menu-piso{position:absolute;left:0;right:0;bottom:0;height:178px;z-index:1;
+  background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(0,0,0,.30)),
+  repeating-conic-gradient(#f4f4f6 0% 25%,#23232a 0% 50%) 0 0/110px 110px;
+  border-top:10px solid #6d7684;box-shadow:inset 0 14px 20px rgba(0,0,0,.35)}
+#menu-gancho{position:absolute;left:50%;top:512px;transform:translateX(-50%);z-index:5;
+  font-size:25px;font-weight:900;color:#fff;padding:8px 30px;border-radius:999px;white-space:nowrap;
+  background:linear-gradient(180deg,#8fe84d,#2fa80c);border:3px solid #eaffea;
+  box-shadow:0 6px 0 #14540a,0 12px 22px rgba(0,0,0,.4);text-shadow:0 2px 3px rgba(0,60,0,.6);
+  animation:gancho-late 1.6s ease-in-out infinite}
+@keyframes gancho-late{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.045)}}
+#menu-botones{bottom:16px}
+#menu-botones::before{display:none}
+.btn-menu{padding:11px 16px 9px}
+.btn-pasteleria{padding:15px 18px 12px}
+.btn-menu-icono{font-size:34px}.btn-pasteleria .btn-menu-icono{font-size:44px}
+.btn-menu-titulo{font-size:29px}.btn-pasteleria .btn-menu-titulo{font-size:36px}
+.btn-menu-sub{font-size:17px}
+#btn-como-jugar{position:absolute;top:18px;left:18px;z-index:6;font-size:21px;font-weight:900;color:#fff;
+  padding:12px 24px;border-radius:999px;background:linear-gradient(180deg,#c9a7ff,#8b4fe8 55%,#5f27b8);
+  border:3px solid #eadcff;box-shadow:0 5px 0 #3d1478,0 10px 18px rgba(0,0,0,.35);text-shadow:0 2px 3px rgba(0,0,0,.45)}
+.tarjeta-ayuda{width:820px}
+.ayuda-lista{text-align:left;display:flex;flex-direction:column;gap:12px;margin-bottom:20px}
+.ayuda-lista p{font-size:20px;margin:0}
+
+/* Pedido: pantalla lavanda con marco azul (2ª imagen) */
+#pas-pedido{width:238px;background:linear-gradient(180deg,#f0dcff,#d9b8ff 70%,#c49af5);
+  border:8px solid #6fa8c9;border-radius:22px;box-shadow:0 10px 20px rgba(70,40,110,.4),inset 0 0 0 3px rgba(255,255,255,.65)}
+#pas-pedido-titulo{color:#4a1d7a}
+#pas-pedido-texto{color:#3d2b5c;min-height:56px}
+#pas-pedido-mini{height:84px}#pas-pedido-mini svg{height:84px}
+/* Pantalla de puntos negra arriba derecha */
+#pas-pantalla-puntos{position:absolute;right:16px;top:12px;z-index:8;width:196px;padding:10px 16px;
+  background:linear-gradient(180deg,#20242c,#05070a);border:7px solid #6fa8c9;border-radius:16px;
+  box-shadow:0 8px 16px rgba(0,0,0,.4),inset 0 0 22px rgba(80,140,255,.35);
+  font-family:"Courier New",monospace;color:#7db9ff}
+.pantalla-linea{font-size:19px;font-weight:700;letter-spacing:1px;display:flex;justify-content:space-between}
+.pantalla-linea span{color:#bfe0ff}
+/* Dispensadores detallados */
+#pas-dispensadores{left:272px;right:224px;height:196px}
+.dispensador{width:158px}
+.dispensador svg{width:158px;height:150px;overflow:visible}
+.dispensador .disp-nombre{margin-top:-8px;z-index:2}
+#pas-chorro{top:150px}
+/* Banda y pastel */
+#pas-pastel{left:620px;width:238px;bottom:46px;transition:left .85s cubic-bezier(.45,.05,.35,1),bottom .85s cubic-bezier(.3,.7,.4,1),transform .85s ease-in}
+#pas-pastel.a-la-basura{transform:translateX(-50%) rotate(320deg) scale(.35)}
+#pas-caja{right:150px;bottom:40px;font-size:88px}
+/* Liam pastelero junto al bote */
+#pas-liam{position:absolute;right:14px;bottom:34px;width:132px;z-index:7;text-align:center;
+  animation:liam-balanceo 2.2s ease-in-out infinite;transform-origin:50% 92%}
+@keyframes liam-balanceo{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) translateY(-4px)}}
+#pas-liam-foto{width:104px;height:104px;object-fit:cover;border-radius:46% 46% 48% 48%;
+  border:5px solid #fff;box-shadow:0 8px 16px rgba(60,30,0,.45)}
+#pas-liam-gorro{position:absolute;left:50%;top:-38px;width:96px;transform:translateX(-50%) rotate(-6deg);z-index:2;
+  filter:drop-shadow(0 4px 4px rgba(60,30,0,.35))}
+#pas-liam-nombre{display:inline-block;margin-top:-14px;position:relative;z-index:2;font-size:17px;font-weight:900;color:#fff;
+  background:linear-gradient(180deg,#4dc3ff,#1668b8);border:2px solid #dff3ff;border-radius:999px;padding:1px 16px;
+  box-shadow:0 3px 0 rgba(0,0,0,.3)}
+#pas-bote{width:76px;margin:-4px auto 0;display:block;filter:drop-shadow(0 6px 6px rgba(60,30,0,.4))}
+#pas-liam.tirando{animation:liam-tira .9s ease-in-out}
+@keyframes liam-tira{0%{transform:rotate(0)}30%{transform:rotate(-16deg) translateY(-12px)}60%{transform:rotate(14deg)}100%{transform:rotate(0)}}
+#pas-liam.celebrando{animation:liam-celebra .55s ease-in-out 3}
+@keyframes liam-celebra{0%,100%{transform:translateY(0)}50%{transform:translateY(-26px) rotate(-4deg)}}
+#pas-liam-corazones{position:absolute;left:0;right:0;top:-64px;font-size:30px;opacity:0;pointer-events:none}
+#pas-liam.celebrando #pas-liam-corazones{opacity:1;animation:corazones-sube 1.4s ease-out}
+@keyframes corazones-sube{from{transform:translateY(16px) scale(.7)}to{transform:translateY(-24px) scale(1.15)}}
+#pas-celebracion{position:absolute;left:620px;bottom:210px;transform:translateX(-50%);z-index:9;
+  font-size:40px;opacity:0;pointer-events:none;white-space:nowrap}
+#pas-celebracion.visible{opacity:1;animation:corazones-sube 1.2s ease-out}
+#pas-mensaje{bottom:58px;max-width:900px;white-space:normal;text-align:center}
+/* Demo guiada de 3 pasos */
+#pas-demo{position:absolute;left:50%;bottom:118px;transform:translateX(-50%);z-index:35;width:640px;
+  background:linear-gradient(180deg,#fffdf4,#ffe9c4);border:5px solid #c98a3d;border-radius:24px;
+  padding:18px 26px;text-align:center;color:#4a2405;box-shadow:0 20px 44px rgba(0,0,0,.5)}
+#pas-demo.oculto{display:none}
+#pas-demo-texto{font-size:23px;font-weight:800;line-height:1.35;margin-bottom:14px}
+#pas-demo-botones{display:flex;gap:14px;justify-content:center}
+#pas-demo-botones button{font-size:20px;font-weight:900;color:#fff;padding:11px 28px;border-radius:999px;
+  background:linear-gradient(180deg,#8fe84d,#2fa80c);border:3px solid #eaffea;box-shadow:0 5px 0 #14540a}
+#pas-demo-saltar{background:linear-gradient(180deg,#c9a7ff,#8b4fe8)!important;box-shadow:0 5px 0 #3d1478!important}
+.resaltado-demo{outline:6px solid #ffd94d!important;outline-offset:3px;z-index:30!important}
+
+/* game-feel: pop al armar; game-ui-ux: foco visible; accesibilidad */
+#pas-pastel.pop svg{animation:pastel-pop .28s cubic-bezier(.3,1.6,.4,1)}
+@keyframes pastel-pop{0%{transform:scale(.94,1.05)}55%{transform:scale(1.05,.94)}100%{transform:scale(1,1)}}
+button:focus-visible{outline:5px solid #ffd94d;outline-offset:3px}
+body.oculta *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}
+}
+
+/* Ajustes tras captura v2: Liam visible completo y pastel sin tapar dispensadores */
+#menu-gancho{top:490px}
+#pas-pastel{width:204px}
+#pas-liam{right:20px;bottom:4px;width:118px}
+#pas-liam-foto{width:86px;height:86px}
+#pas-liam-gorro{top:-32px;width:82px}
+#pas-bote{width:60px}
+#pas-caja{right:142px;font-size:76px}
+
+#pas-pastel{width:186px}
+
+#pas-dispensadores{z-index:7}
+
+/* ===== v3: botones y funciones como el original de la captura ===== */
+/* Pared rosa con siluetas de pasteles */
+#pantalla-pasteleria{background:#f78fb8}
+#pas-zona-cinta{background:
+  radial-gradient(ellipse 620px 300px at 58% 26%,rgba(255,235,244,.75),rgba(255,235,244,0) 70%),
+  linear-gradient(180deg,#ff9ec4 0%,#f97fb2 55%,#f2669e 100%)}
+#pas-zona-cinta::after{content:"";right:auto;left:250px;top:56px;width:1030px;height:210px;opacity:.5;filter:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='258' height='210' viewBox='0 0 258 210'%3E%3Cg fill='none' stroke='%23e7548f' stroke-width='7'%3E%3Cpath d='M34 196 v-58 q0-14 16-14 h158 q16 0 16 14 v58'/%3E%3Cpath d='M34 158 q22 20 44 0 q22 20 44 0 q22 20 44 0 q22 20 44 0'/%3E%3Cpath d='M62 124 v-26 q0-12 14-12 h106 q14 0 14 12 v26'/%3E%3Cpath d='M104 86 v-30 M129 86 v-38 M154 86 v-30'/%3E%3Ccircle cx='104' cy='46' r='8'/%3E%3Ccircle cx='129' cy='38' r='8'/%3E%3Ccircle cx='154' cy='46' r='8'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat:repeat-x;background-size:258px 210px}
+#pas-pedido{top:10px;left:12px}
+#pas-pedido-texto{font-size:15.5px;min-height:60px}
+#pas-pantalla-puntos{width:172px;right:12px;top:10px}
+#pas-dispensadores{left:266px;right:158px;height:196px;z-index:7}
+.dispensador{width:140px}
+.dispensador svg{width:140px;height:132px}
+.dispensador .disp-nombre{font-size:14.5px;color:#7a103f;background:rgba(255,240,248,.92);border-color:#e7548f;margin-top:-14px}
+.dispensador.estacion-actual{transform:translateY(8px) scale(1.07);filter:drop-shadow(0 0 14px rgba(255,217,77,.95)) drop-shadow(0 8px 8px rgba(90,10,50,.35))}
+.dispensador.estacion-actual .disp-nombre{background:#ffd94d;border-color:#b97a00;color:#5c3a00}
+#pas-chorro{top:138px}
+#pas-pastel{width:196px;bottom:42px}
+#pas-caja{right:128px;bottom:36px;font-size:72px}
+#pas-liam{right:16px;bottom:2px}
+#pas-celebracion{left:926px}
+
+/* Paneles azul claro metálicos con botones amarillos/crema */
+#pas-paneles{height:252px;padding:8px 10px 8px;gap:0;
+  background:linear-gradient(180deg,#d9f2fb 0%,#a8d8ee 34%,#79b8d8 100%);
+  border-top:5px solid #eaf9ff;box-shadow:inset 0 -16px 24px rgba(30,90,130,.35)}
+.panel{margin:0 4px;border-radius:14px;padding:6px 8px 7px;
+  background:linear-gradient(180deg,#eaf9ff 0%,#bfe6f7 45%,#8fcbe8 100%);
+  border:3px solid #5d9dbd;
+  box-shadow:inset 0 2px 0 #fff,inset 0 -14px 20px rgba(30,90,130,.32),0 5px 10px rgba(0,0,0,.25)}
+.panel[data-panel="decoracion"]{flex:1.18}
+.panel[data-panel="extras"]{flex:.92}
+.panel h3{font-size:18px;color:#14425e;margin-bottom:5px}
+.panel-opciones{gap:6px}
+.opcion{flex-direction:column;justify-content:center;gap:1px;min-height:60px;padding:3px 4px;
+  font-size:15px;color:#6b4a00;text-align:center;border-radius:12px;
+  background:linear-gradient(180deg,#fffbe8 0%,#ffedb0 48%,#ffd76e 100%);
+  border:3px solid #d9a83d;
+  box-shadow:0 4px 0 #b9821e,inset 0 2px 0 #fff,inset 0 -9px 13px rgba(180,120,0,.28)}
+.opcion:active{box-shadow:0 1px 0 #b9821e,inset 0 2px 0 #fff}
+.opcion .op-icono{width:52px;height:34px}
+.opcion .op-icono svg{max-width:52px;max-height:34px}
+.opcion.elegida{background:linear-gradient(180deg,#fff3b0,#ffd94d 50%,#f5a623);
+  border-color:#96600a;color:#4d3000;
+  box-shadow:0 4px 0 #7a4d06,inset 0 2px 0 #fff,inset 0 -9px 13px rgba(160,90,0,.4),0 0 0 4px rgba(255,120,180,.65)}
+.panel-opciones.rejilla{gap:6px}
+.panel-opciones.rejilla .opcion{min-height:88px;font-size:15px;padding:3px 2px}
+.panel-opciones.rejilla .op-icono{width:46px;height:46px}
+.panel-opciones.rejilla .op-icono svg{max-width:46px;max-height:46px}
+.panel[data-panel="extras"] .opcion{min-height:88px}
+.panel.estacion-actual{outline:5px solid #ffd94d;outline-offset:-5px;
+  box-shadow:0 0 22px rgba(255,217,77,.9),inset 0 2px 0 #fff,inset 0 -14px 20px rgba(30,90,130,.32)}
+.panel.estacion-actual h3{color:#7a4d06}
+.opcion.op-bloqueada{pointer-events:none;opacity:.45;filter:grayscale(.7)}
+.panel.bloqueado{filter:grayscale(.65) brightness(.95)}
+.panel .panel-nota{font-size:14.5px;color:#14425e}
+
+/* Piso de ajedrez morado/blanco y pedal verde con cable */
+#pas-piso{height:102px;gap:22px;padding:0 26px;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.30),rgba(40,10,80,.34)),
+    repeating-conic-gradient(#e9e4fb 0% 25%,#5b4a9e 0% 50%) 0 0/112px 112px;
+  border-top:5px solid #8fcbe8}
+.btn-reiniciar{display:flex;flex-direction:column;align-items:center;gap:0;font-size:26px;font-weight:900;color:#fff;
+  padding:8px 18px;border-radius:16px;background:linear-gradient(180deg,#c9a7ff,#8b4fe8 55%,#5f27b8);
+  border:3px solid #eadcff;box-shadow:0 5px 0 #3d1478,0 10px 18px rgba(0,0,0,.35);text-shadow:0 2px 3px rgba(0,0,0,.45)}
+.btn-reiniciar span{font-size:15px}
+.btn-reiniciar:active{transform:translateY(4px);box-shadow:0 1px 0 #3d1478}
+#pas-pedal{position:relative;width:330px;height:96px;flex:0 0 auto}
+#pas-cable{position:absolute;left:-118px;top:-16px;width:220px;height:70px;z-index:1;pointer-events:none}
+#pas-pedal-base{position:absolute;left:34px;right:0;bottom:6px;height:76px;z-index:2;
+  display:flex;align-items:center;justify-content:center;gap:22px;
+  background:linear-gradient(180deg,#eaf9ff,#a8d8ee 60%,#79b8d8);
+  border:3px solid #5d9dbd;border-radius:14px;transform:perspective(320px) rotateX(14deg);
+  box-shadow:0 12px 20px rgba(20,10,60,.45),inset 0 2px 0 #fff}
+.btn-flecha{width:104px;height:56px;border-radius:50%;font-size:34px;font-weight:900;color:#fff;
+  background:radial-gradient(ellipse at 50% 20%,#d2ffa8 0%,#7ee83f 42%,#34b30e 78%,#1d7a05 100%);
+  border:3px solid #eaffea;text-shadow:0 2px 3px rgba(0,60,0,.65);
+  box-shadow:0 7px 0 #14540a,0 12px 18px rgba(0,0,0,.4),inset 0 3px 0 rgba(255,255,255,.85),inset 0 -10px 16px rgba(10,70,0,.4)}
+.btn-flecha:active{transform:translateY(5px);box-shadow:0 2px 0 #14540a,0 6px 10px rgba(0,0,0,.4),inset 0 3px 0 rgba(255,255,255,.85)}
+.btn-flecha:disabled{filter:grayscale(.7) brightness(.85);opacity:.6}
+#pas-ayuda{font-size:21px}
+#pas-estacion{font-size:24px;font-weight:900;color:#ffd94d}
+.pas-ayuda-sub{font-size:17px}
+#pas-demo{bottom:112px}
+
+/* v3 ajustes tras captura: tercera fila completa y pastel sin tapar rótulos */
+.panel h3{font-size:17px;margin-bottom:4px}
+.opcion{min-height:54px;font-size:14.5px}
+.opcion .op-icono{height:28px}
+.opcion .op-icono svg{max-height:28px}
+.panel-opciones.rejilla .opcion,.panel[data-panel="extras"] .opcion{min-height:84px}
+#pas-pastel{width:174px}
+.panel .panel-nota{bottom:auto;top:44%}

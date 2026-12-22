@@ -13,7 +13,9 @@
 
     <!-- ===== MENÚ PRINCIPAL ===== -->
     <section id="pantalla-menu" class="pantalla activa">
-      <img id="logo-menu" alt="Fábrica de Pasteles Fer y Eli">
+      <img id="logo-menu" alt="Fábrica de Pasteles Fer y Eli, madre e hija tras la banda de pasteles">
+      <div id="menu-gancho" aria-hidden="true">✨ ¡Toca un juego y a hornear! ✨</div>
+      <div id="menu-piso" aria-hidden="true"></div>
       <div id="menu-botones">
         <button class="btn-menu btn-memorama" data-ir="memorama">
           <span class="btn-menu-icono" aria-hidden="true">♥ ★</span>
@@ -34,7 +36,19 @@
           <span class="btn-menu-record" id="record-personaje"></span>
         </button>
       </div>
+      <button id="btn-como-jugar">? Cómo jugar</button>
       <button id="btn-sonido-menu" class="btn-sonido" aria-label="Activar o silenciar el sonido">♪</button>
+      <div id="menu-ayuda" class="velo oculto">
+        <div class="tarjeta-velo tarjeta-ayuda">
+          <h2>¿Cómo se juega?</h2>
+          <div class="ayuda-lista">
+            <p><strong>🍰 La Pastelería:</strong> mira el pedido y arma el pastel por estaciones (molde, masa, relleno, betún y decoración) con los paneles azules. Mueve el pastel con las flechas verdes del pedal; en Empaque, la flecha derecha lo entrega. Si te equivocas, Liam lo tira a la basura.</p>
+            <p><strong>🃏 Memorama:</strong> toca dos cartas para encontrar cada pareja antes de que se acabe el tiempo. Usa Vistazo, Reloj y Bufón cuando los necesites.</p>
+            <p><strong>🎭 Adivina el personaje:</strong> elige ojos, nariz, boca y sombrero; cada intento te dice cuántos rasgos coinciden. Tienes 6 intentos.</p>
+          </div>
+          <div class="velo-opciones"><button id="btn-cerrar-ayuda"><strong>¡A jugar! ➜</strong></button></div>
+        </div>
+      </div>
     </section>
 
     <!-- ===== LA PASTELERÍA ===== -->
@@ -62,9 +76,21 @@
         </div>
 
         <div id="pas-dispensadores" aria-hidden="true"></div>
+        <div id="pas-pantalla-puntos" aria-hidden="true">
+          <div class="pantalla-linea">PUNTOS <span id="pas-puntos-pantalla">0</span></div>
+          <div class="pantalla-linea">RACHA <span id="pas-racha-pantalla">0</span></div>
+        </div>
         <div id="pas-chorro" aria-hidden="true"></div>
         <div id="pas-pastel"></div>
         <div id="pas-caja" aria-hidden="true">📦</div>
+        <div id="pas-liam" aria-hidden="true">
+          <div id="pas-liam-corazones"></div>
+          <svg id="pas-liam-gorro" viewBox="0 0 120 70"><g fill="#ffffff" stroke="#c9ced8" stroke-width="3"><circle cx="34" cy="34" r="22"/><circle cx="60" cy="24" r="26"/><circle cx="86" cy="34" r="22"/><rect x="22" y="42" width="76" height="22" rx="8"/></g></svg>
+          <img id="pas-liam-foto" alt="">
+          <div id="pas-liam-nombre">Liam</div>
+          <svg id="pas-bote" viewBox="0 0 90 100"><path d="M14 26 h62 l-6 66 q-1 6-8 6 h-34 q-7 0-8-6 Z" fill="#7d8794" stroke="#4c545f" stroke-width="3"/><path d="M20 40 l4 48 M38 40 l1 48 M56 40 l-2 48 M72 40 l-5 48" stroke="#5b646f" stroke-width="4"/><rect x="8" y="14" width="74" height="14" rx="6" fill="#9aa5b1" stroke="#4c545f" stroke-width="3"/><rect x="34" y="4" width="22" height="12" rx="5" fill="#9aa5b1" stroke="#4c545f" stroke-width="3"/></svg>
+        </div>
+        <div id="pas-celebracion" aria-hidden="true"></div>
         <div id="pas-cinta" aria-hidden="true"><div id="pas-cinta-rodillos"></div></div>
         <div id="pas-mensaje" aria-live="polite"></div>
       </div>
@@ -72,19 +98,32 @@
       <div id="pas-paneles"></div>
 
       <footer id="pas-piso">
-        <button id="pas-reiniciar" class="btn-verde btn-verde-chico">↩<span>Empezar de nuevo</span></button>
-        <div id="pas-ayuda">Toca las opciones para armar el pastel igualito al pedido.</div>
-        <button id="pas-entregar" class="btn-verde btn-verde-grande">Entregar pastel ➜</button>
+        <button id="pas-reiniciar" class="btn-reiniciar" aria-label="Empezar de nuevo">↩<span>De nuevo</span></button>
+        <div id="pas-pedal">
+          <svg id="pas-cable" viewBox="0 0 220 70" aria-hidden="true"><path d="M6 8 q-2 44 60 48 q70 5 96-14" fill="none" stroke="#3c4149" stroke-width="9" stroke-linecap="round"/><path d="M6 8 q-2 44 60 48 q70 5 96-14" fill="none" stroke="#7d8794" stroke-width="3" stroke-linecap="round"/><circle cx="8" cy="8" r="10" fill="#e81b4d" stroke="#a30f36" stroke-width="3"/></svg>
+          <div id="pas-pedal-base">
+            <button id="pas-atras" class="btn-flecha" aria-label="Regresar a la estación anterior">⬅</button>
+            <button id="pas-adelante" class="btn-flecha" aria-label="Avanzar a la siguiente estación">➡</button>
+          </div>
+        </div>
+        <div id="pas-ayuda"><div id="pas-estacion">Estación: Molde</div><div class="pas-ayuda-sub">Elige en los paneles y avanza con la flecha verde</div></div>
       </footer>
 
+      <div id="pas-demo" class="oculto" role="dialog" aria-live="polite">
+        <div id="pas-demo-texto"></div>
+        <div id="pas-demo-botones">
+          <button id="pas-demo-saltar">Saltar</button>
+          <button id="pas-demo-siguiente">Siguiente ➜</button>
+        </div>
+      </div>
       <div id="pas-velo" class="velo">
         <div class="tarjeta-velo">
           <h2>🍰 La Pastelería</h2>
-          <p>Arma cada pastel igualito al pedido antes de que se acabe el tiempo y entrégalo en la caja.</p>
+          <p>Arma cada pastel igualito al pedido, estación por estación con las flechas verdes, y entrégalo en Empaque antes de que se acabe el tiempo.</p>
           <div class="velo-opciones">
-            <button data-empezar="principiante"><strong>Principiante</strong><span>Forma, masa y betún · 90 s</span></button>
-            <button data-empezar="intermedio"><strong>Intermedio</strong><span>+ chispas · 75 s</span></button>
-            <button data-empezar="avanzado"><strong>Avanzado</strong><span>+ decoración · 60 s</span></button>
+            <button data-empezar="principiante"><strong>Principiante</strong><span>Molde, masa y betún · 90 s</span></button>
+            <button data-empezar="intermedio"><strong>Intermedio</strong><span>+ relleno y chispas · 75 s</span></button>
+            <button data-empezar="avanzado"><strong>Avanzado</strong><span>+ decoración y vela · 60 s</span></button>
           </div>
         </div>
       </div>
@@ -158,6 +197,7 @@
   </div>
 </div>
 <script src="logo.js"></script>
+<script src="liam.js"></script>
 <script src="game.js"></script>
 </body>
 </html>
