@@ -42,7 +42,7 @@
         <div class="tarjeta-velo tarjeta-ayuda">
           <h2>¿Cómo se juega?</h2>
           <div class="ayuda-lista">
-            <p><strong>🍰 La Pastelería:</strong> mira el pedido y arma el pastel por estaciones (molde, masa, relleno, betún y decoración) con los paneles azules. Mueve el pastel con las flechas verdes del pedal; en Empaque, la flecha derecha lo entrega. Si te equivocas, Liam lo tira a la basura.</p>
+            <p><strong>🍰 La Pastelería:</strong> mira el pedido y arma el pastel por estaciones (molde, masa, relleno, betún y decoración) con los paneles lavanda; empieza con el papel vacío. Mueve el pastel con las flechas verdes del pedal; en Empaque, la flecha derecha lo entrega. Si te equivocas, Liam lo tira a la basura.</p>
             <p><strong>🃏 Memorama:</strong> toca dos cartas para encontrar cada pareja antes de que se acabe el tiempo. Usa Vistazo, Reloj y Bufón cuando los necesites.</p>
             <p><strong>🎭 Adivina el personaje:</strong> elige ojos, nariz, boca y sombrero; cada intento te dice cuántos rasgos coinciden. Tienes 6 intentos.</p>
           </div>
@@ -82,13 +82,18 @@
         </div>
         <div id="pas-chorro" aria-hidden="true"></div>
         <div id="pas-pastel"></div>
-        <div id="pas-caja" aria-hidden="true">📦</div>
-        <div id="pas-liam" aria-hidden="true">
-          <div id="pas-liam-corazones"></div>
+        <div id="pas-plataforma" aria-hidden="true"><span>★</span></div>
+        <div id="pas-bote-wrap" aria-hidden="true">
+          <svg id="pas-bote" viewBox="0 0 120 170"><ellipse cx="60" cy="22" rx="52" ry="17" fill="#3c4149"/><ellipse cx="60" cy="19" rx="46" ry="14" fill="#14171c"/><path d="M8 22 L20 152 q2 14 18 14 h44 q16 0 18-14 L112 22 q-52 18-104 0 Z" fill="#c7ccd4"/><path d="M8 22 L20 152 q2 14 18 14 h10 L34 28 q-14-2-26-6 Z" fill="#eef2f8"/><path d="M84 30 L94 160 q5-3 6-8 L112 22 q-14 5-28 8 Z" fill="#7d8794"/><path d="M14 74 q46 14 92 0 l-2 18 q-44 13-88 0 Z" fill="rgba(255,255,255,.45)"/><ellipse cx="60" cy="22" rx="52" ry="17" fill="none" stroke="#e8ecf2" stroke-width="5"/></svg>
+        </div>
+        <div id="pas-liam" class="oculto" aria-hidden="true">
           <svg id="pas-liam-gorro" viewBox="0 0 120 70"><g fill="#ffffff" stroke="#c9ced8" stroke-width="3"><circle cx="34" cy="34" r="22"/><circle cx="60" cy="24" r="26"/><circle cx="86" cy="34" r="22"/><rect x="22" y="42" width="76" height="22" rx="8"/></g></svg>
           <img id="pas-liam-foto" alt="">
-          <div id="pas-liam-nombre">Liam</div>
-          <svg id="pas-bote" viewBox="0 0 90 100"><path d="M14 26 h62 l-6 66 q-1 6-8 6 h-34 q-7 0-8-6 Z" fill="#7d8794" stroke="#4c545f" stroke-width="3"/><path d="M20 40 l4 48 M38 40 l1 48 M56 40 l-2 48 M72 40 l-5 48" stroke="#5b646f" stroke-width="4"/><rect x="8" y="14" width="74" height="14" rx="6" fill="#9aa5b1" stroke="#4c545f" stroke-width="3"/><rect x="34" y="4" width="22" height="12" rx="5" fill="#9aa5b1" stroke="#4c545f" stroke-width="3"/></svg>
+        </div>
+        <div id="pas-dialogo-liam" class="oculto" role="alert">
+          <div id="pas-dialogo-titulo">Pastel incorrecto</div>
+          <p>No igualaste el pastel de la televisión. ¡El cliente es muy exigente con este pedido! Trata de igualar el pastel.</p>
+          <p id="pas-dialogo-revisa"></p>
         </div>
         <div id="pas-celebracion" aria-hidden="true"></div>
         <div id="pas-cinta" aria-hidden="true"><div id="pas-cinta-rodillos"></div></div>
@@ -119,11 +124,11 @@
       <div id="pas-velo" class="velo">
         <div class="tarjeta-velo">
           <h2>🍰 La Pastelería</h2>
-          <p>Arma cada pastel igualito al pedido, estación por estación con las flechas verdes, y entrégalo en Empaque antes de que se acabe el tiempo.</p>
+          <p>El papel empieza vacío: elige el molde, vierte la masa y sigue estación por estación con las flechas verdes hasta igualar el pastel de la televisión.</p>
           <div class="velo-opciones">
-            <button data-empezar="principiante"><strong>Principiante</strong><span>Molde, masa y betún · 90 s</span></button>
+            <button data-empezar="principiante"><strong>Principiante</strong><span>Molde, masa, betún y decoración · 90 s</span></button>
             <button data-empezar="intermedio"><strong>Intermedio</strong><span>+ relleno y chispas · 75 s</span></button>
-            <button data-empezar="avanzado"><strong>Avanzado</strong><span>+ decoración y vela · 60 s</span></button>
+            <button data-empezar="avanzado"><strong>Avanzado</strong><span>+ vela · 60 s</span></button>
           </div>
         </div>
       </div>

@@ -8,11 +8,14 @@ sintetizado con Web Audio API. Todo en español.
 ## Los tres minijuegos
 
 1. **La Pastelería** (el principal), con los mismos botones y funciones
-   del clásico de la captura de referencia: pared rosa con siluetas de
-   pasteles, dispensadores colgando, pantalla de pedido arriba a la
-   izquierda, banda gris segmentada, paneles azul claro metálicos con
-   botones amarillos y pedal verde con flechas y cable sobre piso de
-   ajedrez morado. El pastel avanza por estaciones con las flechas
+   del clásico de las capturas de referencia: pared durazno con silueta
+   de pastel, dispensadores colgando, televisión de pedido lavanda
+   arriba a la izquierda, pantalla negra de puntos arriba a la derecha,
+   banda gris segmentada ancha con plataforma de estrella, bote metálico
+   a la derecha, máquina plateada con botones lavanda y pedal blanco con
+   flechas verdes y cable sobre piso de ajedrez blanco/negro. Cada
+   pedido empieza con el papel vacío: eliges el molde vacío, viertes la
+   masa y el pastel se va haciendo paso a paso. El pastel avanza por estaciones con las flechas
    (Molde → Masa → Relleno → Betún → Decoración → Empaque; en Empaque la
    flecha derecha entrega y la izquierda regresa a corregir):
    - **Forma**: círculo, cuadrado, corazón.
@@ -21,21 +24,22 @@ sintetizado con Web Audio API. Todo en español.
    - **Betún**: chocolate, fresa, crema.
    - **Decoración** 2×2: carita, dulces, corazón, trébol.
    - **Chispas** (salero) y **vela**: botones de encender/apagar.
-   - **Principiante**: molde, masa y betún · 90 s por pedido.
+   - **Principiante**: molde, masa, betún y decoración · 90 s por pedido.
    - **Intermedio**: + relleno y chispas · 75 s.
-   - **Avanzado**: + decoración y vela · 60 s.
+   - **Avanzado**: + vela · 60 s.
    El pastel se ve por capas (masa, franja de relleno, betún
    chorreando, chispas, decoración y vela). Puntuación con bono por
-   tiempo y racha; al entregar mal o acabarse el tiempo, **Liam el
-   pastelero tira el pastel al bote metálico** y se marcan los paneles
-   que hay que revisar. Al acertar, Liam celebra y el pastel va a la
-   caja. La primera vez hay una demo guiada de 3 pasos.
+   tiempo y racha; **Liam solo aparece cuando el pastel está mal** (o se
+   acaba el tiempo), grande junto al bote, con el cuadro «Pastel
+   incorrecto» del original, tira el pastel a la basura y desaparece.
+   Al acertar no aparece: el pastel va a la plataforma de estrella.
+   La primera vez hay una demo guiada de 3 pasos.
 2. **Memorama**: cartas con volteo animado, 4 niveles progresivos
    (6 a 15 parejas) y tres comodines por nivel: **Vistazo** (voltea todas
    2 s), **Reloj** (+20 s) y **Bufón** (mezcla las cartas sin emparejar).
 3. **Adivina el personaje**: personaje oculto tras la cortina; elige ojos,
-   nariz, boca y sombrero. Tienes 6 intentos y cada uno dice cuántos de
-   los 4 rasgos coinciden. Al ganar o perder se abre la cortina.
+   nariz, boca y sombrero. Tienes 6 intentos y cada uno dice qué rasgos
+   ya coinciden (ojos, nariz, boca o sombrero). Al ganar o perder se abre la cortina.
 
 Los récords, la demo vista y el silencio se guardan en el teléfono en un
 JSON versionado con respaldo (`localStorage`), migrando los récords de la v1.
@@ -79,7 +83,7 @@ Enlaces directos para probar cada pantalla: `#pasteleria`, `#memorama`,
 ```
 www/
   index.html   pantallas: menú, pastelería, memorama, personaje
-  styles.css   estética del clásico (pared rosa, paneles azules, pedal verde)
+  styles.css   estética del clásico (pared durazno, máquina plateada, botones lavanda, pedal verde)
   game.js      lógica, arte SVG, audio sintetizado y navegación
   logo.js      portada madre e hija incrustada (data URI JPEG)
   liam.js      Liam pastelero incrustado (data URI JPEG)
@@ -102,7 +106,7 @@ no se ejecutó su CLI ni se gastaron créditos/claves) se tomaron solo
 ideas gratuitas de presentación: gancho visual en los primeros
 segundos (portada madre e hija + «¡Toca un juego y a hornear!»),
 demo guiada de 3 pasos la primera vez y momentos de recompensa
-celebrados (Liam, corazones y campana al acertar). No se tomó la
+celebrados (campana y puntos al acertar; Liam solo al fallar). No se tomó la
 generación de video/guion con IA porque cuesta créditos y el juego
 no la necesita.
 

@@ -39,8 +39,8 @@ var VELAS = [
   { id: "si", nombre: "Vela" }
 ];
 var DIFICULTADES = {
-  principiante: { nombre: "Principiante", segundos: 90, atributos: ["forma", "masa", "betun"], base: 100 },
-  intermedio: { nombre: "Intermedio", segundos: 75, atributos: ["forma", "masa", "relleno", "betun", "chispas"], base: 170 },
+  principiante: { nombre: "Principiante", segundos: 90, atributos: ["forma", "masa", "betun", "decoracion"], base: 100 },
+  intermedio: { nombre: "Intermedio", segundos: 75, atributos: ["forma", "masa", "relleno", "betun", "chispas", "decoracion"], base: 170 },
   avanzado: { nombre: "Avanzado", segundos: 60, atributos: ["forma", "masa", "relleno", "betun", "chispas", "decoracion", "vela"], base: 260 }
 };
 var CATALOGOS = { forma: FORMAS, masa: MASAS, relleno: RELLENOS, betun: BETUNES, chispas: CHISPAS, decoracion: DECORACIONES, vela: VELAS };
@@ -164,8 +164,11 @@ function decoracionSVG(tipo, cx, cy) {
 var contadorSVG = 0;
 /* Pastel por capas como la captura original: masa, franja de relleno,
    segunda capa de masa y betún chorreando, con chispas, decoración y vela. */
-function pastelSVG(pastel) {
-  var masa = buscar(MASAS, pastel.masa), betun = buscar(BETUNES, pastel.betun);
+function pastelSVG(pastel, enConstruccion) {
+  var papel = '<polygon points="36,182 264,182 292,218 8,218" fill="#ffffff" stroke="#b9c2d1" stroke-width="4"/><polygon points="52,190 248,190 266,210 34,210" fill="#eef1f6"/>';
+  if (enConstruccion && !pastel.forma)
+    return '<svg viewBox="0 0 300 222" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Papel vacío">' + papel + "</svg>";
+  var masa = buscar(MASAS, pastel.masa || "vainilla"), betun = buscar(BETUNES, pastel.betun || "crema");
   var relleno = buscar(RELLENOS, pastel.relleno || "crema");
   var cx = 150, cy = 112, r = 88, uid = "p" + (++contadorSVG);
   var forma = rutaForma(pastel.forma, cx, cy, r);
@@ -176,22 +179,23 @@ function pastelSVG(pastel) {
     '<linearGradient id="' + uid + 'b" x1="0" y1="0" x2="0" y2="1">' +
     '<stop offset="0" stop-color="' + betun.color + '"/><stop offset="1" stop-color="' + betun.color + '" stop-opacity=".85"/></linearGradient>' +
     '<clipPath id="' + uid + 'c"><path d="' + forma + '"/></clipPath></defs>' +
-    '<ellipse cx="150" cy="204" rx="120" ry="13" fill="#ffffff" stroke="#c9ced8" stroke-width="3"/>' +
-    '<ellipse cx="150" cy="200" rx="104" ry="9" fill="#eef1f6"/>' +
-    '<path d="' + rutaForma(pastel.forma, cx, cy + 18, r) + '" fill="' + masa.oscuro + '"/>' +
-    '<path d="' + forma + '" fill="url(#' + uid + 'm)"/>' +
-    '<g clip-path="url(#' + uid + 'c)">' +
-    /* franja de relleno entre capas + línea de separación */
-    '<rect x="20" y="' + (cy + 16) + '" width="260" height="17" fill="' + relleno.color + '"/>' +
-    '<rect x="20" y="' + (cy + 31) + '" width="260" height="5" fill="' + relleno.oscuro + '"/>' +
-    '<rect x="20" y="' + (cy - 30) + '" width="260" height="6" fill="rgba(0,0,0,.18)"/>' +
-    /* betún chorreando por arriba */
-    '<path d="M 20 ' + (cy - r * 0.42) + ' q 20 34 40 6 q 18 38 38 8 q 18 36 38 7 q 18 36 38 7 q 18 34 38 6 q 18 30 38 4 q 14 20 32 2 L 280 0 L 20 0 Z" fill="url(#' + uid + 'b)"/>' +
-    chispasSVG(pastel.chispas, cx, cy - 34, r * 0.92) +
-    '<ellipse cx="102" cy="56" rx="50" ry="18" fill="rgba(255,255,255,.38)" transform="rotate(-16 102 56)"/>' +
-    '<rect x="228" y="30" width="52" height="180" fill="rgba(0,0,0,.14)"/></g>' +
-    '<path d="' + forma + '" fill="none" stroke="rgba(70,35,10,.35)" stroke-width="3"/>' +
-    decoracionSVG(pastel.decoracion, conVela ? cx - 34 : cx, cy - r * 0.5) +
+    papel +
+    (enConstruccion && !pastel.masa
+      ? '<path d="' + rutaForma(pastel.forma, cx, cy + 14, r * 1.04) + '" fill="#8d939e" stroke="#565d68" stroke-width="4"/>' +
+        '<path d="' + forma + '" fill="#eef1f6" stroke="#aeb7c6" stroke-width="3"/>' +
+        '<path d="' + rutaForma(pastel.forma, cx, cy - 8, r * 0.82) + '" fill="#d7dde7"/>'
+      : '<path d="' + rutaForma(pastel.forma, cx, cy + 18, r) + '" fill="' + masa.oscuro + '"/>' +
+        '<path d="' + forma + '" fill="url(#' + uid + 'm)"/>' +
+        '<g clip-path="url(#' + uid + 'c)">' +
+        (pastel.relleno ? '<rect x="20" y="' + (cy + 16) + '" width="260" height="17" fill="' + relleno.color + '"/>' +
+          '<rect x="20" y="' + (cy + 31) + '" width="260" height="5" fill="' + relleno.oscuro + '"/>' : "") +
+        '<rect x="20" y="' + (cy - 30) + '" width="260" height="6" fill="rgba(0,0,0,.18)"/>' +
+        (pastel.betun ? '<path d="M 20 ' + (cy - r * 0.42) + ' q 20 34 40 6 q 18 38 38 8 q 18 36 38 7 q 18 36 38 7 q 18 34 38 6 q 18 30 38 4 q 14 20 32 2 L 280 0 L 20 0 Z" fill="url(#' + uid + 'b)"/>' : "") +
+        chispasSVG(pastel.chispas, cx, cy - 34, r * 0.92) +
+        '<ellipse cx="102" cy="56" rx="50" ry="18" fill="rgba(255,255,255,.38)" transform="rotate(-16 102 56)"/>' +
+        '<rect x="228" y="30" width="52" height="180" fill="rgba(0,0,0,.14)"/></g>' +
+        '<path d="' + forma + '" fill="none" stroke="rgba(70,35,10,.35)" stroke-width="3"/>') +
+    (pastel.decoracion ? decoracionSVG(pastel.decoracion, conVela ? cx - 34 : cx, cy - r * 0.5) : "") +
     (conVela ? decoracionSVG("vela", cx + 40, cy - r * 0.5 + 6) : "") + "</svg>";
 }
 function iconoOpcion(atributo, opcion) {
@@ -470,14 +474,14 @@ var Pasteleria = {
   estacion: 0,
   estaciones: function () {
     var a = DIFICULTADES[this.dificultad].atributos, lista = [
-      { id: "forma", nombre: "Molde", x: 350, disp: "molde", paneles: ["forma"] },
-      { id: "masa", nombre: "Masa", x: 494, disp: "masa", paneles: ["masa"] }];
+      { id: "forma", nombre: "Molde", x: 372, disp: "molde", paneles: ["forma"] },
+      { id: "masa", nombre: "Masa", x: 512, disp: "masa", paneles: ["masa"] }];
     if (a.indexOf("relleno") >= 0)
-      lista.push({ id: "relleno", nombre: "Relleno", x: 638, disp: "relleno", paneles: ["relleno"] });
-    lista.push({ id: "betun", nombre: "Betún", x: a.indexOf("relleno") >= 0 ? 782 : 638, disp: "betun", paneles: ["betun"] });
+      lista.push({ id: "relleno", nombre: "Relleno", x: 652, disp: "relleno", paneles: ["relleno"] });
+    lista.push({ id: "betun", nombre: "Betún", x: a.indexOf("relleno") >= 0 ? 792 : 652, disp: "betun", paneles: ["betun"] });
     if (a.indexOf("chispas") >= 0 || a.indexOf("decoracion") >= 0)
-      lista.push({ id: "decoracion", nombre: "Decoración", x: 926, disp: "chispas", paneles: ["decoracion", "extras"] });
-    lista.push({ id: "empaque", nombre: "Empaque", x: 1052, disp: "empaque", paneles: [] });
+      lista.push({ id: "decoracion", nombre: "Decoración", x: 932, disp: "chispas", paneles: ["decoracion", "extras"] });
+    lista.push({ id: "empaque", nombre: "Empaque", x: 1062, disp: "empaque", paneles: [] });
     return lista;
   },
   construir: function () {
@@ -521,11 +525,11 @@ var Pasteleria = {
       if (!self.jugando || self.entregando) return;
       AudioJuego.toque(); self.pastel = self.pastelBase(); self.estacion = 0;
       self.pintarPastel(); self.marcarElegidas(); self.pintarEstacion();
-      self.mensaje("Pastel nuevo en la cinta", "bien");
+      self.mensaje("Papel vacío: elige el molde", "bien");
     });
   },
   pastelBase: function () {
-    return { forma: "circulo", masa: "vainilla", relleno: "crema", betun: "crema", chispas: "ninguna", decoracion: "carita", vela: "no" };
+    return { forma: null, masa: null, relleno: null, betun: null, chispas: "ninguna", decoracion: null, vela: "no" };
   },
   empezar: function (dificultad) {
     this.dificultad = dificultad; this.puntos = 0; this.racha = 0;
@@ -537,8 +541,8 @@ var Pasteleria = {
     if (!cargarGuardado().demoVista) this.demoEmpezar();
   },
   demoPasos: [
-    { texto: "1 de 3 · Mira el pedido en la pantalla de arriba: así debe quedar tu pastel, capa por capa.", resalta: "#pas-pedido" },
-    { texto: "2 de 3 · Elige en los paneles azules y mueve el pastel por las estaciones con las flechas verdes del pedal.", resalta: "#pas-pedal" },
+    { texto: "1 de 3 · Mira el pastel de la televisión: así debe quedar el tuyo. El papel empieza vacío.", resalta: "#pas-pedido" },
+    { texto: "2 de 3 · Elige el molde vacío, vierte la masa y sigue en los paneles lavanda; mueve el pastel con las flechas verdes del pedal.", resalta: "#pas-pedal" },
     { texto: "3 de 3 · En Empaque, la flecha verde derecha entrega el pastel. Si no quedó igualito, Liam lo tira a la basura.", resalta: "#pas-adelante" }
   ],
   demoEmpezar: function () { this.demoPaso = 0; this.demoPintar(); },
@@ -567,6 +571,8 @@ var Pasteleria = {
     this.jugando = true; this.entregando = false;
     var pastelEl = $("#pas-pastel");
     pastelEl.classList.remove("a-la-basura");
+    $("#pas-liam").classList.add("oculto");
+    $("#pas-dialogo-liam").classList.add("oculto");
     this.estacion = 0;
     pastelEl.style.transition = "none"; pastelEl.style.left = "270px"; pastelEl.style.bottom = "46px";
     void pastelEl.offsetWidth;
@@ -593,7 +599,12 @@ var Pasteleria = {
     return partes.join(" · ");
   },
   pintarTodo: function () {
-    $("#pas-pedido-mini").innerHTML = pastelSVG(this.pedido);
+    var attrsTV = DIFICULTADES[this.dificultad].atributos;
+    var pedidoVisible = Object.assign({}, this.pedido, {
+      relleno: attrsTV.indexOf("relleno") >= 0 ? this.pedido.relleno : null,
+      chispas: attrsTV.indexOf("chispas") >= 0 ? this.pedido.chispas : "ninguna",
+      vela: attrsTV.indexOf("vela") >= 0 ? this.pedido.vela : "no" });
+    $("#pas-pedido-mini").innerHTML = pastelSVG(pedidoVisible);
     $("#pas-pedido-texto").textContent = this.textoPedido();
     $("#pas-puntos").textContent = this.puntos;
     $("#pas-racha").textContent = this.racha;
@@ -603,6 +614,7 @@ var Pasteleria = {
     $$("#pas-paneles .panel").forEach(function (panel) {
       var atributos = panel.dataset.panel === "extras" ? ["chispas", "vela"] : [panel.dataset.panel];
       var bloqueado = atributos.every(function (at) { return activos.indexOf(at) < 0; });
+      panel.style.display = bloqueado ? "none" : "";
       panel.classList.toggle("bloqueado", bloqueado);
       panel.classList.remove("mal", "bien");
       panel.querySelectorAll(".opcion").forEach(function (btn) {
@@ -616,7 +628,7 @@ var Pasteleria = {
     this.pintarPastel(); this.marcarElegidas(); this.pintarTiempo();
   },
   pintarPastel: function () {
-    var el = $("#pas-pastel"); el.innerHTML = pastelSVG(this.pastel);
+    var el = $("#pas-pastel"); el.innerHTML = pastelSVG(this.pastel, true);
     el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop");
   },
   marcarElegidas: function () {
@@ -729,13 +741,10 @@ var Pasteleria = {
       var extra = (this.racha === 3 && this.dificultad !== "avanzado")
         ? " ¡Racha de 3! Prueba un nivel más alto." : "";
       this.mensaje("¡Pedido perfecto! +" + ganados + " ⭐" + extra, "bien");
-      var liam = $("#pas-liam");
-      $("#pas-liam-corazones").textContent = "💖 ⭐ 💖";
-      liam.classList.remove("celebrando"); void liam.offsetWidth; liam.classList.add("celebrando");
       var cel = $("#pas-celebracion");
       cel.textContent = "✨ 🎉 ✨"; cel.classList.remove("visible"); void cel.offsetWidth; cel.classList.add("visible");
-      $("#pas-pastel").style.left = "1052px";
-      setTimeout(function () { liam.classList.remove("celebrando"); self.nuevoPedido(); }, 1250);
+      $("#pas-pastel").style.left = "1062px";
+      setTimeout(function () { self.nuevoPedido(); }, 1250);
     } else {
       this.entregando = true;
       this.racha = 0; $("#pas-racha").textContent = "0"; $("#pas-racha-pantalla").textContent = "0";
@@ -749,28 +758,36 @@ var Pasteleria = {
         panel.classList.toggle("bien", !esMal && activo);
       });
       var lista = resultado.mal.map(function (a) { return NOMBRES_ATRIBUTO[a]; }).join(", ");
-      this.mensaje("¡Ups! Liam tiró ese pastel a la basura. Revisa " + lista + ".", "mal");
+      this.mostrarLiam("Revisa " + lista + ".");
       this.tirarALaBasura();
-      setTimeout(function () { self.nuevoPedido(); }, 1650);
+      setTimeout(function () { self.nuevoPedido(); }, 2900);
     }
+  },
+  mostrarLiam: function (revisa) {
+    $("#pas-dialogo-titulo").textContent = "Pastel incorrecto";
+    $("#pas-dialogo-revisa").textContent = revisa || "";
+    $("#pas-dialogo-liam").classList.remove("oculto");
+    var liam = $("#pas-liam");
+    liam.classList.remove("oculto", "tirando"); void liam.offsetWidth; liam.classList.add("entrando");
   },
   tirarALaBasura: function () {
     AudioJuego.basura();
     var liam = $("#pas-liam");
-    liam.classList.remove("tirando"); void liam.offsetWidth; liam.classList.add("tirando");
+    setTimeout(function () { liam.classList.remove("entrando"); liam.classList.add("tirando"); }, 450);
     var pastelEl = $("#pas-pastel");
-    pastelEl.style.left = "1175px"; pastelEl.style.bottom = "150px";
-    pastelEl.classList.add("a-la-basura");
-    setTimeout(function () { liam.classList.remove("tirando"); }, 950);
+    setTimeout(function () {
+      pastelEl.style.left = "1188px"; pastelEl.style.bottom = "168px";
+      pastelEl.classList.add("a-la-basura");
+    }, 450);
   },
   sinTiempo: function () {
     this.racha = 0; $("#pas-racha").textContent = "0";
     AudioJuego.error();
-    this.mensaje("¡Se acabó el tiempo! Liam tiró ese pastel a la basura.", "mal");
     this.entregando = true;
     var self = this;
+    this.mostrarLiam("Se acabó el tiempo. Revisa el pastel de la televisión e inténtalo otra vez.");
     this.tirarALaBasura();
-    setTimeout(function () { self.nuevoPedido(); }, 1650);
+    setTimeout(function () { self.nuevoPedido(); }, 2900);
   }
 };
 
@@ -965,6 +982,10 @@ var Personaje = {
   adivinar: function () {
     if (this.terminado) { this.nuevo(); return; }
     var aciertos = coincidenciasPersonaje(this.secreto, this.intento);
+    var titulosRasgo = { ojos: "ojos", nariz: "nariz", boca: "boca", sombrero: "sombrero" };
+    var rasgosBien = Object.keys(RASGOS).filter(function (r) {
+      return Personaje.secreto[r] === Personaje.intento[r];
+    }).map(function (r) { return titulosRasgo[r]; });
     this.intentosRestantes--;
     var fila = document.createElement("div");
     fila.className = "intento";
@@ -993,7 +1014,7 @@ var Personaje = {
     } else {
       $("#per-mensaje").textContent = aciertos === 0
         ? "Ningún rasgo coincide. ¡Cambia todo!"
-        : "Van " + aciertos + " de 4. Te quedan " + this.intentosRestantes + " intentos.";
+        : "Ya coinciden: " + rasgosBien.join(", ") + ". Te quedan " + this.intentosRestantes + " intentos.";
       AudioJuego.toque();
     }
     this.pintar();
