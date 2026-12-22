@@ -1,0 +1,77 @@
+name: Compilar APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    name: APK de Fábrica de Pasteles Fer y Eli
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Instalar Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Instalar Java 21 (lo exige Capacitor 7)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Configurar Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Preparar la carpeta www si los archivos están en la raíz
+        run: |
+          if [ ! -f www/index.html ] && [ -f index.html ]; then
+            mkdir -p www
+            cp index.html styles.css game.js logo.js www/
+          fi
+          test -f www/index.html
+
+      - name: Instalar dependencias
+        run: npm install
+
+      - name: Crear la carpeta android si no existe
+        run: |
+          if [ ! -d android ]; then
+            npx cap add android
+          fi
+
+      - name: Bloquear la orientación horizontal en el manifiesto
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          ruta = pathlib.Path("android/app/src/main/AndroidManifest.xml")
+          texto = ruta.read_text(encoding="utf-8")
+          if "screenOrientation" not in texto:
+              texto = texto.replace(
+                  'android:exported="true"',
+                  'android:exported="true"\n            android:screenOrientation="sensorLandscape"',
+                  1,
+              )
+              ruta.write_text(texto, encoding="utf-8")
+              print("Orientación horizontal aplicada")
+          else:
+              print("La orientación ya estaba definida")
+          PY
+
+      - name: Sincronizar Capacitor
+        run: npx cap sync android
+
+      - name: Compilar el APK (debug)
+        working-directory: android
+        run: ./gradlew assembleDebug
+
+      - name: Subir el APK como artefacto descargable
+        uses: actions/upload-artifact@v4
+        with:
+          name: Fabrica-de-Pasteles-Fer-y-Eli-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
