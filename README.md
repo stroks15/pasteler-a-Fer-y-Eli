@@ -50,6 +50,39 @@ vuelve al menú.
 
 - HTML5 + Vanilla JS, sin dependencias de runtime (`www/`).
 - Empaquetado con **Capacitor 7** (`com.feryeli.purbleplace`).
+- **Pastel acostado con efecto 3D (v6)**: el molde y el pastel van
+  acostados sobre el papel de la banda, vistos en perspectiva inclinada
+  desde arriba con grosor lateral sombreado (círculo en elipse, cuadrado
+  en rombo en perspectiva y corazón achatado), igual en la banda, en el
+  ejemplo de la TV de pedido y al volar a la basura. El molde vacío es
+  una **charola de hornear como la del original (v6.1)**: baja y plana
+  sobre el papel, borde metálico delgado brillante, interior hueco claro
+  con sombra interior suave y poca altura lateral; al verter la masa,
+  ésta llena la charola a ras del borde y de ahí crece el pastel.
+- **Charola pegada a la banda y botones grandes (v6.2)**: el conjunto
+  papel + charola + pastel se apoya sobre la superficie de la banda (el
+  borde trasero del papel coincide con el borde superior de la banda y
+  el frente queda sobre ella, con sombra de contacto), sin flotar sobre
+  la pared, en todas las estaciones. Botones más grandes en paneles,
+  pedal con flechas verdes, menú, dificultad, sonido y De nuevo,
+  aplicando las skills gamedev instaladas: game-ui-ux (objetivos
+  táctiles grandes, foco visible, verificado en 915×412, 960×432 y
+  800×360 sin cortes), input-systems (toque directo sin retardo) y
+  game-feel (squash al presionar con regreso a reposo).
+- **Escena con las proporciones del original (v7)**: la banda ya no es
+  una tira, es una superficie superior ancha gris oscuro en perspectiva
+  (trapecio con segmentos y costuras diagonales que convergen, laterales
+  que se pierden hacia atrás y borde frontal con rodillos). El papel
+  blanco va acostado en perspectiva sobre esa superficie y el pastel,
+  grande, se apoya en él con sombra de contacto y se mueve por
+  estaciones sobre la banda; la plataforma lavanda con estrella amarilla
+  queda a la derecha al nivel de la banda, saliendo hacia el frente.
+  Pared durazno con dispensadores grandes al centro, TV de pedido arriba
+  a la izquierda, pantalla negra arriba a la derecha, máquina plateada
+  con botones lavanda grandes de ícono protagonista y etiqueta pequeña,
+  piso de ajedrez blanco/negro en perspectiva, pedal blanco con dos
+  botones verdes redondos grandes y cable negro a la izquierda, y bote
+  metálico grande en primer plano a la derecha.
 - **Pantalla completa real (v5)**: sin barras ni marco oscuro. La altura de
   diseño es 720 y el ancho sigue la proporción real de la pantalla, así la
   fábrica, la banda, los paneles y el piso ocupan todo el ancho (también en

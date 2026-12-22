@@ -340,7 +340,7 @@ button:active{transform:translateY(2px)}
 #pas-chorro{top:150px}
 /* Banda y pastel */
 #pas-pastel{left:620px;width:238px;bottom:46px;transition:left .85s cubic-bezier(.45,.05,.35,1),bottom .85s cubic-bezier(.3,.7,.4,1),transform .85s ease-in}
-#pas-pastel.a-la-basura{transform:translateX(-50%) rotate(320deg) scale(.35)}
+#pas-pastel.a-la-basura{transform:translateX(-50%) rotate(24deg) scale(.35)}
 #pas-caja{right:150px;bottom:40px;font-size:88px}
 /* Liam pastelero junto al bote */
 #pas-liam{position:absolute;right:14px;bottom:34px;width:132px;z-index:7;text-align:center;
@@ -641,3 +641,191 @@ html,body{width:100dvw;height:100dvh;background:#f2b28c}
 #per-escenario{flex:1.05 1 0;width:auto;min-width:0}
 #per-panel{flex:1 1 0;min-width:0}
 .barra-superior{flex-wrap:nowrap;overflow:hidden}
+
+/* ===== v6.2: charola pegada a la banda + botones grandes (skills gamedev) =====
+   game-ui-ux: objetivos táctiles grandes, foco visible, sin cortes en
+   915×412 / 960×432 / 800×360. input-systems: toque directo sin retardo.
+   game-feel: squash al presionar con regreso rápido a reposo. */
+/* La banda sube y el papel se apoya sobre su superficie: el borde trasero
+   del papel coincide con el borde superior de la banda y el frente queda
+   sobre la banda, con sombra de contacto; nada flota sobre la pared. */
+#pas-zona-cinta{height:368px}
+#pas-zona-cinta::after{top:96px;height:230px}
+#pas-cinta{height:72px}
+#pas-pastel{bottom:34px;filter:drop-shadow(0 5px 4px rgba(40,20,0,.5))}
+#pas-plataforma{bottom:30px;height:44px}
+#pas-bote-wrap{bottom:-172px}
+#pas-liam{bottom:-194px}
+#pas-dialogo-liam{bottom:-154px}
+#pas-celebracion{bottom:212px}
+#pas-mensaje{bottom:118px}
+#pas-chorro{top:152px}
+/* Máquina inferior más alta y ancha para botones grandes */
+#pas-paneles{height:242px;padding:10px calc(150px*var(--fx,1)) 10px calc(210px*var(--fx,1))}
+.panel{padding:7px 9px 8px}
+.panel h3{font-size:19px;margin-bottom:5px}
+.panel-opciones{gap:7px}
+.opcion{min-height:58px;font-size:17px;padding:4px 6px;border-radius:14px;
+  transition:transform .08s ease-out,box-shadow .08s ease-out}
+.opcion .op-icono{width:56px;height:30px}
+.opcion .op-icono svg{max-width:56px;max-height:30px}
+.opcion:active{transform:translateY(3px) scale(.97)}
+.panel-opciones.rejilla{gap:7px}
+.panel-opciones.rejilla .opcion,.panel[data-panel="extras"] .opcion{min-height:92px;font-size:16.5px}
+.panel-opciones.rejilla .op-icono{width:54px;height:48px}
+.panel-opciones.rejilla .op-icono svg{max-width:54px;max-height:48px}
+.panel .panel-nota{font-size:16px;padding:6px}
+/* Pedal y flechas verdes más grandes */
+#pas-pedal{width:392px;height:104px}
+#pas-pedal-base{height:92px;bottom:4px;gap:26px}
+.btn-flecha{width:132px;height:72px;font-size:44px;transition:transform .08s ease-out,box-shadow .08s ease-out}
+.btn-flecha:active{transform:translateY(5px) scale(.96)}
+#pas-cable{left:-140px;top:-24px}
+.btn-reiniciar{font-size:27px;padding:10px 20px}
+.btn-reiniciar span{font-size:17px}
+#pas-ayuda{font-size:20px;padding:10px 16px}
+#pas-estacion{font-size:25px}
+.pas-ayuda-sub{font-size:17px}
+/* Barra superior de la pastelería: menú, dificultad y sonido grandes */
+#pantalla-pasteleria .btn-volver{font-size:19px;padding:10px 20px}
+#pas-dificultades{padding:6px;gap:7px}
+#pas-dificultades button{font-size:17px;padding:9px 19px}
+#pantalla-pasteleria .barra-superior .btn-sonido{width:54px;height:54px;font-size:25px}
+/* Menú principal: botones protagonistas más grandes */
+#menu-gancho{top:66.2%;font-size:28px;padding:10px 34px}
+.btn-menu{padding:14px 18px 11px;transition:transform .1s ease-out,box-shadow .1s ease-out}
+.btn-pasteleria{padding:18px 20px 14px}
+.btn-menu-icono{font-size:43px}.btn-pasteleria .btn-menu-icono{font-size:55px}
+.btn-menu-titulo{font-size:34px}.btn-pasteleria .btn-menu-titulo{font-size:42px}
+.btn-menu-sub{font-size:19px}
+.btn-menu-record{font-size:17px}
+.btn-menu:active{transform:translateY(6px) scale(.98)}
+#btn-como-jugar{font-size:24px;padding:15px 30px}
+#btn-sonido-menu{width:66px;height:66px;font-size:31px}
+.btn-volver{font-size:23px;padding:12px 24px}
+.barra-superior .btn-sonido{width:56px;height:56px;font-size:27px}
+/* Memorama y personaje: botones principales más grandes */
+.btn-comodin{font-size:41px;padding:15px}
+.btn-comodin strong{font-size:27px}
+.btn-comodin span{font-size:18px}
+.btn-verde-chico{font-size:30px;padding:15px 30px}
+.btn-verde-chico span{font-size:21px}
+.btn-verde-grande{font-size:35px;padding:23px 50px}
+.rasgo-btn{font-size:20px;padding:13px 4px;transition:transform .08s ease-out}
+.rasgo-btn:active{transform:translateY(3px) scale(.97)}
+.rasgo-fila h3{font-size:23px}
+.velo-opciones button{padding:18px}
+.velo-opciones button strong{font-size:32px}
+.velo-opciones button span{font-size:20px}
+#pas-demo-botones button{font-size:23px;padding:14px 34px}
+button{touch-action:manipulation}
+/* v6.2 ajuste tras captura: tercera fila completa sin corte */
+.panel h3{margin-bottom:3px}
+.panel[data-panel="extras"] h3{font-size:16px;white-space:nowrap}
+.panel-opciones{gap:6px}
+.opcion{min-height:54px}
+.panel-opciones.rejilla{gap:6px}
+.panel-opciones.rejilla .opcion,.panel[data-panel="extras"] .opcion{min-height:86px}
+/* v6.2 ajuste 2: contenido de botón dentro del panel, gancho sin tapar */
+.opcion{padding:2px 6px;font-size:16.5px;line-height:1.15}
+.opcion .op-icono{height:23px}
+.opcion .op-icono svg{max-height:23px}
+.panel-opciones.rejilla .opcion,.panel[data-panel="extras"] .opcion{padding:3px 2px}
+.panel-opciones.rejilla .op-icono{height:44px}
+.panel-opciones.rejilla .op-icono svg{max-height:44px}
+#menu-gancho{top:63.2%}
+
+/* ===== v7: escena con las proporciones de la captura original =====
+   Banda = superficie ancha en perspectiva (trapecio con costuras que
+   convergen y rodillos al frente), pastel grande apoyado sobre el papel
+   en esa superficie, plataforma con estrella al nivel de la banda,
+   máquina plateada con ícono protagonista, piso en perspectiva, pedal
+   redondo con cable y bote grande en primer plano. */
+#pas-zona-cinta{height:384px;background:
+  linear-gradient(90deg,rgba(150,70,40,.55) 0,rgba(150,70,40,0) 190px,rgba(150,70,40,0) calc(100% - 190px),rgba(150,70,40,.55) 100%),
+  radial-gradient(ellipse 760px 360px at 54% 30%,rgba(255,242,228,.85),rgba(255,242,228,0) 72%),
+  linear-gradient(180deg,#f4b48d 0%,#eda27a 55%,#e58f66 100%)}
+#pas-zona-cinta::after{left:calc(300px*var(--fx,1));top:104px;width:calc(820px*var(--fx,1));height:250px;opacity:.5}
+/* TV de pedido y pantalla de puntos, grandes como el original */
+#pas-pedido{left:14px;top:12px;width:218px;border-width:10px;border-color:#7fb6d9;
+  background:linear-gradient(180deg,#e9d8ff,#cdb2f5 75%,#b794f2);
+  box-shadow:0 10px 22px rgba(60,30,0,.4),inset 0 2px 0 #fff}
+#pas-pedido-mini{height:112px}#pas-pedido-mini svg{height:112px}
+#pas-pedido-texto{font-size:13px;min-height:34px}
+#pas-pantalla-puntos{right:14px;top:12px;width:196px;border-width:9px}
+/* Dispensadores grandes colgando al centro */
+#pas-dispensadores{left:calc(236px*var(--fx,1));right:calc(222px*var(--fx,1));top:0;height:246px}
+.dispensador{width:178px}
+.dispensador svg{width:178px;height:167px}
+#pas-chorro{top:158px}
+/* La banda: superficie ancha en perspectiva, ya no una tira */
+#pas-cinta{height:132px;background:none;border-top:none;box-shadow:none;z-index:3}
+#pas-cinta::before{content:none}
+#pas-banda-svg{position:absolute;inset:0;width:100%;height:100%;display:block;
+  filter:drop-shadow(0 -3px 6px rgba(60,30,0,.35))}
+/* Pastel grande sobre el papel, apoyado en la superficie de la banda */
+#pas-pastel{width:262px;bottom:16px;z-index:6;
+  filter:drop-shadow(0 7px 5px rgba(30,18,4,.45))}
+/* Plataforma lavanda con estrella al nivel de la banda, hacia el frente */
+#pas-plataforma{right:calc(104px*var(--fx,1));bottom:34px;width:196px;height:66px;z-index:5;
+  transform:perspective(300px) rotateX(46deg);border-radius:8px;
+  background:linear-gradient(180deg,#e2d4ff,#b794f2);
+  box-shadow:0 16px 20px rgba(40,20,0,.45)}
+#pas-plataforma span{font-size:52px;color:#ffe98a;transform:scaleY(.72)}
+/* Bote metálico grande en primer plano sobre el ajedrez */
+#pas-bote-wrap{right:calc(18px*var(--fx,1));bottom:-300px;width:168px;z-index:13}
+#pas-bote{width:168px}
+#pas-liam{right:calc(196px*var(--fx,1));bottom:-252px}
+#pas-dialogo-liam{right:calc(410px*var(--fx,1));bottom:-196px}
+#pas-celebracion{left:calc(1062px*var(--fx,1));bottom:238px}
+#pas-mensaje{bottom:146px}
+/* Máquina plateada: paneles con botón lavanda grande e ícono protagonista */
+#pas-paneles{height:226px;padding:10px calc(196px*var(--fx,1)) 10px calc(204px*var(--fx,1));
+  background:
+    repeating-linear-gradient(90deg,rgba(90,100,118,.4) 0 3px,transparent 3px 196px),
+    linear-gradient(180deg,#fbfcfe 0%,#e2e8f1 36%,#aeb7c6 84%,#8d96a6 100%);
+  border-top:7px solid #565d68;box-shadow:inset 0 3px 0 #fff,inset 0 -20px 28px rgba(70,85,110,.45)}
+.panel{border-radius:10px;padding:6px 9px 7px}
+.panel h3{font-size:16px;margin-bottom:4px;color:#4a5468}
+.opcion{min-height:56px;font-size:14.5px;gap:0;padding:2px 6px;line-height:1.12}
+.opcion .op-icono{width:72px;height:34px}
+.opcion .op-icono svg{max-width:72px;max-height:34px}
+.panel-opciones.rejilla .opcion,.panel[data-panel="extras"] .opcion{min-height:88px;font-size:14px}
+.panel-opciones.rejilla .op-icono{width:64px;height:52px}
+.panel-opciones.rejilla .op-icono svg{max-width:64px;max-height:52px}
+/* Piso de ajedrez en perspectiva */
+#pas-piso{height:110px;overflow:hidden;background:#17171c}
+#pas-piso::before{content:"";position:absolute;left:-25%;right:-25%;top:-6px;bottom:-120px;z-index:0;
+  background:linear-gradient(180deg,rgba(0,0,0,.42),rgba(255,255,255,.10) 55%,rgba(0,0,0,.18)),
+    repeating-conic-gradient(#f6f6f8 0% 25%,#101014 0% 50%) 0 0/150px 150px;
+  transform:perspective(420px) rotateX(52deg);transform-origin:50% 0}
+#pas-piso>*{position:relative;z-index:2}
+/* Pedal blanco con dos botones verdes redondos grandes y cable a la izquierda */
+#pas-pedal{width:400px;height:106px;margin-left:calc(96px*var(--fx,1))}
+#pas-pedal-base{left:44px;height:96px;bottom:2px;gap:30px;border-radius:16px;
+  background:linear-gradient(180deg,#ffffff,#e8edf4 60%,#bcc6d6);border:3px solid #8d96a6;
+  transform:perspective(340px) rotateX(16deg);
+  box-shadow:0 16px 24px rgba(0,0,0,.5),inset 0 2px 0 #fff}
+.btn-flecha{width:124px;height:84px;border-radius:50%;font-size:46px;
+  box-shadow:0 10px 0 #14540a,0 18px 22px rgba(0,0,0,.45),inset 0 4px 0 rgba(255,255,255,.9),inset 0 -14px 20px rgba(10,70,0,.45)}
+.btn-flecha:active{transform:translateY(7px) scale(.96);box-shadow:0 3px 0 #14540a,0 8px 12px rgba(0,0,0,.45),inset 0 4px 0 rgba(255,255,255,.9)}
+#pas-cable{left:-168px;top:-38px;width:264px;height:84px}
+#pas-ayuda{margin-right:calc(186px*var(--fx,1))}
+#pas-demo{bottom:132px}
+/* v7 ajuste tras comparar contra la captura: paneles completos sin corte,
+   cable visible sobre el piso y estrella protagonista */
+#pas-zona-cinta{height:372px}
+#pas-paneles{height:238px}
+.opcion{min-height:54px}
+.opcion .op-icono{height:32px}
+.opcion .op-icono svg{max-height:32px}
+#pas-plataforma span{font-size:64px}
+#pas-cable{left:-104px;top:0;width:228px;height:76px}
+/* v7 ajuste 2: máquina más alta para que título y 3 filas quepan enteros */
+#pas-zona-cinta{height:358px}
+#pas-paneles{height:252px}
+#pas-bote-wrap{bottom:-314px}
+#pas-liam{bottom:-266px}
+#pas-dialogo-liam{bottom:-210px}
+#pas-celebracion{bottom:224px}
+#pas-mensaje{bottom:132px}

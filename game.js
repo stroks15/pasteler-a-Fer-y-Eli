@@ -133,7 +133,7 @@ function chispasSVG(tipo, cx, cy, r) {
     : tipo === "chocolate" ? ["#3d1d0d", "#5a2d18"] : ["#ffffff", "#ffd7ec", "#cfe9ff"];
   var puntos = [[-.55,-.3],[-.2,-.5],[.25,-.45],[.6,-.2],[-.7,.05],[-.35,-.05],[.05,-.18],[.45,.05],[.75,.2],[-.5,.3],[-.1,.22],[.3,.35],[0,.5],[-.75,-.35],[.15,-.62]];
   return puntos.map(function (p, i) {
-    var x = cx + p[0] * r, y = cy + p[1] * r, c = colores[i % colores.length];
+    var x = cx + p[0] * r, y = cy + p[1] * r * 0.48, c = colores[i % colores.length];
     if (tipo === "perlas") return '<circle cx="' + x + '" cy="' + y + '" r="5.5" fill="' + c + '" stroke="rgba(0,0,0,.18)"/>';
     return '<rect x="' + (x - 8) + '" y="' + (y - 3) + '" width="16" height="6" rx="3" fill="' + c +
       '" transform="rotate(' + ((i * 47) % 160 - 80) + " " + x + " " + y + ')"/>';
@@ -162,46 +162,141 @@ function decoracionSVG(tipo, cx, cy) {
   return "";
 }
 var contadorSVG = 0;
-/* Pastel por capas como la captura original: masa, franja de relleno,
-   segunda capa de masa y betún chorreando, con chispas, decoración y vela. */
+/* ===== Pastel ACOSTADO con efecto 3D (como el original) =====
+   Cara superior en perspectiva inclinada (~40° desde arriba) con
+   extrusión lateral sombreada: círculo→elipse, cuadrado→rombo en
+   perspectiva, corazón achatado. El molde vacío es charola metálica
+   acostada con hueco interior. Nada va levantado de frente. */
+function rutaCara(forma, cx, cy, rx, ry) {
+  if (forma === "circulo")
+    return "M " + (cx - rx) + " " + cy + " a " + rx + " " + ry + " 0 1 0 " + (2 * rx) + " 0 a " + rx + " " + ry + " 0 1 0 " + (-2 * rx) + " 0 Z";
+  if (forma === "cuadrado") {
+    var q = 14;
+    return "M " + cx + " " + (cy - ry) +
+      " L " + (cx + rx - q) + " " + (cy - q * 0.45) + " q " + q + " " + (q * 0.45) + " " + (q * 0.4) + " " + (q * 0.9) +
+      " L " + (cx + q * 0.4) + " " + (cy + ry - q * 0.45) + " q " + (-q * 0.4) + " " + (q * 0.45) + " " + (-q * 0.8) + " 0" +
+      " L " + (cx - rx + q * 0.4) + " " + (cy + q * 0.45) + " q " + (-q * 0.4) + " " + (-q * 0.45) + " " + (q * 0.6) + " " + (-q * 0.9) +
+      " Z";
+  }
+  /* corazón achatado en perspectiva: misma silueta, eje Y comprimido */
+  var s = ry / 88;
+  return "M " + cx + " " + (cy + 84 * s) +
+    " C " + (cx - rx * 1.08) + " " + (cy + 8 * s) + " " + (cx - rx * 0.78) + " " + (cy - 84 * s) + " " + (cx - rx * 0.34) + " " + (cy - 84 * s) +
+    " C " + (cx - rx * 0.1) + " " + (cy - 84 * s) + " " + cx + " " + (cy - 54 * s) + " " + cx + " " + (cy - 38 * s) +
+    " C " + cx + " " + (cy - 54 * s) + " " + (cx + rx * 0.1) + " " + (cy - 84 * s) + " " + (cx + rx * 0.34) + " " + (cy - 84 * s) +
+    " C " + (cx + rx * 0.78) + " " + (cy - 84 * s) + " " + (cx + rx * 1.08) + " " + (cy + 8 * s) + " " + cx + " " + (cy + 84 * s) + " Z";
+}
+/* Extrusión: copias de la cara desplazadas hacia abajo, por bandas de color.
+   bandas: [{hasta: fracción desde arriba, color}] de arriba a abajo. */
+function extrusionSVG(forma, cx, cy, rx, ry, grosor, bandas) {
+  var s = "", paso = 3;
+  for (var d = grosor; d > 0; d -= paso) {
+    var frac = d / grosor, color = bandas[bandas.length - 1].color;
+    for (var i = 0; i < bandas.length; i++) if (frac <= bandas[i].hasta) { color = bandas[i].color; break; }
+    s += '<path d="' + rutaCara(forma, cx, cy + d, rx, ry) + '" fill="' + color + '"/>';
+  }
+  return s;
+}
+/* Charola/molde de hornear del original: bajo y plano sobre el papel,
+   borde metálico delgado brillante, interior hueco claro con sombra
+   interior suave y poca altura lateral. Si lleva masa, ésta lo llena
+   a ras del borde (todavía no es el pastel crecido). */
+function charolaSVG(forma, cx, cy, rx, ry, uid, masa) {
+  var borde = rutaCara(forma, cx, cy, rx, ry);
+  var s = extrusionSVG(forma, cx, cy, rx, ry, 10,
+      [{ hasta: 0.45, color: "#aeb8c6" }, { hasta: 1, color: "#79838f" }]) +
+    /* borde metálico delgado y brillante */
+    '<path d="' + borde + '" fill="url(#' + uid + 'metal)" stroke="#646d7a" stroke-width="2.5"/>' +
+    '<path d="' + rutaCara(forma, cx, cy - 1, rx * 0.965, ry * 0.94) + '" fill="#eef2f8"/>' +
+    /* pared interior: sombra suave que da el hueco */
+    '<path d="' + rutaCara(forma, cx, cy + 2, rx * 0.925, ry * 0.87) + '" fill="#7e8898"/>';
+  if (masa) {
+    /* masa a ras del borde, dentro de la charola */
+    s += '<path d="' + rutaCara(forma, cx, cy + 4, rx * 0.885, ry * 0.8) +
+      '" fill="url(#' + uid + 'm)" stroke="' + masa.oscuro + '" stroke-width="2"/>' +
+      '<ellipse cx="' + (cx - rx * 0.34) + '" cy="' + (cy - ry * 0.2) + '" rx="' + (rx * 0.42) +
+      '" ry="' + (ry * 0.2) + '" fill="rgba(255,255,255,.4)" transform="rotate(-8 ' +
+      (cx - rx * 0.34) + " " + (cy - ry * 0.2) + ')"/>';
+  } else {
+    /* fondo hueco claro, gris muy claro casi blanco */
+    s += '<path d="' + rutaCara(forma, cx, cy + 5, rx * 0.87, ry * 0.78) +
+      '" fill="url(#' + uid + 'fondo)" stroke="rgba(100,109,122,.45)" stroke-width="1.5"/>' +
+      /* sombra interior suave pegada al borde trasero */
+      '<path d="' + rutaCara(forma, cx, cy + 2, rx * 0.845, ry * 0.72) +
+      '" fill="none" stroke="rgba(80,90,105,.5)" stroke-width="7"/>' +
+      '<ellipse cx="' + (cx - rx * 0.36) + '" cy="' + (cy + ry * 0.18) + '" rx="' + (rx * 0.4) +
+      '" ry="' + (ry * 0.17) + '" fill="rgba(255,255,255,.75)" transform="rotate(-8 ' +
+      (cx - rx * 0.36) + " " + (cy + ry * 0.18) + ')"/>';
+  }
+  /* brillo del borde frontal */
+  s += '<ellipse cx="' + (cx - rx * 0.52) + '" cy="' + (cy + ry * 0.72) + '" rx="' + (rx * 0.3) +
+    '" ry="4.5" fill="rgba(255,255,255,.8)" transform="rotate(-12 ' + (cx - rx * 0.52) +
+    " " + (cy + ry * 0.72) + ')"/>';
+  return s;
+}
 function pastelSVG(pastel, enConstruccion) {
-  var papel = '<polygon points="36,182 264,182 292,218 8,218" fill="#ffffff" stroke="#b9c2d1" stroke-width="4"/><polygon points="52,190 248,190 266,210 34,210" fill="#eef1f6"/>';
+  var papel = '<polygon points="36,166 264,166 298,218 2,218" fill="#ffffff" stroke="#aeb7c6" stroke-width="4"/>' +
+    '<polygon points="56,177 244,177 272,210 28,210" fill="#edf0f5"/>' +
+    '<polygon points="36,166 264,166 298,218 2,218" fill="none" stroke="rgba(120,130,150,.35)" stroke-width="2"/>';
   if (enConstruccion && !pastel.forma)
     return '<svg viewBox="0 0 300 222" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Papel vacío">' + papel + "</svg>";
   var masa = buscar(MASAS, pastel.masa || "vainilla"), betun = buscar(BETUNES, pastel.betun || "crema");
   var relleno = buscar(RELLENOS, pastel.relleno || "crema");
-  var cx = 150, cy = 112, r = 88, uid = "p" + (++contadorSVG);
-  var forma = rutaForma(pastel.forma, cx, cy, r);
+  var cx = 150, cy = 122, rx = 116, ry = 48, grosor = 44, uid = "p" + (++contadorSVG);
+  var cara = rutaCara(pastel.forma, cx, cy, rx, ry);
   var conVela = pastel.vela === "si";
-  return '<svg viewBox="0 0 300 222" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pastel">' +
-    '<defs><linearGradient id="' + uid + 'm" x1="0" y1="0" x2="0" y2="1">' +
+  var sombra = '<ellipse cx="' + cx + '" cy="' + (cy + ry + grosor + 4) + '" rx="' + (rx * 0.98) + '" ry="15" fill="rgba(70,40,20,.28)"/>';
+  var defs = '<defs><linearGradient id="' + uid + 'm" x1="0" y1="0" x2="0" y2="1">' +
     '<stop offset="0" stop-color="' + masa.color + '"/><stop offset="1" stop-color="' + masa.oscuro + '"/></linearGradient>' +
-    '<linearGradient id="' + uid + 'b" x1="0" y1="0" x2="0" y2="1">' +
-    '<stop offset="0" stop-color="' + betun.color + '"/><stop offset="1" stop-color="' + betun.color + '" stop-opacity=".85"/></linearGradient>' +
-    '<clipPath id="' + uid + 'c"><path d="' + forma + '"/></clipPath></defs>' +
-    papel +
-    (enConstruccion && !pastel.masa
-      ? '<path d="' + rutaForma(pastel.forma, cx, cy + 14, r * 1.04) + '" fill="#8d939e" stroke="#565d68" stroke-width="4"/>' +
-        '<path d="' + forma + '" fill="#eef1f6" stroke="#aeb7c6" stroke-width="3"/>' +
-        '<path d="' + rutaForma(pastel.forma, cx, cy - 8, r * 0.82) + '" fill="#d7dde7"/>'
-      : '<path d="' + rutaForma(pastel.forma, cx, cy + 18, r) + '" fill="' + masa.oscuro + '"/>' +
-        '<path d="' + forma + '" fill="url(#' + uid + 'm)"/>' +
-        '<g clip-path="url(#' + uid + 'c)">' +
-        (pastel.relleno ? '<rect x="20" y="' + (cy + 16) + '" width="260" height="17" fill="' + relleno.color + '"/>' +
-          '<rect x="20" y="' + (cy + 31) + '" width="260" height="5" fill="' + relleno.oscuro + '"/>' : "") +
-        '<rect x="20" y="' + (cy - 30) + '" width="260" height="6" fill="rgba(0,0,0,.18)"/>' +
-        (pastel.betun ? '<path d="M 20 ' + (cy - r * 0.42) + ' q 20 34 40 6 q 18 38 38 8 q 18 36 38 7 q 18 36 38 7 q 18 34 38 6 q 18 30 38 4 q 14 20 32 2 L 280 0 L 20 0 Z" fill="url(#' + uid + 'b)"/>' : "") +
-        chispasSVG(pastel.chispas, cx, cy - 34, r * 0.92) +
-        '<ellipse cx="102" cy="56" rx="50" ry="18" fill="rgba(255,255,255,.38)" transform="rotate(-16 102 56)"/>' +
-        '<rect x="228" y="30" width="52" height="180" fill="rgba(0,0,0,.14)"/></g>' +
-        '<path d="' + forma + '" fill="none" stroke="rgba(70,35,10,.35)" stroke-width="3"/>') +
-    (pastel.decoracion ? decoracionSVG(pastel.decoracion, conVela ? cx - 34 : cx, cy - r * 0.5) : "") +
-    (conVela ? decoracionSVG("vela", cx + 40, cy - r * 0.5 + 6) : "") + "</svg>";
+    '<radialGradient id="' + uid + 'b" cx=".42" cy=".34" r=".85">' +
+    '<stop offset="0" stop-color="' + betun.chorro + '"/><stop offset=".65" stop-color="' + betun.color + '"/><stop offset="1" stop-color="' + betun.color + '"/></radialGradient>' +
+    '<linearGradient id="' + uid + 'metal" x1="0" y1="0" x2="1" y2="1">' +
+    '<stop offset="0" stop-color="#f7fafd"/><stop offset=".45" stop-color="#c3ccd9"/><stop offset=".75" stop-color="#98a2b2"/><stop offset="1" stop-color="#e6ecf4"/></linearGradient>' +
+    '<linearGradient id="' + uid + 'fondo" x1="0" y1="0" x2="0" y2="1">' +
+    '<stop offset="0" stop-color="#bcc7d6"/><stop offset=".55" stop-color="#e2e8f1"/><stop offset="1" stop-color="#f6f8fc"/></linearGradient>' +
+    '<clipPath id="' + uid + 'c"><path d="' + cara + '"/></clipPath></defs>';
+  var cuerpo;
+  if (enConstruccion && !pastel.masa) {
+    /* Molde vacío: charola baja y plana acostada sobre el papel */
+    sombra = '<ellipse cx="' + cx + '" cy="213" rx="' + (rx * 0.98) + '" ry="12" fill="rgba(40,25,10,.32)"/>';
+    cuerpo = charolaSVG(pastel.forma, cx, 156, rx + 4, ry * 0.82, uid, null);
+  } else if (enConstruccion && pastel.masa && !pastel.relleno && !pastel.betun) {
+    /* Masa recién vertida: llena la charola a ras del borde */
+    sombra = '<ellipse cx="' + cx + '" cy="213" rx="' + (rx * 0.98) + '" ry="12" fill="rgba(40,25,10,.32)"/>';
+    cuerpo = charolaSVG(pastel.forma, cx, 156, rx + 4, ry * 0.82, uid, masa);
+  } else {
+    var bandas = pastel.relleno
+      ? [{ hasta: 0.4, color: masa.oscuro }, { hasta: 0.72, color: relleno.oscuro }, { hasta: 1, color: masa.oscuro }]
+      : [{ hasta: 1, color: masa.oscuro }];
+    /* betún chorreando por el borde: capa de betún sobre el lateral superior */
+    if (pastel.betun) bandas = [{ hasta: 0.3, color: betun.color }].concat(bandas.map(function (b) {
+      return { hasta: 0.3 + b.hasta * 0.7, color: b.color };
+    }));
+    cuerpo = extrusionSVG(pastel.forma, cx, cy, rx, ry, grosor, bandas) +
+      '<path d="' + cara + '" fill="' + (pastel.betun ? "url(#" + uid + "b)" : "url(#" + uid + "m)") + '"/>' +
+      '<g clip-path="url(#' + uid + 'c)">' +
+      '<ellipse cx="' + (cx - 34) + '" cy="' + (cy - 16) + '" rx="58" ry="16" fill="rgba(255,255,255,.34)" transform="rotate(-10 ' + (cx - 34) + " " + (cy - 16) + ')"/>' +
+      (pastel.betun ? chispasSVG(pastel.chispas, cx, cy, rx * 0.82) : "") +
+      '</g>' +
+      '<path d="' + cara + '" fill="none" stroke="rgba(70,35,10,.32)" stroke-width="3"/>';
+  }
+  /* Decoración acostada sobre la cara superior; la vela sí va vertical */
+  var deco = "";
+  if (pastel.decoracion && pastel.masa)
+    deco = '<g transform="translate(' + (conVela ? cx - 36 : cx) + " " + (cy + 16) + ') scale(1 .62) translate(' +
+      (-(conVela ? cx - 36 : cx)) + " " + (-(cy + 16)) + ')">' +
+      decoracionSVG(pastel.decoracion, conVela ? cx - 36 : cx, cy + 16) + "</g>";
+  var vela = conVela && pastel.masa
+    ? '<ellipse cx="' + (cx + 42) + '" cy="' + (cy + 8) + '" rx="15" ry="5" fill="rgba(70,35,10,.3)"/>' +
+      decoracionSVG("vela", cx + 42, cy + 8) : "";
+  return '<svg viewBox="0 0 300 222" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pastel acostado">' +
+    defs + papel + sombra + cuerpo + deco + vela + "</svg>";
 }
 function iconoOpcion(atributo, opcion) {
   if (atributo === "forma")
-    return '<svg viewBox="0 0 60 48"><path d="' + rutaForma(opcion.id, 30, 24, 19) + '" fill="#e87aa8" stroke="#b03a6e" stroke-width="3"/>' +
-      '<path d="' + rutaForma(opcion.id, 30, 19, 19) + '" fill="#f7b8d0"/></svg>';
+    return '<svg viewBox="0 0 60 48">' + extrusionSVG(opcion.id, 30, 20, 24, 11, 9, [{ hasta: 1, color: "#79838f" }]) +
+      '<path d="' + rutaCara(opcion.id, 30, 20, 24, 11) + '" fill="#dfe5ee" stroke="#646d7a" stroke-width="2.5"/>' +
+      '<path d="' + rutaCara(opcion.id, 30, 21, 19, 8) + '" fill="#f6f8fc" stroke="rgba(100,109,122,.5)" stroke-width="1.5"/></svg>';
   if (atributo === "masa")
     return '<svg viewBox="0 0 60 48"><path d="M6 16 h48 q-2 22-24 22 q-22 0-24-22 Z" fill="#f4f7fb" stroke="#8a93a5" stroke-width="3"/>' +
       '<ellipse cx="30" cy="16" rx="24" ry="7" fill="' + opcion.color + '" stroke="' + opcion.oscuro + '" stroke-width="2.5"/>' +
@@ -588,7 +683,7 @@ var Pasteleria = {
     $("#pas-liam").classList.add("oculto");
     $("#pas-dialogo-liam").classList.add("oculto");
     this.estacion = 0;
-    pastelEl.style.transition = "none"; pastelEl.style.left = (270 * factorX()) + "px"; pastelEl.style.bottom = "46px";
+    pastelEl.style.transition = "none"; pastelEl.style.left = (270 * factorX()) + "px"; pastelEl.style.bottom = "18px";
     void pastelEl.offsetWidth;
     pastelEl.style.transition = ""; pastelEl.style.left = (this.estaciones()[0].x * factorX()) + "px";
     AudioJuego.cinta();
@@ -732,7 +827,7 @@ var Pasteleria = {
     chorro.style.left = x + "px"; chorro.style.background = color;
     chorro.style.height = "0px"; chorro.classList.add("fluyendo");
     disp.classList.add("activo");
-    requestAnimationFrame(function () { chorro.style.height = "118px"; });
+    requestAnimationFrame(function () { chorro.style.height = "148px"; });
     setTimeout(function () {
       chorro.classList.remove("fluyendo"); chorro.style.height = "0px";
       disp.classList.remove("activo");

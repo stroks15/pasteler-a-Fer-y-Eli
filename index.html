@@ -96,7 +96,46 @@
           <p id="pas-dialogo-revisa"></p>
         </div>
         <div id="pas-celebracion" aria-hidden="true"></div>
-        <div id="pas-cinta" aria-hidden="true"><div id="pas-cinta-rodillos"></div></div>
+        <div id="pas-cinta" aria-hidden="true">
+          <!-- Banda ancha en perspectiva como el original: superficie superior
+               en trapecio, segmentos con costuras que convergen, laterales que
+               se pierden hacia atrás y borde frontal con rodillos. -->
+          <svg id="pas-banda-svg" viewBox="0 0 1280 132" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="banda-sombra" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#000" stop-opacity=".38"/>
+                <stop offset=".35" stop-color="#000" stop-opacity="0"/>
+                <stop offset=".82" stop-color="#fff" stop-opacity=".10"/>
+                <stop offset="1" stop-color="#000" stop-opacity=".42"/>
+              </linearGradient>
+            </defs>
+            <!-- laterales que se pierden hacia atrás -->
+            <polygon points="0,64 196,6 196,34 0,112" fill="#33373f"/>
+            <polygon points="1280,64 1084,6 1084,34 1280,112" fill="#33373f"/>
+            <polygon points="0,64 196,6 196,16 0,78" fill="#454b55"/>
+            <polygon points="1280,64 1084,6 1084,16 1280,78" fill="#454b55"/>
+            <!-- segmentos de la superficie: costuras diagonales convergentes -->
+            <g stroke="#22262d" stroke-width="3">
+              <polygon points="196,34 344,34 213,112 0,112" fill="#4b515b"/>
+              <polygon points="344,34 492,34 427,112 213,112" fill="#41474f"/>
+              <polygon points="492,34 640,34 640,112 427,112" fill="#4b515b"/>
+              <polygon points="640,34 788,34 853,112 640,112" fill="#41474f"/>
+              <polygon points="788,34 936,34 1067,112 853,112" fill="#4b515b"/>
+              <polygon points="936,34 1084,34 1280,112 1067,112" fill="#41474f"/>
+            </g>
+            <polygon points="196,34 1084,34 1280,112 0,112" fill="url(#banda-sombra)"/>
+            <line x1="196" y1="34" x2="1084" y2="34" stroke="#9aa3b2" stroke-width="4"/>
+            <!-- borde frontal con rodillos -->
+            <rect x="0" y="112" width="1280" height="20" fill="#262a31"/>
+            <rect x="0" y="112" width="1280" height="5" fill="#7d8794"/>
+            <g fill="#14171c" stroke="#aeb7c6" stroke-width="3">
+              <circle cx="28" cy="122" r="7"/><circle cx="213" cy="122" r="7"/>
+              <circle cx="427" cy="122" r="7"/><circle cx="640" cy="122" r="7"/>
+              <circle cx="853" cy="122" r="7"/><circle cx="1067" cy="122" r="7"/>
+              <circle cx="1252" cy="122" r="7"/>
+            </g>
+          </svg>
+        </div>
         <div id="pas-mensaje" aria-live="polite"></div>
       </div>
 
