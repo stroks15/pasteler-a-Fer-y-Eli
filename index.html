@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#7b2d8b">
+<title>Fábrica de Pasteles Fer y Eli</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="marco">
+  <div id="escenario">
+
+    <!-- ===== MENÚ PRINCIPAL ===== -->
+    <section id="pantalla-menu" class="pantalla activa">
+      <img id="logo-menu" alt="Fábrica de Pasteles Fer y Eli">
+      <div id="menu-botones">
+        <button class="btn-menu btn-memorama" data-ir="memorama">
+          <span class="btn-menu-icono" aria-hidden="true">♥ ★</span>
+          <span class="btn-menu-titulo">Memorama</span>
+          <span class="btn-menu-sub">Encuentra las parejas</span>
+          <span class="btn-menu-record" id="record-memorama"></span>
+        </button>
+        <button class="btn-menu btn-pasteleria" data-ir="pasteleria">
+          <span class="btn-menu-icono" aria-hidden="true">🎂</span>
+          <span class="btn-menu-titulo">La Pastelería</span>
+          <span class="btn-menu-sub">Prepara los pedidos en la cinta</span>
+          <span class="btn-menu-record" id="record-pasteleria"></span>
+        </button>
+        <button class="btn-menu btn-personaje" data-ir="personaje">
+          <span class="btn-menu-icono" aria-hidden="true">🎭</span>
+          <span class="btn-menu-titulo">Adivina el personaje</span>
+          <span class="btn-menu-sub">¿Quién está tras la cortina?</span>
+          <span class="btn-menu-record" id="record-personaje"></span>
+        </button>
+      </div>
+      <button id="btn-sonido-menu" class="btn-sonido" aria-label="Activar o silenciar el sonido">♪</button>
+    </section>
+
+    <!-- ===== LA PASTELERÍA ===== -->
+    <section id="pantalla-pasteleria" class="pantalla">
+      <header class="barra-superior">
+        <button class="btn-volver" data-volver aria-label="Volver al menú">◀ Menú</button>
+        <h1 class="titulo-juego">🍰 La Pastelería</h1>
+        <div class="chip chip-puntos">⭐ <span id="pas-puntos">0</span></div>
+        <div class="chip chip-racha">🔥 Racha <span id="pas-racha">0</span></div>
+        <div id="pas-dificultades" role="group" aria-label="Nivel de dificultad">
+          <button data-dificultad="principiante">Principiante</button>
+          <button data-dificultad="intermedio">Intermedio</button>
+          <button data-dificultad="avanzado">Avanzado</button>
+        </div>
+        <button class="btn-sonido" data-sonido aria-label="Activar o silenciar el sonido">♪</button>
+      </header>
+
+      <div id="pas-zona-cinta">
+        <div id="pas-pedido" aria-live="polite">
+          <div id="pas-pedido-titulo">📋 Pedido</div>
+          <div id="pas-pedido-mini"></div>
+          <div id="pas-pedido-texto"></div>
+          <div id="pas-tiempo-barra"><div id="pas-tiempo-relleno"></div></div>
+          <div id="pas-tiempo-texto">⏱ 90 s</div>
+        </div>
+
+        <div id="pas-dispensadores" aria-hidden="true"></div>
+        <div id="pas-chorro" aria-hidden="true"></div>
+        <div id="pas-pastel"></div>
+        <div id="pas-caja" aria-hidden="true">📦</div>
+        <div id="pas-cinta" aria-hidden="true"><div id="pas-cinta-rodillos"></div></div>
+        <div id="pas-mensaje" aria-live="polite"></div>
+      </div>
+
+      <div id="pas-paneles"></div>
+
+      <footer id="pas-piso">
+        <button id="pas-reiniciar" class="btn-verde btn-verde-chico">↩<span>Empezar de nuevo</span></button>
+        <div id="pas-ayuda">Toca las opciones para armar el pastel igualito al pedido.</div>
+        <button id="pas-entregar" class="btn-verde btn-verde-grande">Entregar pastel ➜</button>
+      </footer>
+
+      <div id="pas-velo" class="velo">
+        <div class="tarjeta-velo">
+          <h2>🍰 La Pastelería</h2>
+          <p>Arma cada pastel igualito al pedido antes de que se acabe el tiempo y entrégalo en la caja.</p>
+          <div class="velo-opciones">
+            <button data-empezar="principiante"><strong>Principiante</strong><span>Forma, masa y betún · 90 s</span></button>
+            <button data-empezar="intermedio"><strong>Intermedio</strong><span>+ chispas · 75 s</span></button>
+            <button data-empezar="avanzado"><strong>Avanzado</strong><span>+ decoración · 60 s</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MEMORAMA ===== -->
+    <section id="pantalla-memorama" class="pantalla">
+      <header class="barra-superior">
+        <button class="btn-volver" data-volver aria-label="Volver al menú">◀ Menú</button>
+        <h1 class="titulo-juego">🃏 Memorama</h1>
+        <div class="chip">Nivel <span id="mem-nivel">1</span></div>
+        <div class="chip chip-puntos">⭐ <span id="mem-puntos">0</span></div>
+        <div class="chip">Parejas <span id="mem-parejas">0/6</span></div>
+        <div class="chip">⏱ <span id="mem-tiempo">90</span> s</div>
+        <button class="btn-sonido" data-sonido aria-label="Activar o silenciar el sonido">♪</button>
+      </header>
+      <div id="mem-zona">
+        <div id="mem-tablero"></div>
+        <aside id="mem-lateral">
+          <h2>Comodines</h2>
+          <button id="mem-vistazo" class="btn-comodin">👀<strong>Vistazo</strong><span>Voltea todas 2 s</span></button>
+          <button id="mem-reloj" class="btn-comodin">⏰<strong>Reloj</strong><span>+20 segundos</span></button>
+          <button id="mem-bufon" class="btn-comodin">🃏<strong>Bufón</strong><span>Mezcla las cartas</span></button>
+          <div id="mem-mensaje" aria-live="polite">Toca dos cartas para encontrar la pareja.</div>
+          <button id="mem-reiniciar" class="btn-verde btn-verde-chico">↩<span>Reiniciar nivel</span></button>
+        </aside>
+      </div>
+      <div id="mem-velo" class="velo oculto">
+        <div class="tarjeta-velo">
+          <h2 id="mem-velo-titulo">¡Nivel completado!</h2>
+          <p id="mem-velo-texto"></p>
+          <div class="velo-opciones">
+            <button id="mem-siguiente"><strong>Siguiente nivel ➜</strong></button>
+            <button data-volver><strong>Volver al menú</strong></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ADIVINA EL PERSONAJE ===== -->
+    <section id="pantalla-personaje" class="pantalla">
+      <header class="barra-superior">
+        <button class="btn-volver" data-volver aria-label="Volver al menú">◀ Menú</button>
+        <h1 class="titulo-juego">🎭 Adivina el personaje</h1>
+        <div class="chip chip-puntos">⭐ <span id="per-puntos">0</span></div>
+        <div class="chip">Intentos <span id="per-intentos">6</span></div>
+        <button class="btn-sonido" data-sonido aria-label="Activar o silenciar el sonido">♪</button>
+      </header>
+      <div id="per-zona">
+        <div id="per-escenario">
+          <div id="per-cortina">
+            <div id="per-oculto"></div>
+            <div class="cortina-mitad cortina-izq"></div>
+            <div class="cortina-mitad cortina-der"></div>
+            <div id="per-cortina-letrero">¿Quién soy?</div>
+          </div>
+          <div id="per-mensaje" aria-live="polite">Elige los rasgos y toca «¡Ese es!».</div>
+          <div id="per-historial"></div>
+        </div>
+        <div id="per-panel">
+          <div id="per-vista"></div>
+          <div id="per-opciones"></div>
+          <div id="per-acciones">
+            <button id="per-nuevo" class="btn-verde btn-verde-chico">↩<span>Otro personaje</span></button>
+            <button id="per-adivinar" class="btn-verde btn-verde-grande">¡Ese es! ➜</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+<script src="logo.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
