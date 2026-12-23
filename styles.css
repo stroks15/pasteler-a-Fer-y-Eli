@@ -829,3 +829,159 @@ button{touch-action:manipulation}
 #pas-dialogo-liam{bottom:-210px}
 #pas-celebracion{bottom:224px}
 #pas-mensaje{bottom:132px}
+
+/* ===== v7.1: pastel con forma y altura + columnas alineadas =====
+   Cada panel centrado bajo su dispensador/manga (posiciones que pone
+   alinearColumnas en game.js); sacudida al avanzar sin elegir. */
+#pas-dispensadores{left:0;right:0}
+.dispensador{position:absolute;top:0;width:168px;transform:translateX(-50%)}
+.dispensador svg{width:168px;height:158px}
+.dispensador.estacion-actual{transform:translateX(-50%) translateY(8px) scale(1.07)}
+.dispensador.activo{transform:translateX(-50%) translateY(12px)}
+#pas-paneles{position:relative}
+#pas-paneles .panel{position:absolute;top:10px;bottom:8px;margin:0;transform:translateX(-50%)}
+.panel.sacudida{animation:panel-sacudida .45s}
+@keyframes panel-sacudida{0%,100%{margin-left:0}20%{margin-left:-9px}40%{margin-left:9px}60%{margin-left:-6px}80%{margin-left:6px}}
+@media (prefers-reduced-motion:reduce){.panel.sacudida{animation:none}}
+
+/* ===== v8: rediseño isométrico 3/4 como la Imagen 2 =====
+   Banda en perspectiva con entrada/salida, pastel proporcional sobre
+   servilleta inclinada, dispensadores brillantes, paneles metálicos
+   integrados, pedal físico 3D con cable y marcos laterales azules
+   como parte de la escena (pantalla completa intacta). La lógica,
+   estaciones, dificultades y Liam solo al fallar no cambian. */
+#pas-zona-cinta{height:376px;background:
+  radial-gradient(ellipse 820px 380px at 54% 26%,rgba(255,243,230,.9),rgba(255,243,230,0) 72%),
+  linear-gradient(180deg,#f6b48d 0%,#efa07c 52%,#e68d68 100%)}
+/* marcos laterales azul brillante de la escena */
+#pas-zona-cinta::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:
+    linear-gradient(90deg,#0b6fd6 0,#35b6f2 34px,#7fd4ff 46px,rgba(127,212,255,0) 58px,
+      rgba(127,212,255,0) calc(100% - 58px),#7fd4ff calc(100% - 46px),#35b6f2 calc(100% - 34px),#0b6fd6 100%),
+    radial-gradient(ellipse 120px 300px at 8px 40%,rgba(255,255,255,.5),rgba(255,255,255,0) 70%),
+    radial-gradient(ellipse 120px 300px at calc(100% - 8px) 40%,rgba(255,255,255,.5),rgba(255,255,255,0) 70%);
+  box-shadow:inset 58px 0 34px -30px rgba(60,30,10,.55),inset -58px 0 34px -30px rgba(60,30,10,.55)}
+#pas-zona-cinta::after{z-index:0;left:calc(310px*var(--fx,1));top:92px;
+  width:calc(860px*var(--fx,1));height:262px;opacity:.42}
+/* HUD retro: pedido a la izquierda, puntos a la derecha */
+#pas-pedido{left:58px;top:12px;width:212px;z-index:9}
+#pas-pedido-mini{height:104px}#pas-pedido-mini svg{height:104px}
+#pas-pantalla-puntos{right:58px;top:12px;width:190px;z-index:9}
+#pantalla-pasteleria .btn-volver{margin-left:48px}
+#pantalla-pasteleria .barra-superior .btn-sonido{margin-right:calc(258px*var(--fx,1))}
+/* Dispensadores grandes y brillantes sobre su segmento/panel */
+#pas-dispensadores{z-index:7}
+.dispensador{width:196px;filter:drop-shadow(0 10px 9px rgba(90,45,0,.4))}
+.dispensador svg{width:196px;height:184px}
+.dispensador.estacion-actual{z-index:8;
+  filter:drop-shadow(0 0 15px rgba(255,217,77,.95)) drop-shadow(0 10px 9px rgba(90,45,0,.4))}
+#pas-chorro{top:172px;z-index:6}
+/* Banda isométrica: superficie ancha con volumen */
+#pas-cinta{height:124px;z-index:3}
+#pas-banda-svg{filter:drop-shadow(0 -4px 7px rgba(60,30,0,.4))}
+/* Pastel proporcional al ancho de la banda, asentado sin flotar */
+#pas-pastel{width:196px;bottom:14px;z-index:6;
+  filter:drop-shadow(0 6px 5px rgba(30,18,4,.4))}
+/* Plataforma morada con estrella, en la misma perspectiva inclinada */
+#pas-plataforma{right:calc(82px*var(--fx,1));bottom:42px;width:192px;height:74px;z-index:5;
+  transform:none;border:none;border-radius:0;
+  clip-path:polygon(13% 0,100% 20%,87% 100%,0 80%);
+  background:linear-gradient(180deg,#e6dbff 0%,#b794f2 55%,#8f6fd8 100%);
+  filter:drop-shadow(0 14px 12px rgba(40,20,0,.45))}
+#pas-plataforma span{font-size:58px;transform:scaleY(.62) rotate(-7deg);
+  color:#ffe98a;text-shadow:0 2px 3px rgba(90,60,0,.55)}
+/* Bote metálico cilíndrico en primer plano */
+#pas-bote-wrap{right:calc(30px*var(--fx,1));bottom:-292px;width:154px;z-index:13}
+#pas-bote{width:154px}
+#pas-liam{right:calc(192px*var(--fx,1));bottom:-258px}
+#pas-dialogo-liam{right:calc(404px*var(--fx,1));bottom:-202px}
+#pas-celebracion{left:calc(1092px*var(--fx,1));bottom:232px}
+#pas-mensaje{bottom:150px}
+/* Paneles metálicos frontales integrados en la estructura */
+#pas-paneles{height:234px;position:relative;z-index:2;
+  background:
+    repeating-linear-gradient(90deg,rgba(80,92,112,.5) 0 3px,rgba(255,255,255,.55) 3px 5px,transparent 5px 196px),
+    linear-gradient(180deg,#fdfdfe 0%,#e6ecf4 30%,#b4becd 78%,#8d96a6 100%);
+  border-top:8px solid #565d68;
+  box-shadow:inset 0 4px 0 #fff,inset 0 -22px 30px rgba(70,85,110,.5)}
+.panel{top:12px;bottom:10px;border-radius:12px;padding:6px 8px 7px;
+  background:linear-gradient(180deg,#ffffff 0%,#edf2f8 42%,#c0c9d8 100%);
+  border:3px solid #8d96a6;
+  box-shadow:inset 0 2px 0 #fff,inset 0 -16px 22px rgba(70,85,110,.42),0 4px 8px rgba(0,0,0,.28)}
+.panel h3{font-size:13px;letter-spacing:1.2px;text-transform:uppercase;color:#5a6478;margin-bottom:5px}
+.panel-opciones{gap:7px}
+.opcion{min-height:52px;font-size:12.5px;font-weight:900;gap:0;padding:2px 4px;line-height:1.1;
+  color:#43186e;border-radius:12px;
+  background:linear-gradient(180deg,#f7efff 0%,#dcbfff 46%,#b794f2 82%,#9a72d8 100%);
+  border:3px solid #7c4fc4;
+  box-shadow:0 5px 0 #5f27b8,inset 0 2px 0 #fff,inset 0 -10px 14px rgba(90,50,170,.38)}
+.opcion:active{transform:translateY(4px) scale(.97);box-shadow:0 1px 0 #5f27b8,inset 0 2px 0 #fff}
+.opcion .op-icono{width:78px;height:36px}
+.opcion .op-icono svg{max-width:78px;max-height:36px}
+.opcion.elegida{background:linear-gradient(180deg,#e9d4ff,#c49af5 52%,#8b4fe8);
+  border-color:#471b8f;color:#22064a;
+  box-shadow:0 5px 0 #330f6e,inset 0 2px 0 #fff,0 0 0 4px rgba(255,217,77,.8)}
+.panel-opciones.rejilla{gap:7px}
+.panel-opciones.rejilla .opcion,.panel[data-panel="extras"] .opcion{min-height:82px;font-size:12.5px}
+.panel-opciones.rejilla .op-icono{width:66px;height:54px}
+.panel-opciones.rejilla .op-icono svg{max-width:66px;max-height:54px}
+.panel.estacion-actual{outline:4px solid #b794f2;outline-offset:-4px;
+  box-shadow:0 0 20px rgba(183,148,242,.95),inset 0 2px 0 #fff,inset 0 -16px 22px rgba(70,85,110,.42)}
+/* Piso de baldosas blanco/negro en perspectiva diagonal */
+#pas-piso{height:110px;background:#101014}
+#pas-piso::before{left:-32%;right:-32%;top:-10px;bottom:-150px;
+  background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(255,255,255,.08) 52%,rgba(0,0,0,.22)),
+    repeating-conic-gradient(#f7f7f9 0% 25%,#0c0c10 0% 50%) 0 0/138px 138px;
+  transform:perspective(400px) rotateX(56deg)}
+/* Pedal: base blanca inclinada, dos botones físicos 3D verdes y cable */
+#pas-pedal{width:404px;height:108px;margin-left:calc(92px*var(--fx,1))}
+#pas-pedal-base{left:52px;height:98px;bottom:2px;gap:34px;border:none;border-radius:0;
+  clip-path:polygon(6% 0,94% 0,100% 100%,0 100%);
+  background:
+    radial-gradient(ellipse 74px 30px at 31% 58%,rgba(20,24,32,.55) 0 62%,rgba(20,24,32,0) 72%),
+    radial-gradient(ellipse 74px 30px at 69% 58%,rgba(20,24,32,.55) 0 62%,rgba(20,24,32,0) 72%),
+    linear-gradient(180deg,#ffffff 0%,#e9eef6 58%,#aeb7c6 100%);
+  transform:none;filter:drop-shadow(0 16px 16px rgba(0,0,0,.5))}
+.btn-flecha{width:120px;height:80px;border-radius:50%;font-size:46px;
+  background:radial-gradient(ellipse at 50% 18%,#dcffb4 0%,#8fe84d 38%,#34b30e 74%,#1d7a05 100%);
+  border:3px solid #eaffea;
+  box-shadow:0 13px 0 #14540a,0 22px 24px rgba(0,0,0,.5),
+    inset 0 5px 0 rgba(255,255,255,.9),inset 0 -16px 22px rgba(10,70,0,.5)}
+.btn-flecha:active{transform:translateY(9px) scale(.96);
+  box-shadow:0 4px 0 #14540a,0 10px 14px rgba(0,0,0,.5),inset 0 5px 0 rgba(255,255,255,.9)}
+#pas-cable{left:-158px;top:-14px;width:262px;height:92px;z-index:1}
+#pas-ayuda{margin-right:calc(178px*var(--fx,1))}
+#pas-demo{bottom:138px}
+/* v8 ajuste tras comparar contra la Imagen 2 */
+#pas-zona-cinta::before{background:
+    linear-gradient(90deg,#0b6fd6 0,#35b6f2 44px,#8fdcff 62px,rgba(143,220,255,0) 78px,
+      rgba(143,220,255,0) calc(100% - 78px),#8fdcff calc(100% - 62px),#35b6f2 calc(100% - 44px),#0b6fd6 100%),
+    radial-gradient(ellipse 150px 320px at 10px 40%,rgba(255,255,255,.55),rgba(255,255,255,0) 70%),
+    radial-gradient(ellipse 150px 320px at calc(100% - 10px) 40%,rgba(255,255,255,.55),rgba(255,255,255,0) 70%)}
+#pas-zona-cinta::after{opacity:.55}
+#pas-pedido{left:66px}
+#pas-pedido-mini{height:116px}#pas-pedido-mini svg{height:116px}
+#pas-pedido-texto{min-height:30px}
+#pas-pantalla-puntos{right:66px}
+#pantalla-pasteleria .btn-volver{margin-left:58px}
+#pas-cinta{height:142px}
+#pas-pastel{width:224px;bottom:24px}
+#pas-plataforma{width:204px;height:80px;bottom:48px}
+#pas-plataforma span{font-size:68px}
+#pas-bote-wrap{width:168px;bottom:-300px}
+#pas-bote{width:168px}
+.panel h3{margin-bottom:4px}
+.panel[data-panel="extras"] h3{font-size:10.5px;letter-spacing:.4px;white-space:nowrap}
+.opcion{min-height:50px;font-size:11.5px}
+.opcion .op-icono{height:30px}
+.opcion .op-icono svg{max-height:30px}
+.panel-opciones.rejilla .opcion,.panel[data-panel="extras"] .opcion{min-height:80px}
+.panel-opciones.rejilla .op-icono{height:48px}
+.panel-opciones.rejilla .op-icono svg{max-height:48px}
+#pas-cable{left:-122px}
+/* v8 ajuste 2: rampas visibles y piso completo sin huecos */
+#pas-cinta{height:190px}
+#pas-piso{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(0,0,0,.3)),
+  repeating-conic-gradient(#f7f7f9 0% 25%,#0c0c10 0% 50%) 0 0/138px 138px}
+#pas-piso::before{left:-45%;right:-45%;bottom:-230px}
+#pas-cinta{height:142px}

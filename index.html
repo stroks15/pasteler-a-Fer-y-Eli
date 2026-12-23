@@ -84,7 +84,21 @@
         <div id="pas-pastel"></div>
         <div id="pas-plataforma" aria-hidden="true"><span>★</span></div>
         <div id="pas-bote-wrap" aria-hidden="true">
-          <svg id="pas-bote" viewBox="0 0 120 170"><ellipse cx="60" cy="22" rx="52" ry="17" fill="#3c4149"/><ellipse cx="60" cy="19" rx="46" ry="14" fill="#14171c"/><path d="M8 22 L20 152 q2 14 18 14 h44 q16 0 18-14 L112 22 q-52 18-104 0 Z" fill="#c7ccd4"/><path d="M8 22 L20 152 q2 14 18 14 h10 L34 28 q-14-2-26-6 Z" fill="#eef2f8"/><path d="M84 30 L94 160 q5-3 6-8 L112 22 q-14 5-28 8 Z" fill="#7d8794"/><path d="M14 74 q46 14 92 0 l-2 18 q-44 13-88 0 Z" fill="rgba(255,255,255,.45)"/><ellipse cx="60" cy="22" rx="52" ry="17" fill="none" stroke="#e8ecf2" stroke-width="5"/></svg>
+          <svg id="pas-bote" viewBox="0 0 140 190"><defs>
+            <linearGradient id="bote-cromo" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#6d7684"/><stop offset=".16" stop-color="#eef2f8"/>
+              <stop offset=".34" stop-color="#9aa5b5"/><stop offset=".52" stop-color="#f7fafd"/>
+              <stop offset=".7" stop-color="#7e8898"/><stop offset=".86" stop-color="#d7dee9"/>
+              <stop offset="1" stop-color="#565d68"/></linearGradient></defs>
+            <ellipse cx="70" cy="182" rx="52" ry="8" fill="rgba(0,0,0,.4)"/>
+            <path d="M14 26 L26 168 q2 14 20 14 h48 q18 0 20-14 L126 26 q-56 20-112 0 Z" fill="url(#bote-cromo)"/>
+            <path d="M20 84 q50 16 100 0 l-2 26 q-48 15-96 0 Z" fill="rgba(255,255,255,.4)"/>
+            <path d="M38 34 L46 172" stroke="rgba(255,255,255,.85)" stroke-width="9" stroke-linecap="round"/>
+            <path d="M104 34 L98 170" stroke="rgba(40,48,60,.35)" stroke-width="10" stroke-linecap="round"/>
+            <ellipse cx="70" cy="26" rx="56" ry="18" fill="#c3ccd9"/>
+            <ellipse cx="70" cy="24" rx="50" ry="15" fill="#565d68"/>
+            <ellipse cx="70" cy="25" rx="44" ry="12.5" fill="#101318"/>
+            <ellipse cx="70" cy="26" rx="56" ry="18" fill="none" stroke="#eef2f8" stroke-width="4"/></svg>
         </div>
         <div id="pas-liam" class="oculto" aria-hidden="true">
           <svg id="pas-liam-gorro" viewBox="0 0 120 70"><g fill="#ffffff" stroke="#c9ced8" stroke-width="3"><circle cx="34" cy="34" r="22"/><circle cx="60" cy="24" r="26"/><circle cx="86" cy="34" r="22"/><rect x="22" y="42" width="76" height="22" rx="8"/></g></svg>
@@ -100,39 +114,61 @@
           <!-- Banda ancha en perspectiva como el original: superficie superior
                en trapecio, segmentos con costuras que convergen, laterales que
                se pierden hacia atrás y borde frontal con rodillos. -->
-          <svg id="pas-banda-svg" viewBox="0 0 1280 132" preserveAspectRatio="none">
+          <svg id="pas-banda-svg" viewBox="0 0 1280 142" preserveAspectRatio="none" aria-hidden="true">
             <defs>
-              <linearGradient id="banda-sombra" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#000" stop-opacity=".38"/>
-                <stop offset=".35" stop-color="#000" stop-opacity="0"/>
-                <stop offset=".82" stop-color="#fff" stop-opacity=".10"/>
-                <stop offset="1" stop-color="#000" stop-opacity=".42"/>
+              <linearGradient id="banda-luz" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#000" stop-opacity=".45"/>
+                <stop offset=".3" stop-color="#fff" stop-opacity=".10"/>
+                <stop offset=".78" stop-color="#fff" stop-opacity=".04"/>
+                <stop offset="1" stop-color="#000" stop-opacity=".5"/>
+              </linearGradient>
+              <linearGradient id="banda-riel" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#e8ecf2"/><stop offset=".45" stop-color="#9aa3b2"/>
+                <stop offset="1" stop-color="#565d68"/>
               </linearGradient>
             </defs>
-            <!-- laterales que se pierden hacia atrás -->
-            <polygon points="0,64 196,6 196,34 0,112" fill="#33373f"/>
-            <polygon points="1280,64 1084,6 1084,34 1280,112" fill="#33373f"/>
-            <polygon points="0,64 196,6 196,16 0,78" fill="#454b55"/>
-            <polygon points="1280,64 1084,6 1084,16 1280,78" fill="#454b55"/>
-            <!-- segmentos de la superficie: costuras diagonales convergentes -->
+            <!-- entrada de la banda desde la izquierda, en perspectiva -->
+            <polygon points="86,0 268,0 204,52 122,52" fill="#3d424b"/>
+            <polygon points="86,0 122,52 122,68 86,24" fill="#2b2f37"/>
             <g stroke="#22262d" stroke-width="3">
-              <polygon points="196,34 344,34 213,112 0,112" fill="#4b515b"/>
-              <polygon points="344,34 492,34 427,112 213,112" fill="#41474f"/>
-              <polygon points="492,34 640,34 640,112 427,112" fill="#4b515b"/>
-              <polygon points="640,34 788,34 853,112 640,112" fill="#41474f"/>
-              <polygon points="788,34 936,34 1067,112 853,112" fill="#4b515b"/>
-              <polygon points="936,34 1084,34 1280,112 1067,112" fill="#41474f"/>
+              <line x1="98" y1="15" x2="247" y2="15"/><line x1="110" y1="30" x2="226" y2="30"/>
             </g>
-            <polygon points="196,34 1084,34 1280,112 0,112" fill="url(#banda-sombra)"/>
-            <line x1="196" y1="34" x2="1084" y2="34" stroke="#9aa3b2" stroke-width="4"/>
-            <!-- borde frontal con rodillos -->
-            <rect x="0" y="112" width="1280" height="20" fill="#262a31"/>
-            <rect x="0" y="112" width="1280" height="5" fill="#7d8794"/>
+            <line x1="86" y1="1" x2="268" y2="1" stroke="#9aa3b2" stroke-width="3"/>
+            <!-- salida de la banda hacia la derecha, tras la plataforma -->
+            <polygon points="1012,0 1194,0 1158,52 1076,52" fill="#3d424b"/>
+            <polygon points="1194,0 1158,52 1158,68 1194,24" fill="#2b2f37"/>
+            <g stroke="#22262d" stroke-width="3">
+              <line x1="1033" y1="15" x2="1182" y2="15"/><line x1="1054" y1="30" x2="1170" y2="30"/>
+            </g>
+            <line x1="1012" y1="1" x2="1194" y2="1" stroke="#9aa3b2" stroke-width="3"/>
+            <!-- superficie isométrica 3/4: segmentos oscuros con costuras
+                 diagonales que convergen hacia la pared -->
+            <g stroke="#20242b" stroke-width="3.5">
+              <polygon points="150,52 313,52 238,112 36,112" fill="#59616d"/>
+              <polygon points="313,52 476,52 439,112 238,112" fill="#484f59"/>
+              <polygon points="476,52 640,52 640,112 439,112" fill="#59616d"/>
+              <polygon points="640,52 803,52 841,112 640,112" fill="#484f59"/>
+              <polygon points="803,52 966,52 1042,112 841,112" fill="#59616d"/>
+              <polygon points="966,52 1130,52 1244,112 1042,112" fill="#484f59"/>
+            </g>
+            <g stroke="rgba(255,255,255,.16)" stroke-width="2">
+              <line x1="317" y1="54" x2="243" y2="110"/><line x1="480" y1="54" x2="444" y2="110"/>
+              <line x1="644" y1="54" x2="645" y2="110"/><line x1="807" y1="54" x2="846" y2="110"/>
+              <line x1="970" y1="54" x2="1047" y2="110"/>
+            </g>
+            <polygon points="150,52 1130,52 1244,112 36,112" fill="url(#banda-luz)"/>
+            <!-- bordes metálicos: trasero y laterales en perspectiva -->
+            <line x1="150" y1="52" x2="1130" y2="52" stroke="#aeb7c6" stroke-width="5"/>
+            <polygon points="36,112 150,52 150,64 36,126" fill="#33373f"/>
+            <polygon points="1244,112 1130,52 1130,64 1244,126" fill="#33373f"/>
+            <!-- frente de la banda con riel metálico y rodillos -->
+            <rect x="0" y="112" width="1280" height="30" fill="#262a31"/>
+            <rect x="0" y="110" width="1280" height="9" fill="url(#banda-riel)"/>
             <g fill="#14171c" stroke="#aeb7c6" stroke-width="3">
-              <circle cx="28" cy="122" r="7"/><circle cx="213" cy="122" r="7"/>
-              <circle cx="427" cy="122" r="7"/><circle cx="640" cy="122" r="7"/>
-              <circle cx="853" cy="122" r="7"/><circle cx="1067" cy="122" r="7"/>
-              <circle cx="1252" cy="122" r="7"/>
+              <circle cx="36" cy="128" r="7"/><circle cx="238" cy="128" r="7"/>
+              <circle cx="439" cy="128" r="7"/><circle cx="640" cy="128" r="7"/>
+              <circle cx="841" cy="128" r="7"/><circle cx="1042" cy="128" r="7"/>
+              <circle cx="1244" cy="128" r="7"/>
             </g>
           </svg>
         </div>
@@ -144,7 +180,12 @@
       <footer id="pas-piso">
         <button id="pas-reiniciar" class="btn-reiniciar" aria-label="Empezar de nuevo">↩<span>De nuevo</span></button>
         <div id="pas-pedal">
-          <svg id="pas-cable" viewBox="0 0 220 70" aria-hidden="true"><path d="M6 8 q-2 44 60 48 q70 5 96-14" fill="none" stroke="#3c4149" stroke-width="9" stroke-linecap="round"/><path d="M6 8 q-2 44 60 48 q70 5 96-14" fill="none" stroke="#7d8794" stroke-width="3" stroke-linecap="round"/><circle cx="8" cy="8" r="10" fill="#e81b4d" stroke="#a30f36" stroke-width="3"/></svg>
+          <svg id="pas-cable" viewBox="0 0 260 90" aria-hidden="true">
+            <circle cx="16" cy="14" r="15" fill="#c9a7ff" stroke="#8b4fe8" stroke-width="4"/>
+            <circle cx="16" cy="14" r="6" fill="#3c4149"/>
+            <path d="M20 22 q-14 46 44 52 q84 9 128-16 q22-12 44-8" fill="none" stroke="#14171c" stroke-width="13" stroke-linecap="round"/>
+            <path d="M20 19 q-12 42 44 48 q82 8 126-16" fill="none" stroke="#565d68" stroke-width="4" stroke-linecap="round"/>
+          </svg>
           <div id="pas-pedal-base">
             <button id="pas-atras" class="btn-flecha" aria-label="Regresar a la estación anterior">⬅</button>
             <button id="pas-adelante" class="btn-flecha" aria-label="Avanzar a la siguiente estación">➡</button>

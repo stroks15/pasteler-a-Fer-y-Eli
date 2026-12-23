@@ -133,7 +133,7 @@ function chispasSVG(tipo, cx, cy, r) {
     : tipo === "chocolate" ? ["#3d1d0d", "#5a2d18"] : ["#ffffff", "#ffd7ec", "#cfe9ff"];
   var puntos = [[-.55,-.3],[-.2,-.5],[.25,-.45],[.6,-.2],[-.7,.05],[-.35,-.05],[.05,-.18],[.45,.05],[.75,.2],[-.5,.3],[-.1,.22],[.3,.35],[0,.5],[-.75,-.35],[.15,-.62]];
   return puntos.map(function (p, i) {
-    var x = cx + p[0] * r, y = cy + p[1] * r * 0.48, c = colores[i % colores.length];
+    var x = cx + p[0] * r, y = cy + p[1] * r * 0.62, c = colores[i % colores.length];
     if (tipo === "perlas") return '<circle cx="' + x + '" cy="' + y + '" r="5.5" fill="' + c + '" stroke="rgba(0,0,0,.18)"/>';
     return '<rect x="' + (x - 8) + '" y="' + (y - 3) + '" width="16" height="6" rx="3" fill="' + c +
       '" transform="rotate(' + ((i * 47) % 160 - 80) + " " + x + " " + y + ')"/>';
@@ -143,8 +143,8 @@ function decoracionSVG(tipo, cx, cy) {
   if (tipo === "vela") return '<g><rect x="' + (cx - 9) + '" y="' + (cy - 52) + '" width="18" height="54" rx="5" fill="#ff8ac2" stroke="#d81b72" stroke-width="2"/>' +
     '<path d="M ' + (cx - 9) + " " + (cy - 38) + " l 18 -10 M " + (cx - 9) + " " + (cy - 22) + " l 18 -10" + '" stroke="#fff" stroke-width="5"/>' +
     '<ellipse cx="' + cx + '" cy="' + (cy - 66) + '" rx="9" ry="15" fill="#ffb020"/><ellipse cx="' + cx + '" cy="' + (cy - 62) + '" rx="4.5" ry="8" fill="#fff3b0"/></g>';
-  if (tipo === "corazon") return '<path d="' + rutaForma("corazon", cx, cy - 26, 30) + '" fill="#e81b4d" stroke="#a30f36" stroke-width="3"/>' +
-    '<ellipse cx="' + (cx - 13) + '" cy="' + (cy - 42) + '" rx="9" ry="6" fill="rgba(255,255,255,.75)" transform="rotate(-25 ' + (cx - 13) + " " + (cy - 42) + ')"/>';
+  if (tipo === "corazon") return '<path d="' + rutaCara("corazon", cx, cy - 26, 34, 30) + '" fill="#e81b4d" stroke="#a30f36" stroke-width="3"/>' +
+    '<ellipse cx="' + (cx - 14) + '" cy="' + (cy - 42) + '" rx="9" ry="5" fill="rgba(255,255,255,.75)" transform="rotate(-18 ' + (cx - 14) + " " + (cy - 42) + ')"/>';
   if (tipo === "trebol") return '<g fill="#2fae4e" stroke="#1d7a35" stroke-width="2.5">' +
     '<circle cx="' + cx + '" cy="' + (cy - 44) + '" r="17"/><circle cx="' + (cx - 19) + '" cy="' + (cy - 24) + '" r="17"/>' +
     '<circle cx="' + (cx + 19) + '" cy="' + (cy - 24) + '" r="17"/></g>' +
@@ -163,10 +163,13 @@ function decoracionSVG(tipo, cx, cy) {
 }
 var contadorSVG = 0;
 /* ===== Pastel ACOSTADO con efecto 3D (como el original) =====
-   Cara superior en perspectiva inclinada (~40° desde arriba) con
-   extrusión lateral sombreada: círculo→elipse, cuadrado→rombo en
-   perspectiva, corazón achatado. El molde vacío es charola metálica
-   acostada con hueco interior. Nada va levantado de frente. */
+   v7.3: el corazón va tendido en el plano de la banda, lóbulos hacia
+   la pared y punta hacia el jugador; grosor lateral moderado.
+   v7.1: perspectiva SUAVE para que la forma se lea al instante
+   (ry/rx = 0,60; antes 0,41 y el pastel se veía aplastado, sin
+   forma) y altura lateral generosa (grosor 58, crece por estación)
+   con capas separadas por líneas: masa, relleno y betún chorreando.
+   El molde vacío sigue siendo charola baja. Nada va levantado. */
 function rutaCara(forma, cx, cy, rx, ry) {
   if (forma === "circulo")
     return "M " + (cx - rx) + " " + cy + " a " + rx + " " + ry + " 0 1 0 " + (2 * rx) + " 0 a " + rx + " " + ry + " 0 1 0 " + (-2 * rx) + " 0 Z";
@@ -178,13 +181,21 @@ function rutaCara(forma, cx, cy, rx, ry) {
       " L " + (cx - rx + q * 0.4) + " " + (cy + q * 0.45) + " q " + (-q * 0.4) + " " + (-q * 0.45) + " " + (q * 0.6) + " " + (-q * 0.9) +
       " Z";
   }
-  /* corazón achatado en perspectiva: misma silueta, eje Y comprimido */
-  var s = ry / 88;
-  return "M " + cx + " " + (cy + 84 * s) +
-    " C " + (cx - rx * 1.08) + " " + (cy + 8 * s) + " " + (cx - rx * 0.78) + " " + (cy - 84 * s) + " " + (cx - rx * 0.34) + " " + (cy - 84 * s) +
-    " C " + (cx - rx * 0.1) + " " + (cy - 84 * s) + " " + cx + " " + (cy - 54 * s) + " " + cx + " " + (cy - 38 * s) +
-    " C " + cx + " " + (cy - 54 * s) + " " + (cx + rx * 0.1) + " " + (cy - 84 * s) + " " + (cx + rx * 0.34) + " " + (cy - 84 * s) +
-    " C " + (cx + rx * 0.78) + " " + (cy - 84 * s) + " " + (cx + rx * 1.08) + " " + (cy + 8 * s) + " " + cx + " " + (cy + 84 * s) + " Z";
+  /* Corazón ACOSTADO en el plano de la banda (v7.3): la silueta va
+     tendida sobre la superficie, vista en perspectiva desde arriba.
+     Los dos lóbulos/círculos quedan hacia ATRÁS, pegados hacia la
+     pared y los dispensadores (arriba en pantalla), y la punta larga
+     apunta HACIA EL JUGADOR (abajo en pantalla, al borde frontal de
+     la banda), como el corazón rosa del original. La profundidad en
+     pantalla es ~0,55 del ancho (antes ~1,3 y se leía parado, de
+     frente): cara superior amplia y tendida, forma inconfundible. */
+  return "M " + cx + " " + (cy + ry * 0.92) +
+    " C " + (cx - rx * 0.36) + " " + (cy + ry * 0.5) + " " + (cx - rx * 0.9) + " " + (cy + ry * 0.2) + " " + (cx - rx) + " " + (cy - ry * 0.2) +
+    " C " + (cx - rx) + " " + (cy - ry * 0.68) + " " + (cx - rx * 0.68) + " " + (cy - ry * 0.96) + " " + (cx - rx * 0.36) + " " + (cy - ry * 0.9) +
+    " C " + (cx - rx * 0.13) + " " + (cy - ry * 0.86) + " " + cx + " " + (cy - ry * 0.66) + " " + cx + " " + (cy - ry * 0.44) +
+    " C " + cx + " " + (cy - ry * 0.66) + " " + (cx + rx * 0.13) + " " + (cy - ry * 0.86) + " " + (cx + rx * 0.36) + " " + (cy - ry * 0.9) +
+    " C " + (cx + rx * 0.68) + " " + (cy - ry * 0.96) + " " + (cx + rx) + " " + (cy - ry * 0.68) + " " + (cx + rx) + " " + (cy - ry * 0.2) +
+    " C " + (cx + rx * 0.9) + " " + (cy + ry * 0.2) + " " + (cx + rx * 0.36) + " " + (cy + ry * 0.5) + " " + cx + " " + (cy + ry * 0.92) + " Z";
 }
 /* Extrusión: copias de la cara desplazadas hacia abajo, por bandas de color.
    bandas: [{hasta: fracción desde arriba, color}] de arriba a abajo. */
@@ -198,6 +209,8 @@ function extrusionSVG(forma, cx, cy, rx, ry, grosor, bandas) {
   return s;
 }
 /* Charola/molde de hornear del original: bajo y plano sobre el papel,
+   con las capas interiores corridas hacia el frente para que la punta
+   del corazón interior siga a la del borde con un filo delgado (v7.2),
    borde metálico delgado brillante, interior hueco claro con sombra
    interior suave y poca altura lateral. Si lleva masa, ésta lo llena
    a ras del borde (todavía no es el pastel crecido). */
@@ -207,22 +220,22 @@ function charolaSVG(forma, cx, cy, rx, ry, uid, masa) {
       [{ hasta: 0.45, color: "#aeb8c6" }, { hasta: 1, color: "#79838f" }]) +
     /* borde metálico delgado y brillante */
     '<path d="' + borde + '" fill="url(#' + uid + 'metal)" stroke="#646d7a" stroke-width="2.5"/>' +
-    '<path d="' + rutaCara(forma, cx, cy - 1, rx * 0.965, ry * 0.94) + '" fill="#eef2f8"/>' +
+    '<path d="' + rutaCara(forma, cx, cy + ry * 0.02, rx * 0.965, ry * 0.94) + '" fill="#eef2f8"/>' +
     /* pared interior: sombra suave que da el hueco */
-    '<path d="' + rutaCara(forma, cx, cy + 2, rx * 0.925, ry * 0.87) + '" fill="#7e8898"/>';
+    '<path d="' + rutaCara(forma, cx, cy + ry * 0.05, rx * 0.925, ry * 0.9) + '" fill="#7e8898"/>';
   if (masa) {
     /* masa a ras del borde, dentro de la charola */
-    s += '<path d="' + rutaCara(forma, cx, cy + 4, rx * 0.885, ry * 0.8) +
+    s += '<path d="' + rutaCara(forma, cx, cy + ry * 0.08, rx * 0.885, ry * 0.84) +
       '" fill="url(#' + uid + 'm)" stroke="' + masa.oscuro + '" stroke-width="2"/>' +
       '<ellipse cx="' + (cx - rx * 0.34) + '" cy="' + (cy - ry * 0.2) + '" rx="' + (rx * 0.42) +
       '" ry="' + (ry * 0.2) + '" fill="rgba(255,255,255,.4)" transform="rotate(-8 ' +
       (cx - rx * 0.34) + " " + (cy - ry * 0.2) + ')"/>';
   } else {
     /* fondo hueco claro, gris muy claro casi blanco */
-    s += '<path d="' + rutaCara(forma, cx, cy + 5, rx * 0.87, ry * 0.78) +
+    s += '<path d="' + rutaCara(forma, cx, cy + ry * 0.08, rx * 0.87, ry * 0.83) +
       '" fill="url(#' + uid + 'fondo)" stroke="rgba(100,109,122,.45)" stroke-width="1.5"/>' +
       /* sombra interior suave pegada al borde trasero */
-      '<path d="' + rutaCara(forma, cx, cy + 2, rx * 0.845, ry * 0.72) +
+      '<path d="' + rutaCara(forma, cx, cy + ry * 0.09, rx * 0.845, ry * 0.79) +
       '" fill="none" stroke="rgba(80,90,105,.5)" stroke-width="7"/>' +
       '<ellipse cx="' + (cx - rx * 0.36) + '" cy="' + (cy + ry * 0.18) + '" rx="' + (rx * 0.4) +
       '" ry="' + (ry * 0.17) + '" fill="rgba(255,255,255,.75)" transform="rotate(-8 ' +
@@ -235,14 +248,27 @@ function charolaSVG(forma, cx, cy, rx, ry, uid, masa) {
   return s;
 }
 function pastelSVG(pastel, enConstruccion) {
-  var papel = '<polygon points="36,166 264,166 298,218 2,218" fill="#ffffff" stroke="#aeb7c6" stroke-width="4"/>' +
-    '<polygon points="56,177 244,177 272,210 28,210" fill="#edf0f5"/>' +
-    '<polygon points="36,166 264,166 298,218 2,218" fill="none" stroke="rgba(120,130,150,.35)" stroke-width="2"/>';
+  /* Servilleta/base cuadrada blanca inclinada al ángulo isométrico de
+     la banda (rombo en perspectiva), con sombra de contacto suave
+     debajo para que el pastel se asiente y no flote (v8). */
+  var papel = '<ellipse cx="154" cy="240" rx="104" ry="13" fill="rgba(35,22,8,.4)"/>' +
+    '<polygon points="64,186 232,186 262,234 94,234" fill="#ffffff" stroke="#aeb7c6" stroke-width="3.5" stroke-linejoin="round"/>' +
+    '<polygon points="80,194 224,194 246,228 102,228" fill="#eef1f6"/>' +
+    '<path d="M88 211 h152" stroke="rgba(120,130,150,.28)" stroke-width="2"/>';
   if (enConstruccion && !pastel.forma)
-    return '<svg viewBox="0 0 300 222" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Papel vacío">' + papel + "</svg>";
+    return '<svg viewBox="0 0 300 252" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Papel vacío">' + papel + "</svg>";
   var masa = buscar(MASAS, pastel.masa || "vainilla"), betun = buscar(BETUNES, pastel.betun || "crema");
   var relleno = buscar(RELLENOS, pastel.relleno || "crema");
-  var cx = 150, cy = 122, rx = 116, ry = 48, grosor = 44, uid = "p" + (++contadorSVG);
+  var cx = 150, cy = 146, rx = 88, ry = 52, uid = "p" + (++contadorSVG);
+  /* altura que crece por estación: masa en charola → +relleno → +betún */
+  var grosor = pastel.betun ? 38 : 32;
+  if (pastel.forma === "corazon") {
+    /* v7.3: corazón tendido sobre la banda: más ancho, cara superior
+       acostada (lóbulos a la pared, punta al frente) y grosor lateral
+       moderado, sin pared frontal ni efecto aplastado. */
+    cy = 150; rx = 86; ry = 50;
+    grosor = pastel.betun ? 32 : 27;
+  }
   var cara = rutaCara(pastel.forma, cx, cy, rx, ry);
   var conVela = pastel.vela === "si";
   var sombra = '<ellipse cx="' + cx + '" cy="' + (cy + ry + grosor + 4) + '" rx="' + (rx * 0.98) + '" ry="15" fill="rgba(70,40,20,.28)"/>';
@@ -258,12 +284,12 @@ function pastelSVG(pastel, enConstruccion) {
   var cuerpo;
   if (enConstruccion && !pastel.masa) {
     /* Molde vacío: charola baja y plana acostada sobre el papel */
-    sombra = '<ellipse cx="' + cx + '" cy="213" rx="' + (rx * 0.98) + '" ry="12" fill="rgba(40,25,10,.32)"/>';
-    cuerpo = charolaSVG(pastel.forma, cx, 156, rx + 4, ry * 0.82, uid, null);
+    sombra = '<ellipse cx="' + cx + '" cy="224" rx="' + (rx * 0.94) + '" ry="11" fill="rgba(40,25,10,.34)"/>';
+    cuerpo = charolaSVG(pastel.forma, cx, 184, rx + 5, ry * 0.96, uid, null);
   } else if (enConstruccion && pastel.masa && !pastel.relleno && !pastel.betun) {
     /* Masa recién vertida: llena la charola a ras del borde */
-    sombra = '<ellipse cx="' + cx + '" cy="213" rx="' + (rx * 0.98) + '" ry="12" fill="rgba(40,25,10,.32)"/>';
-    cuerpo = charolaSVG(pastel.forma, cx, 156, rx + 4, ry * 0.82, uid, masa);
+    sombra = '<ellipse cx="' + cx + '" cy="224" rx="' + (rx * 0.94) + '" ry="11" fill="rgba(40,25,10,.34)"/>';
+    cuerpo = charolaSVG(pastel.forma, cx, 184, rx + 5, ry * 0.96, uid, masa);
   } else {
     var bandas = pastel.relleno
       ? [{ hasta: 0.4, color: masa.oscuro }, { hasta: 0.72, color: relleno.oscuro }, { hasta: 1, color: masa.oscuro }]
@@ -272,31 +298,38 @@ function pastelSVG(pastel, enConstruccion) {
     if (pastel.betun) bandas = [{ hasta: 0.3, color: betun.color }].concat(bandas.map(function (b) {
       return { hasta: 0.3 + b.hasta * 0.7, color: b.color };
     }));
-    cuerpo = extrusionSVG(pastel.forma, cx, cy, rx, ry, grosor, bandas) +
+    /* líneas entre capas para que masa/relleno/betún se distingan */
+    var separadores = bandas.slice(0, -1).map(function (b) {
+      return '<path d="' + rutaCara(pastel.forma, cx, cy + grosor * b.hasta, rx, ry) +
+        '" fill="none" stroke="rgba(70,35,10,.45)" stroke-width="3"/>';
+    }).join("");
+    cuerpo = extrusionSVG(pastel.forma, cx, cy, rx, ry, grosor, bandas) + separadores +
+      '<path d="' + rutaCara(pastel.forma, cx, cy + grosor, rx, ry) +
+      '" fill="none" stroke="rgba(70,35,10,.5)" stroke-width="3.5"/>' +
       '<path d="' + cara + '" fill="' + (pastel.betun ? "url(#" + uid + "b)" : "url(#" + uid + "m)") + '"/>' +
       '<g clip-path="url(#' + uid + 'c)">' +
-      '<ellipse cx="' + (cx - 34) + '" cy="' + (cy - 16) + '" rx="58" ry="16" fill="rgba(255,255,255,.34)" transform="rotate(-10 ' + (cx - 34) + " " + (cy - 16) + ')"/>' +
+      '<ellipse cx="' + (cx - 34) + '" cy="' + (cy - 22) + '" rx="58" ry="24" fill="rgba(255,255,255,.34)" transform="rotate(-10 ' + (cx - 34) + " " + (cy - 22) + ')"/>' +
       (pastel.betun ? chispasSVG(pastel.chispas, cx, cy, rx * 0.82) : "") +
       '</g>' +
-      '<path d="' + cara + '" fill="none" stroke="rgba(70,35,10,.32)" stroke-width="3"/>';
+      '<path d="' + cara + '" fill="none" stroke="rgba(70,35,10,.42)" stroke-width="3.5"/>';
   }
   /* Decoración acostada sobre la cara superior; la vela sí va vertical */
   var deco = "";
   if (pastel.decoracion && pastel.masa)
-    deco = '<g transform="translate(' + (conVela ? cx - 36 : cx) + " " + (cy + 16) + ') scale(1 .62) translate(' +
-      (-(conVela ? cx - 36 : cx)) + " " + (-(cy + 16)) + ')">' +
-      decoracionSVG(pastel.decoracion, conVela ? cx - 36 : cx, cy + 16) + "</g>";
+    deco = '<g transform="translate(' + (conVela ? cx - 30 : cx) + " " + (cy + 16) + ') scale(.82 .66) translate(' +
+      (-(conVela ? cx - 30 : cx)) + " " + (-(cy + 16)) + ')">' +
+      decoracionSVG(pastel.decoracion, conVela ? cx - 30 : cx, cy + 16) + "</g>";
   var vela = conVela && pastel.masa
-    ? '<ellipse cx="' + (cx + 42) + '" cy="' + (cy + 8) + '" rx="15" ry="5" fill="rgba(70,35,10,.3)"/>' +
-      decoracionSVG("vela", cx + 42, cy + 8) : "";
-  return '<svg viewBox="0 0 300 222" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pastel acostado">' +
+    ? '<ellipse cx="' + (cx + 36) + '" cy="' + (cy + 8) + '" rx="15" ry="5" fill="rgba(70,35,10,.3)"/>' +
+      decoracionSVG("vela", cx + 36, cy + 8) : "";
+  return '<svg viewBox="0 0 300 252" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pastel acostado">' +
     defs + papel + sombra + cuerpo + deco + vela + "</svg>";
 }
 function iconoOpcion(atributo, opcion) {
   if (atributo === "forma")
-    return '<svg viewBox="0 0 60 48">' + extrusionSVG(opcion.id, 30, 20, 24, 11, 9, [{ hasta: 1, color: "#79838f" }]) +
-      '<path d="' + rutaCara(opcion.id, 30, 20, 24, 11) + '" fill="#dfe5ee" stroke="#646d7a" stroke-width="2.5"/>' +
-      '<path d="' + rutaCara(opcion.id, 30, 21, 19, 8) + '" fill="#f6f8fc" stroke="rgba(100,109,122,.5)" stroke-width="1.5"/></svg>';
+    return '<svg viewBox="0 0 60 48">' + extrusionSVG(opcion.id, 30, 18, 24, 15, 7, [{ hasta: 1, color: "#79838f" }]) +
+      '<path d="' + rutaCara(opcion.id, 30, 18, 24, 15) + '" fill="#dfe5ee" stroke="#646d7a" stroke-width="2.5"/>' +
+      '<path d="' + rutaCara(opcion.id, 30, 19, 19, 11) + '" fill="#f6f8fc" stroke="rgba(100,109,122,.5)" stroke-width="1.5"/></svg>';
   if (atributo === "masa")
     return '<svg viewBox="0 0 60 48"><path d="M6 16 h48 q-2 22-24 22 q-22 0-24-22 Z" fill="#f4f7fb" stroke="#8a93a5" stroke-width="3"/>' +
       '<ellipse cx="30" cy="16" rx="24" ry="7" fill="' + opcion.color + '" stroke="' + opcion.oscuro + '" stroke-width="2.5"/>' +
@@ -350,63 +383,105 @@ function personajeSVG(p) {
 }
 
 
-/* Dispensadores colgando como la 2ª imagen: batidoras con masa de colores,
-   conos rayados de betún, frascos de chispas y cono morado de decoración. */
+/* Dispensadores colgando con volumen 3D brillante (v8), como la
+   Imagen 2: torre de moldes con lucecitas, batidoras con masa de
+   colores, manga/cono de betún con rayas de caramelo, frascos de
+   decoración y salero+vela, alineados sobre su panel/segmento. */
 function dispensadorSVG(tipo) {
   var defs = '<defs><linearGradient id="metal-' + tipo + '" x1="0" y1="0" x2="1" y2="0">' +
-    '<stop offset="0" stop-color="#8a8f98"/><stop offset=".45" stop-color="#eef2f8"/><stop offset="1" stop-color="#7c828c"/></linearGradient></defs>';
+    '<stop offset="0" stop-color="#7e8898"/><stop offset=".38" stop-color="#f4f7fb"/>' +
+    '<stop offset=".68" stop-color="#aeb7c6"/><stop offset="1" stop-color="#6d7684"/></linearGradient>' +
+    '<radialGradient id="brillo-' + tipo + '" cx=".35" cy=".3" r=".9">' +
+    '<stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#dfe8f4"/>' +
+    '<stop offset="1" stop-color="#98a2b2"/></radialGradient></defs>';
+  var luces = function (puntos) {
+    return puntos.map(function (p) {
+      return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="5" fill="#e81bd8" stroke="#a30f9e" stroke-width="1.6"/>' +
+        '<circle cx="' + (p[0] - 1.6) + '" cy="' + (p[1] - 1.6) + '" r="1.7" fill="#ffd7fb"/>';
+    }).join("");
+  };
+  var caramelo = function (x, alto) {
+    return '<rect x="' + x + '" y="0" width="13" height="' + alto + '" rx="5" fill="#e81b4d"/>' +
+      '<path d="M' + x + ' 8 l13 -6 M' + x + ' 22 l13 -6 M' + x + ' 36 l13 -6" stroke="#fff" stroke-width="5"/>';
+  };
   if (tipo === "molde") return '<svg viewBox="0 0 160 150">' + defs +
-    '<rect x="72" y="0" width="16" height="24" fill="url(#metal-molde)"/>' +
-    '<path d="M80 22 l34 26 q6 22-12 30 h-44 q-18-8-12-30 Z" fill="#38b6e8" stroke="#1668b8" stroke-width="3"/>' +
-    '<ellipse cx="80" cy="84" rx="52" ry="17" fill="#ffd94d" stroke="#d9a400" stroke-width="3"/>' +
-    '<ellipse cx="80" cy="80" rx="52" ry="17" fill="#ffe98a"/>' +
-    '<path d="M30 96 q50 22 100 0 l-8 26 q-42 16-84 0 Z" fill="#9b4de8" stroke="#7430b8" stroke-width="3"/>' +
-    '<circle cx="52" cy="108" r="5" fill="#ff8ac2"/><circle cx="80" cy="114" r="5" fill="#ff8ac2"/><circle cx="108" cy="108" r="5" fill="#ff8ac2"/>' +
-    '<path d="M70 128 h20 l-5 16 h-10 Z" fill="url(#metal-molde)"/></svg>';
+    '<rect x="71" y="0" width="18" height="20" fill="url(#metal-molde)"/>' +
+    '<path d="M80 16 l30 24 h-60 Z" fill="url(#brillo-molde)" stroke="#8a93a5" stroke-width="2.5"/>' +
+    '<path d="M52 44 q28-12 56 0 l-8 18 h-40 Z" fill="#38b6e8" stroke="#1668b8" stroke-width="2.5"/>' +
+    '<ellipse cx="80" cy="68" rx="40" ry="13" fill="#ffd94d" stroke="#d9a400" stroke-width="2.5"/>' +
+    '<ellipse cx="66" cy="64" rx="16" ry="5" fill="rgba(255,255,255,.75)"/>' +
+    '<path d="M30 82 q50-18 100 0 q4 30-24 42 h-52 q-28-12-24-42 Z" fill="url(#brillo-molde)" stroke="#8a93a5" stroke-width="2.5"/>' +
+    '<ellipse cx="56" cy="92" rx="18" ry="22" fill="rgba(255,255,255,.65)" transform="rotate(14 56 92)"/>' +
+    luces([[46, 104], [66, 114], [88, 116], [110, 108]]) +
+    '<path d="M44 126 q36 12 72 0 l-6 12 q-30 9-60 0 Z" fill="#38b6e8" stroke="#1668b8" stroke-width="2.5"/>' +
+    '<ellipse cx="80" cy="142" rx="30" ry="7" fill="#9b4de8"/>' +
+    luces([[62, 141], [80, 144], [98, 141]]) + '</svg>';
   if (tipo === "relleno") return '<svg viewBox="0 0 160 150">' + defs +
-    '<path d="M66 0 q14 22 28 0 l-4 30 h-20 Z" fill="#38b6e8" stroke="#1668b8" stroke-width="3"/>' +
-    '<path d="M80 26 q40 10 44 44 q2 30-22 44 q-6 18-22 32 q-16-14-22-32 q-24-14-22-44 q4-34 44-44 Z" fill="#7fd4f2" stroke="#2f8fc9" stroke-width="3"/>' +
-    '<path d="M42 66 q38-14 76 0 l-4 16 q-34-12-68 0 Z" fill="#9b4de8"/>' +
-    '<circle cx="58" cy="98" r="6" fill="#e81bd8"/><circle cx="84" cy="106" r="6" fill="#ffd94d"/><circle cx="104" cy="94" r="6" fill="#e81bd8"/>' +
-    '<path d="M70 142 h20 l-5 8 h-10 Z" fill="#2f8fc9"/></svg>';
+    '<path d="M64 0 q16 24 32 0 l-5 34 h-22 Z" fill="#38b6e8" stroke="#1668b8" stroke-width="2.5"/>' +
+    '<path d="M80 28 q42 10 46 46 q2 30-24 44 q-6 18-22 30 q-16-12-22-30 q-26-14-24-44 q4-36 46-46 Z" fill="#7fd4f2" stroke="#2f8fc9" stroke-width="3"/>' +
+    '<ellipse cx="58" cy="66" rx="13" ry="30" fill="rgba(255,255,255,.6)" transform="rotate(12 58 66)"/>' +
+    '<path d="M38 68 q42-15 84 0 l-4 17 q-38-13-76 0 Z" fill="#9b4de8"/>' +
+    luces([[56, 102], [82, 110], [106, 98]]) +
+    '<path d="M70 144 h20 l-5 6 h-10 Z" fill="#2f8fc9"/></svg>';
+  if (tipo === "extras") return '<svg viewBox="0 0 160 150">' + defs + caramelo(30, 30) +
+    '<g transform="rotate(24 52 64)"><rect x="28" y="28" width="48" height="62" rx="14" fill="rgba(190,230,250,.9)" stroke="#6fa8c9" stroke-width="3"/>' +
+    '<rect x="37" y="19" width="30" height="15" rx="5" fill="url(#metal-extras)"/>' +
+    '<ellipse cx="42" cy="52" rx="7" ry="20" fill="rgba(255,255,255,.7)"/>' +
+    '<circle cx="44" cy="50" r="5.5" fill="#ff5f6d"/><circle cx="62" cy="62" r="5.5" fill="#4dc3ff"/><circle cx="46" cy="74" r="5.5" fill="#ffe14d"/></g>' +
+    '<rect x="104" y="60" width="25" height="64" rx="7" fill="#ff8ac2" stroke="#d81b72" stroke-width="3"/>' +
+    '<path d="M104 80 l25 -12 M104 102 l25 -12" stroke="#fff" stroke-width="6"/>' +
+    '<ellipse cx="111" cy="86" rx="4" ry="26" fill="rgba(255,255,255,.55)"/>' +
+    '<ellipse cx="116" cy="43" rx="11" ry="17" fill="#ffb020"/><ellipse cx="116" cy="48" rx="5" ry="9" fill="#fff3b0"/>' +
+    '<circle cx="52" cy="116" r="4" fill="#ff5f6d"/><circle cx="72" cy="130" r="4" fill="#4dc3ff"/><circle cx="40" cy="134" r="4" fill="#7dff6a"/></svg>';
   if (tipo === "empaque") return '<svg viewBox="0 0 160 150">' + defs +
-    '<rect x="72" y="0" width="16" height="26" fill="url(#metal-empaque)"/>' +
-    '<path d="M34 44 h92 l-12 20 h-68 Z" fill="#ff8ac2" stroke="#d81b72" stroke-width="3"/>' +
-    '<rect x="40" y="62" width="80" height="58" rx="8" fill="#f2c184" stroke="#b97a3d" stroke-width="3"/>' +
-    '<path d="M40 84 h80 M80 62 v58" stroke="#b97a3d" stroke-width="4"/>' +
-    '<path d="M80 62 q-26-24-38-8 q-8 16 20 14 M80 62 q26-24 38-8 q8 16-20 14" fill="none" stroke="#e81b4d" stroke-width="7" stroke-linecap="round"/>' +
-    '<circle cx="80" cy="64" r="8" fill="#e81b4d"/></svg>';
+    '<rect x="71" y="0" width="18" height="26" fill="url(#metal-empaque)"/>' +
+    '<path d="M32 44 h96 l-13 21 h-70 Z" fill="#ff8ac2" stroke="#d81b72" stroke-width="3"/>' +
+    '<rect x="40" y="63" width="80" height="58" rx="8" fill="#f2c184" stroke="#b97a3d" stroke-width="3"/>' +
+    '<path d="M40 85 h80 M80 63 v58" stroke="#b97a3d" stroke-width="4"/>' +
+    '<ellipse cx="56" cy="92" rx="9" ry="24" fill="rgba(255,255,255,.45)"/>' +
+    '<path d="M80 63 q-26-24-38-8 q-8 16 20 14 M80 63 q26-24 38-8 q8 16-20 14" fill="none" stroke="#e81b4d" stroke-width="7" stroke-linecap="round"/>' +
+    '<circle cx="80" cy="65" r="8" fill="#e81b4d"/></svg>';
   if (tipo === "masa") return '<svg viewBox="0 0 160 150">' + defs +
-    '<rect x="70" y="0" width="20" height="26" fill="url(#metal-masa)"/>' +
-    '<ellipse cx="80" cy="30" rx="46" ry="16" fill="url(#metal-masa)"/>' +
-    '<circle cx="52" cy="30" r="5" fill="#e81bd8"/><circle cx="80" cy="36" r="5" fill="#e81bd8"/><circle cx="108" cy="30" r="5" fill="#e81bd8"/>' +
-    '<path d="M6 58 q4 34 30 34 q26 0 30-34 Z" fill="#f4f7fb" stroke="#aeb7c6" stroke-width="3"/><ellipse cx="36" cy="58" rx="30" ry="9" fill="#ff5fd2"/>' +
-    '<path d="M94 58 q4 34 30 34 q26 0 30-34 Z" fill="#f4f7fb" stroke="#aeb7c6" stroke-width="3"/><ellipse cx="124" cy="58" rx="30" ry="9" fill="#ffd94d"/>' +
-    '<path d="M44 84 q4 40 36 40 q32 0 36-40 Z" fill="#ffffff" stroke="#aeb7c6" stroke-width="3"/><ellipse cx="80" cy="84" rx="36" ry="11" fill="#5a2d18"/>' +
-    '<path d="M80 40 v34 M68 58 q12 18 24 0 M70 74 q10 14 20 0" stroke="#6d7686" stroke-width="4" fill="none"/>' +
-    '<path d="M30 92 q6 26 24 30 l-4 14 q-26-6-30-34 Z M130 92 q-6 26-24 30 l4 14 q26-6 30-34 Z" fill="#38b6e8"/>' +
-    '<path d="M68 128 h24 l-7 18 h-10 Z" fill="url(#metal-masa)"/></svg>';
+    '<rect x="69" y="0" width="22" height="24" fill="url(#metal-masa)"/>' +
+    '<ellipse cx="80" cy="28" rx="48" ry="17" fill="url(#brillo-masa)" stroke="#8a93a5" stroke-width="2"/>' +
+    '<ellipse cx="80" cy="22" rx="34" ry="11" fill="#ffd94d"/>' +
+    luces([[50, 30], [80, 37], [110, 30]]) +
+    '<path d="M4 58 q4 36 32 36 q28 0 32-36 Z" fill="#f4f7fb" stroke="#aeb7c6" stroke-width="3"/><ellipse cx="36" cy="58" rx="32" ry="10" fill="#ff5fd2"/>' +
+    '<ellipse cx="24" cy="55" rx="11" ry="3.5" fill="rgba(255,255,255,.8)"/>' +
+    '<path d="M92 58 q4 36 32 36 q28 0 32-36 Z" fill="#f4f7fb" stroke="#aeb7c6" stroke-width="3"/><ellipse cx="124" cy="58" rx="32" ry="10" fill="#ffd94d"/>' +
+    '<ellipse cx="112" cy="55" rx="11" ry="3.5" fill="rgba(255,255,255,.8)"/>' +
+    '<path d="M42 86 q4 42 38 42 q34 0 38-42 Z" fill="#ffffff" stroke="#aeb7c6" stroke-width="3"/><ellipse cx="80" cy="86" rx="38" ry="12" fill="#5a2d18"/>' +
+    '<ellipse cx="64" cy="82" rx="13" ry="4" fill="rgba(255,255,255,.45)"/>' +
+    '<path d="M80 42 v36 M67 60 q13 19 26 0 M69 76 q11 15 22 0" stroke="#6d7686" stroke-width="4" fill="none"/>' +
+    '<path d="M28 94 q6 28 26 32 l-4 15 q-28-7-32-36 Z M132 94 q-6 28-26 32 l4 15 q28-7 32-36 Z" fill="#38b6e8"/>' +
+    '<path d="M67 132 h26 l-8 16 h-10 Z" fill="url(#metal-masa)"/></svg>';
   if (tipo === "betun" || tipo === "decor") {
-    var c1 = tipo === "betun" ? "#ff8ac2" : "#b388ff", c2 = tipo === "betun" ? "#ffd94d" : "#7c3aed";
+    var c1 = tipo === "betun" ? "#e81bd8" : "#9b4de8", c2 = tipo === "betun" ? "#ffd94d" : "#38b6e8";
     return '<svg viewBox="0 0 160 150">' + defs +
-      '<rect x="74" y="0" width="12" height="34" fill="#e81b4d"/><rect x="74" y="6" width="12" height="7" fill="#fff"/><rect x="74" y="20" width="12" height="7" fill="#fff"/>' +
-      '<ellipse cx="80" cy="38" rx="17" ry="9" fill="#e81bd8"/>' +
-      '<path d="M18 52 q62-26 124 0 q-8 22-30 26 q6 20-14 28 q2 18-18 40 q-20-22-18-40 q-20-8-14-28 q-22-4-30-26 Z" fill="#ffffff" stroke="#c9ced8" stroke-width="3"/>' +
-      '<path d="M24 58 q56-20 112 0 l-6 14 q-50-18-100 0 Z" fill="' + c1 + '"/>' +
-      '<path d="M44 84 q36-12 72 0 l-5 13 q-31-10-62 0 Z" fill="' + c2 + '"/>' +
-      '<path d="M62 108 q18-6 36 0 l-4 12 q-14-5-28 0 Z" fill="' + c1 + '"/>' +
-      '<path d="M72 142 h16 l-4 8 h-8 Z" fill="#38b6e8"/></svg>';
+      caramelo(38, 40) + caramelo(74, 44) + caramelo(110, 40) +
+      '<ellipse cx="80" cy="42" rx="20" ry="10" fill="#e81bd8"/>' +
+      '<clipPath id="cono-' + tipo + '"><path d="M14 54 q66-28 132 0 q-8 24-32 28 q7 21-15 30 q3 19-19 38 q-22-19-19-38 q-22-9-15-30 q-24-4-32-28 Z"/></clipPath>' +
+      '<g clip-path="url(#cono-' + tipo + ')">' +
+      '<rect x="10" y="38" width="140" height="116" fill="#ffffff"/>' +
+      '<path d="M4 66 q76-26 152 0 l-4 17 q-72-24-144 0 Z" fill="' + c1 + '"/>' +
+      '<path d="M22 94 q58-18 116 0 l-4 16 q-54-16-108 0 Z" fill="' + c2 + '"/>' +
+      '<path d="M44 120 q36-11 72 0 l-4 15 q-32-9-64 0 Z" fill="' + c1 + '"/>' +
+      '<ellipse cx="52" cy="86" rx="15" ry="42" fill="rgba(255,255,255,.55)" transform="rotate(13 52 86)"/>' +
+      '<path d="M112 52 q22 44-6 92 l16 4 q34-52 8-96 Z" fill="rgba(90,60,120,.16)"/></g>' +
+      '<path d="M14 54 q66-28 132 0 q-8 24-32 28 q7 21-15 30 q3 19-19 38 q-22-19-19-38 q-22-9-15-30 q-24-4-32-28 Z" fill="none" stroke="#c9ced8" stroke-width="3"/>' +
+      '<path d="M72 146 h16 l-4 4 h-8 Z" fill="#38b6e8"/></svg>';
   }
-  return '<svg viewBox="0 0 160 150">' + defs +
-    '<rect x="74" y="0" width="12" height="30" fill="#e81b4d"/><rect x="74" y="6" width="12" height="7" fill="#fff"/><rect x="74" y="18" width="12" height="7" fill="#fff"/>' +
-    [[34,"#4dc3ff","#ff5f6d"],[80,"#ffe14d","#ff8ac2"],[126,"#7dff6a","#4dc3ff"]].map(function (f) {
-      return '<circle cx="' + f[0] + '" cy="58" r="27" fill="rgba(220,245,255,.75)" stroke="#b388ff" stroke-width="4"/>' +
-        '<circle cx="' + (f[0]-9) + '" cy="50" r="7" fill="' + f[1] + '"/><circle cx="' + (f[0]+8) + '" cy="62" r="7" fill="' + f[2] + '"/>' +
-        '<circle cx="' + (f[0]-2) + '" cy="70" r="6" fill="#ffffff"/>' +
-        '<path d="M' + (f[0]-17) + ' 82 h34 l-5 34 q-12 8-24 0 Z" fill="url(#metal-chispas)" stroke="#8a8f98" stroke-width="2"/>';
+  /* decoración: frascos de cristal con dulces, como la Imagen 2 */
+  return '<svg viewBox="0 0 160 150">' + defs + caramelo(74, 34) +
+    [[34, "#4dc3ff", "#ff5f6d"], [80, "#ffe14d", "#ff8ac2"], [126, "#7dff6a", "#4dc3ff"]].map(function (f) {
+      return '<circle cx="' + f[0] + '" cy="60" r="28" fill="rgba(220,245,255,.8)" stroke="#b388ff" stroke-width="4"/>' +
+        '<circle cx="' + (f[0] - 10) + '" cy="52" r="8" fill="' + f[1] + '"/><circle cx="' + (f[0] + 9) + '" cy="64" r="8" fill="' + f[2] + '"/>' +
+        '<circle cx="' + (f[0] - 2) + '" cy="73" r="7" fill="#ffffff"/>' +
+        '<ellipse cx="' + (f[0] - 13) + '" cy="46" rx="7" ry="13" fill="rgba(255,255,255,.85)" transform="rotate(-18 ' + (f[0] - 13) + ' 46)"/>' +
+        '<path d="M' + (f[0] - 18) + ' 84 h36 l-5 34 q-13 9-26 0 Z" fill="url(#metal-chispas)" stroke="#8a8f98" stroke-width="2"/>';
     }).join("") +
-    '<path d="M24 118 q56 26 112 0 l-8 16 q-48 20-96 0 Z" fill="#c218c2"/>' +
-    '<path d="M72 140 h16 l-4 10 h-8 Z" fill="#e81bd8"/></svg>';
+    '<path d="M22 120 q58 28 116 0 l-9 17 q-49 21-98 0 Z" fill="#c218c2"/>' +
+    '<path d="M71 142 h18 l-5 8 h-8 Z" fill="#e81bd8"/></svg>';
 }
 
 /* ================= Audio sintetizado (Web Audio API) ================= */
@@ -578,25 +653,89 @@ var Pasteleria = {
     { atributo: "relleno", titulo: "Relleno", dispensador: "relleno" },
     { atributo: "betun", titulo: "Betún", dispensador: "betun" },
     { atributo: "decoracion", titulo: "Decoración", dispensador: "chispas", rejilla: true },
-    { atributo: "extras", titulo: "Chispas y vela", dispensador: "chispas", extras: true }
+    { atributo: "extras", titulo: "Chispas y vela", dispensador: "extras", extras: true }
   ],
   estacion: 0,
+  /* Columnas alineadas: cada panel va centrado bajo el dispensador
+     (manga) que hace esa función, y el pastel se detiene en ese centro.
+     Principiante: 4 columnas anchas. Intermedio/Avanzado: 6 columnas.
+     Empaque siempre a la derecha, sobre la plataforma de estrella. */
+  columnas: function () {
+    var a = DIFICULTADES[this.dificultad].atributos;
+    var paneles = a.indexOf("relleno") >= 0
+      ? ["forma", "masa", "relleno", "betun", "decoracion", "extras"]
+      : ["forma", "masa", "betun", "decoracion"];
+    var centros = paneles.length === 6
+      ? [322, 450, 578, 706, 834, 962] : [360, 545, 730, 915];
+    var mapa = {};
+    paneles.forEach(function (pn, i) { mapa[pn] = centros[i]; });
+    mapa.empaque = 1092;
+    mapa.anchoPanel = paneles.length === 6 ? 120 : 172;
+    mapa.paneles = paneles;
+    return mapa;
+  },
   estaciones: function () {
-    var a = DIFICULTADES[this.dificultad].atributos, lista = [
-      { id: "forma", nombre: "Molde", x: 372, disp: "molde", paneles: ["forma"] },
-      { id: "masa", nombre: "Masa", x: 512, disp: "masa", paneles: ["masa"] }];
+    var a = DIFICULTADES[this.dificultad].atributos, col = this.columnas();
+    var lista = [
+      { id: "forma", nombre: "Molde", x: col.forma, disp: "molde", paneles: ["forma"] },
+      { id: "masa", nombre: "Masa", x: col.masa, disp: "masa", paneles: ["masa"] }];
     if (a.indexOf("relleno") >= 0)
-      lista.push({ id: "relleno", nombre: "Relleno", x: 652, disp: "relleno", paneles: ["relleno"] });
-    lista.push({ id: "betun", nombre: "Betún", x: a.indexOf("relleno") >= 0 ? 792 : 652, disp: "betun", paneles: ["betun"] });
-    if (a.indexOf("chispas") >= 0 || a.indexOf("decoracion") >= 0)
-      lista.push({ id: "decoracion", nombre: "Decoración", x: 932, disp: "chispas", paneles: ["decoracion", "extras"] });
-    lista.push({ id: "empaque", nombre: "Empaque", x: 1062, disp: "empaque", paneles: [] });
+      lista.push({ id: "relleno", nombre: "Relleno", x: col.relleno, disp: "relleno", paneles: ["relleno"] });
+    lista.push({ id: "betun", nombre: "Betún", x: col.betun, disp: "betun", paneles: ["betun"] });
+    lista.push({ id: "decoracion", nombre: "Decoración", x: col.decoracion, disp: "chispas", paneles: ["decoracion"] });
+    if (a.indexOf("chispas") >= 0 || a.indexOf("vela") >= 0)
+      lista.push({ id: "extras", nombre: "Chispas y vela", x: col.extras, disp: "extras", paneles: ["extras"] });
+    lista.push({ id: "empaque", nombre: "Empaque", x: col.empaque, disp: "empaque", paneles: [] });
     return lista;
+  },
+  /* Sin selección por defecto: forma/masa/relleno/betún/decoración
+     empiezan en null y hay que elegirlos en orden, como el original.
+     Chispas y vela son opcionales (encender/apagar). */
+  requeridos: function () {
+    return DIFICULTADES[this.dificultad].atributos.filter(function (a) {
+      return a !== "chispas" && a !== "vela";
+    });
+  },
+  faltante: function () {
+    var self = this;
+    var falta = this.requeridos().filter(function (a) { return !self.pastel[a]; });
+    return falta.length ? falta[0] : null;
+  },
+  avisarFalta: function (atributo) {
+    AudioJuego.toque();
+    this.mensaje("Elige primero " + NOMBRES_ATRIBUTO[atributo], "mal");
+    var panel = document.querySelector('#pas-paneles .panel[data-panel="' + atributo + '"]');
+    if (panel) {
+      panel.classList.remove("sacudida"); void panel.offsetWidth;
+      panel.classList.add("sacudida");
+      setTimeout(function () { panel.classList.remove("sacudida"); }, 500);
+    }
+  },
+  alinearColumnas: function () {
+    var col = this.columnas(), fx = factorX();
+    var dispPorPanel = { forma: "molde", masa: "masa", relleno: "relleno",
+      betun: "betun", decoracion: "chispas", extras: "extras", empaque: "empaque" };
+    $$("#pas-paneles .panel").forEach(function (panel) {
+      var centro = col[panel.dataset.panel];
+      if (centro) {
+        panel.style.left = (centro * fx) + "px";
+        panel.style.width = (col.anchoPanel * fx) + "px";
+      }
+    });
+    $$("#pas-dispensadores .dispensador").forEach(function (d) {
+      var panel = Object.keys(dispPorPanel).filter(function (k) {
+        return dispPorPanel[k] === d.dataset.disp;
+      })[0];
+      var centro = panel ? col[panel] : null;
+      d.style.display = centro ? "" : "none";
+      if (centro) d.style.left = (centro * fx) + "px";
+    });
   },
   construir: function () {
     var disp = $("#pas-dispensadores");
-    disp.innerHTML = [["molde", "Molde"], ["masa", "Masa"], ["relleno", "Relleno"],
-      ["betun", "Betún"], ["chispas", "Decoración"], ["empaque", "Empaque"]]
+    disp.innerHTML = [["molde", "Forma"], ["masa", "Masa"], ["relleno", "Relleno"],
+      ["betun", "Betún"], ["chispas", "Decoración"], ["extras", "Chispas y vela"],
+      ["empaque", "Empaque"]]
       .map(function (d) {
         return '<div class="dispensador disp-' + d[0] + '" data-disp="' + d[0] + '">' +
           dispensadorSVG(d[0]) + '<div class="disp-nombre">' + d[1] + '</div></div>';
@@ -651,7 +790,7 @@ var Pasteleria = {
   },
   demoPasos: [
     { texto: "1 de 3 · Mira el pastel de la televisión: así debe quedar el tuyo. El papel empieza vacío.", resalta: "#pas-pedido" },
-    { texto: "2 de 3 · Elige el molde vacío, vierte la masa y sigue en los paneles lavanda; mueve el pastel con las flechas verdes del pedal.", resalta: "#pas-pedal" },
+    { texto: "2 de 3 · Nada viene elegido: toca primero la base/forma para que aparezca la charola, luego la masa y sigue en cada panel bajo su dispensador; mueve el pastel con las flechas verdes.", resalta: "#pas-pedal" },
     { texto: "3 de 3 · En Empaque, la flecha verde derecha entrega el pastel. Si no quedó igualito, Liam lo tira a la basura.", resalta: "#pas-adelante" }
   ],
   demoEmpezar: function () { this.demoPaso = 0; this.demoPintar(); },
@@ -683,7 +822,7 @@ var Pasteleria = {
     $("#pas-liam").classList.add("oculto");
     $("#pas-dialogo-liam").classList.add("oculto");
     this.estacion = 0;
-    pastelEl.style.transition = "none"; pastelEl.style.left = (270 * factorX()) + "px"; pastelEl.style.bottom = "18px";
+    pastelEl.style.transition = "none"; pastelEl.style.left = (270 * factorX()) + "px"; pastelEl.style.bottom = "14px";
     void pastelEl.offsetWidth;
     pastelEl.style.transition = ""; pastelEl.style.left = (this.estaciones()[0].x * factorX()) + "px";
     AudioJuego.cinta();
@@ -733,6 +872,7 @@ var Pasteleria = {
       nota.hidden = !bloqueado;
       nota.textContent = bloqueado ? "En niveles más altos" : "";
     });
+    this.alinearColumnas();
     this.pintarEstacion();
     this.pintarPastel(); this.marcarElegidas(); this.pintarTiempo();
   },
@@ -780,6 +920,11 @@ var Pasteleria = {
     if (!this.jugando || this.entregando || this.demoPaso >= 0) return;
     var lista = this.estaciones();
     if (direccion > 0 && lista[this.estacion].id === "empaque") { this.entregar(); return; }
+    /* No se avanza sin elegir en la estación actual (sin defecto) */
+    if (direccion > 0 && this.requeridos().indexOf(lista[this.estacion].id) >= 0 &&
+        !this.pastel[lista[this.estacion].id]) {
+      this.avisarFalta(lista[this.estacion].id); return;
+    }
     var nueva = Math.max(0, Math.min(this.estacion + direccion, lista.length - 1));
     if (nueva === this.estacion) { AudioJuego.toque(); return; }
     this.estacion = nueva;
@@ -795,6 +940,13 @@ var Pasteleria = {
   elegir: function (atributo, valor) {
     if (!this.jugando || this.entregando) return;
     if (DIFICULTADES[this.dificultad].atributos.indexOf(atributo) < 0) return;
+    /* En orden y sin defecto: primero la base/forma, luego masa, etc. */
+    var orden = this.requeridos();
+    var pos = orden.indexOf(atributo);
+    var previos = pos >= 0 ? orden.slice(0, pos) : orden;
+    var self0 = this;
+    var faltaPrevia = previos.filter(function (a) { return !self0.pastel[a]; })[0];
+    if (faltaPrevia) { this.avisarFalta(faltaPrevia); return; }
     /* Chispas y vela son botones de encender/apagar como en el original */
     if (atributo === "chispas") valor = this.pastel.chispas === "colores" ? "ninguna" : "colores";
     if (atributo === "vela") valor = this.pastel.vela === "si" ? "no" : "si";
@@ -802,8 +954,8 @@ var Pasteleria = {
     this.marcarElegidas(); this.pintarPastel();
     var lista = this.estaciones();
     var idx = lista.findIndex(function (e) {
-      return e.id === atributo || (e.id === "decoracion" &&
-        (atributo === "decoracion" || atributo === "chispas" || atributo === "vela"));
+      return e.id === atributo || (e.id === "extras" &&
+        (atributo === "chispas" || atributo === "vela"));
     });
     if (idx >= 0 && idx !== this.estacion) { this.estacion = idx; this.pintarEstacion(); }
     var panel = this.paneles.filter(function (pn) {
@@ -827,7 +979,7 @@ var Pasteleria = {
     chorro.style.left = x + "px"; chorro.style.background = color;
     chorro.style.height = "0px"; chorro.classList.add("fluyendo");
     disp.classList.add("activo");
-    requestAnimationFrame(function () { chorro.style.height = "148px"; });
+    requestAnimationFrame(function () { chorro.style.height = "46px"; });
     setTimeout(function () {
       chorro.classList.remove("fluyendo"); chorro.style.height = "0px";
       disp.classList.remove("activo");
@@ -835,6 +987,14 @@ var Pasteleria = {
   },
   entregar: function () {
     if (!this.jugando || this.entregando) return;
+    var falta = this.faltante();
+    if (falta) {
+      var lista0 = this.estaciones();
+      var idx0 = lista0.findIndex(function (e) { return e.id === falta; });
+      if (idx0 >= 0) { this.estacion = idx0; this.pintarEstacion(); }
+      this.avisarFalta(falta);
+      return;
+    }
     var resultado = compararPedido(this.pedido, this.pastel, this.dificultad);
     var self = this;
     if (resultado.correcto) {
@@ -852,7 +1012,7 @@ var Pasteleria = {
       this.mensaje("¡Pedido perfecto! +" + ganados + " ⭐" + extra, "bien");
       var cel = $("#pas-celebracion");
       cel.textContent = "✨ 🎉 ✨"; cel.classList.remove("visible"); void cel.offsetWidth; cel.classList.add("visible");
-      $("#pas-pastel").style.left = (1062 * factorX()) + "px";
+      $("#pas-pastel").style.left = (this.columnas().empaque * factorX()) + "px";
       setTimeout(function () { self.nuevoPedido(); }, 1250);
     } else {
       this.entregando = true;

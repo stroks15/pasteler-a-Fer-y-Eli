@@ -83,6 +83,57 @@ vuelve al menú.
   piso de ajedrez blanco/negro en perspectiva, pedal blanco con dos
   botones verdes redondos grandes y cable negro a la izquierda, y bote
   metálico grande en primer plano a la derecha.
+- **Pastel con forma y altura, sin defecto y columnas alineadas
+  (v7.1)**: la cara superior va en perspectiva suave (ry/rx = 0,60) para
+  que corazón, círculo y cuadrado se lean al instante, con altura
+  lateral generosa que crece por estación y líneas entre capas (masa,
+  relleno, betún); la charola vacía sigue baja. Nada viene
+  preseleccionado: el papel empieza vacío, hay que tocar primero la
+  base/forma y elegir en orden; la flecha no avanza sin elegir
+  («Elige primero…» con sacudida del panel) y no se entrega incompleto.
+  Cada panel de opciones va centrado bajo el dispensador/manga que hace
+  esa función (forma, masa, relleno, betún/cobertura, decoración,
+  chispas y vela), con la estación activa resaltada en ambos.
+- **Punta del corazón hacia el jugador (v7.2)**: los dos lóbulos del
+  corazón quedan hacia atrás (hacia los dispensadores) y la punta,
+  larga y afilada, apunta hacia el frente de la banda, centrada sobre
+  el papel, como el corazón rosa del original. Aplica en la charola
+  vacía, la masa en charola, el pastel completo, el ejemplo de la TV
+  de pedido y el pastel que Liam tira a la basura.
+- **Corazón acostado en el plano de la banda (v7.3)**: la silueta del
+  corazón va tendida sobre la superficie de la banda, vista en
+  perspectiva desde arriba: los dos lóbulos/círculos hacia atrás,
+  pegados hacia la pared y los dispensadores, y la punta larga hacia
+  el frente, apuntando al jugador, como el corazón rosa del original.
+  Cara superior amplia y acostada (profundidad ~0,55 del ancho) con
+  grosor lateral moderado y capas visibles: ni parado de frente ni
+  aplastado sin forma. Aplica en la charola vacía, la masa, el pastel
+  completo, el ejemplo de la TV y el pastel que Liam tira; la
+  decoración de corazón también va acostada sobre la cara superior.
+- **Rediseño isométrico 3/4 (v8)**: La Pastelería se rediseñó como la
+  referencia clásica sin tocar la lógica (menú, dificultades, puntos/
+  racha, De nuevo, 7 estaciones, sin selección por defecto, paneles
+  centrados bajo su manga y Liam solo al fallar). Banda transportadora
+  en perspectiva isométrica con segmentos oscuros divididos por
+  costuras diagonales que convergen, bordes metálicos, rodillos al
+  frente, entrada desde la izquierda y plataforma morada con estrella
+  amarilla al final derecho en la misma perspectiva. El pastel es más
+  chico y proporcional al ancho de la banda, asentado sobre una
+  servilleta/base cuadrada blanca inclinada al ángulo de la banda, con
+  sombra de contacto suave bajo la base y el pastel, sin flotar; el
+  corazón sigue acostado con la punta hacia el jugador y los lóbulos
+  hacia la pared, y el movimiento entre estaciones sigue el eje de la
+  banda. Dispensadores superiores con volumen 3D brillante, lucecitas
+  de colores, batidoras y boquillas con rayas de caramelo, alineados
+  sobre su panel. Paneles metálicos frontales integrados en la
+  estructura, con botones morados en relieve, ícono protagonista y
+  etiqueta mínima en español. Pedal con dos botones físicos 3D redondos
+  verdes sobre base blanca inclinada y cable negro al lateral. Pared
+  salmón/durazno con silueta sutil de pastel gigante y marcos laterales
+  azul brillante como parte de la escena, pedido arriba a la izquierda
+  con vista previa isométrica y marcador de puntos retro digital arriba
+  a la derecha. Arte SVG/CSS original inspirado, sin copiar assets de
+  Microsoft.
 - **Pantalla completa real (v5)**: sin barras ni marco oscuro. La altura de
   diseño es 720 y el ancho sigue la proporción real de la pantalla, así la
   fábrica, la banda, los paneles y el piso ocupan todo el ancho (también en
