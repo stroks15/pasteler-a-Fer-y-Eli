@@ -5,6 +5,12 @@ memorama y adivinanza de personaje de la era Windows Vista/7, con arte
 original en SVG/CSS (estética skeuomórfica tipo Frutiger Aero) y audio
 sintetizado con Web Audio API. Todo en español.
 
+**v9:** pantalla de inicio e icono nuevos con Fer y Eli pasteleras 3D
+integradas en la fábrica (Eli cabello largo suelto, solo poquito más
+llenita, presenta el pastel corazón; Fer moño alto, delineado cat eye,
+más delgada, con manga pastelera), y retratos de ambas en La Pastelería
+junto al pedido y los puntos, sin tapar banda ni paneles.
+
 ## Los tres minijuegos
 
 1. **La Pastelería** (el principal), con los mismos botones y funciones
@@ -210,3 +216,6 @@ level-design (enseñar antes de presionar: demo y dificultades
 progresivas) y web-game-playtest (playtest con clics reales y
 capturas). No aplican platformer ni physics-tuning: no hay saltos
 ni física de cuerpos en este juego.
+
+## v10 (local, sin subir)
+La Pastelería con el diseño de la propuesta 3D glossy: escena generada con Fer y Eli de cuerpo completo integradas (Eli izquierda presentando el pedido, Fer derecha junto al bote), dispensadores brillantes, banda isométrica, plataforma con estrella, piso ajedrez; encima los elementos reales (pedido rosa con moño, pastel, paneles morados en relieve, pedal, PUNTOS/RACHA). «Corazón» bien escrito. Inicio e icono v9 se conservan.

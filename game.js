@@ -1293,6 +1293,9 @@ var Personaje = {
 /* ================= Arranque ================= */
 function iniciarJuego() {
   $("#logo-menu").src = window.LOGO_FER_Y_ELI || "";
+  $("#pas-eli-foto").src = window.ELI_RETRATO || "";
+  if (window.ESCENA_PASTELERIA) $("#pantalla-pasteleria").style.backgroundImage = "url(" + window.ESCENA_PASTELERIA + ")";
+  $("#pas-fer-foto").src = window.FER_RETRATO || "";
   $("#pas-liam-foto").src = window.LIAM_PASTELERO || "";
   if (cargarGuardado().silenciado && !AudioJuego.estaSilenciado()) AudioJuego.alternarSilencio();
   Pasteleria.construir(); Memorama.construir(); Personaje.construir();
