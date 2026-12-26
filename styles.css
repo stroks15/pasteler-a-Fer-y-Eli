@@ -1386,3 +1386,69 @@ button{touch-action:manipulation}
 .pas-ayuda-sub{font-size:12.5px}
 #pas-ayuda{overflow:hidden}
 #pas-consola-derecha .btn-sonido{color:#075fae}
+
+/* ===== v20: decisión en la estrella + Liam con interacción física =====
+   Al entregar, el pastel viaja por la banda hasta la plataforma de la
+   estrella y solo ahí pasa o no pasa. Liam entra caminando, se agacha,
+   toma el pastel con ambas manos (pegado a sus manos), gira, lanza en
+   arco con gravedad y sombra, cae dentro del bote y se retira.
+   Motor honesto: animación 2.5D por poses/transformaciones en el
+   navegador, no actuación 3D real tipo Veo. */
+#pas-pastel.viajando-estrella{transition:left 1.25s linear,bottom 1.25s linear}
+#pas-pastel.en-estrella{filter:drop-shadow(0 0 18px rgba(255,217,77,.95)) drop-shadow(0 8px 6px rgba(60,30,0,.45));
+  animation:estrella-late .5s ease-in-out infinite alternate}
+@keyframes estrella-late{from{transform:translateX(-50%) scale(1)}to{transform:translateX(-50%) scale(1.045)}}
+#pas-pastel.aprobado{animation:estrella-aprueba .55s cubic-bezier(.3,1.6,.4,1) 2}
+@keyframes estrella-aprueba{0%{transform:translateX(-50%) translateY(0) scale(1)}
+  45%{transform:translateX(-50%) translateY(-26px) scale(1.08)}100%{transform:translateX(-50%) translateY(0) scale(1)}}
+#pas-pastel.rechazado{animation:estrella-rechaza .45s ease-in-out 2;
+  filter:drop-shadow(0 0 16px rgba(224,74,18,.9)) drop-shadow(0 8px 6px rgba(60,30,0,.45))}
+@keyframes estrella-rechaza{0%,100%{transform:translateX(-50%) rotate(0)}
+  25%{transform:translateX(calc(-50% - 7px)) rotate(-3deg)}
+  75%{transform:translateX(calc(-50% + 7px)) rotate(3deg)}}
+#pas-pastel.en-manos{transform:translateX(-50%) scale(.62) rotate(-3deg);z-index:17;
+  transition:left .38s cubic-bezier(.3,.7,.4,1),bottom .38s cubic-bezier(.3,.7,.4,1);
+  animation:manos-balanceo .7s ease-in-out infinite alternate}
+@keyframes manos-balanceo{from{transform:translateX(-50%) translateY(0) rotate(-3deg) scale(.62)}
+  to{transform:translateX(-50%) translateY(-7px) rotate(2deg) scale(.62)}}
+#pas-pastel.volando{z-index:18;transition:none}
+#pas-sombra-pastel{position:absolute;bottom:-118px;width:150px;height:30px;z-index:15;
+  transform:translateX(-50%);opacity:0;pointer-events:none;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 70%)}
+#pas-bote-salpica{position:absolute;bottom:-6px;z-index:18;transform:translateX(-50%);
+  font-size:56px;text-shadow:0 0 14px rgba(90,200,255,.95),0 3px 4px rgba(0,0,0,.4);opacity:0;pointer-events:none}
+#pas-bote-salpica.salpicando{animation:bote-salpica .7s ease-out forwards}
+@keyframes bote-salpica{0%{opacity:0;transform:translateX(-50%) translateY(16px) scale(.5)}
+  35%{opacity:1;transform:translateX(-50%) translateY(-26px) scale(1.15)}
+  100%{opacity:0;transform:translateX(-50%) translateY(-8px) scale(.9)}}
+/* Liam v20: fases con contacto de pies y balanceo, sin teletransporte */
+#pas-liam.entra-estrella{animation:liam-entra-v20 .98s cubic-bezier(.3,.7,.4,1) forwards}
+#pas-liam.entra-estrella #pas-liam-foto{animation:liam-pasos .22s ease-in-out infinite alternate}
+@keyframes liam-entra-v20{from{transform:translateX(430px) scale(.84) rotateY(-16deg);opacity:0}
+  18%{opacity:1}to{transform:translateX(0) scale(1) rotateY(0);opacity:1}}
+#pas-liam.agachado{transform-origin:50% 100%;animation:liam-agacha .57s ease-in-out forwards}
+@keyframes liam-agacha{0%{transform:translateY(0) rotate(0) scaleY(1)}
+  55%{transform:translateY(30px) rotate(-7deg) scaleY(.92)}
+  100%{transform:translateY(16px) rotate(-4deg) scaleY(.96)}}
+#pas-liam.cargando-gira{transform-origin:50% 100%;animation:liam-gira .6s ease-in-out forwards}
+#pas-liam.cargando-gira #pas-liam-foto{animation:liam-pasos .3s ease-in-out infinite alternate}
+@keyframes liam-gira{0%{transform:translateY(16px) rotate(-4deg) rotateY(-22deg)}
+  55%{transform:translateY(-6px) rotate(2deg) rotateY(14deg)}
+  100%{transform:translateY(0) rotate(3deg) rotateY(20deg)}}
+#pas-liam.lanzando-v20{transform-origin:50% 100%;animation:liam-lanza-v20 .8s cubic-bezier(.3,1.4,.4,1) forwards}
+@keyframes liam-lanza-v20{0%{transform:rotate(3deg) rotateY(20deg) translateY(0)}
+  30%{transform:rotate(-9deg) rotateY(-8deg) translateY(10px) scaleY(.95)}
+  62%{transform:rotate(10deg) rotateY(26deg) translateY(-16px)}
+  100%{transform:rotate(5deg) rotateY(18deg) translateY(0)}}
+#pas-liam.mirando-bote{transform-origin:50% 100%;animation:liam-mira .5s ease-in-out forwards}
+@keyframes liam-mira{from{transform:rotate(5deg) rotateY(18deg)}
+  to{transform:rotate(7deg) rotateY(30deg) translateY(4px)}}
+#pas-liam.sale-v20{animation:liam-sale-v20 1s ease-in forwards}
+#pas-liam.sale-v20 #pas-liam-foto{transform:scaleX(-1);animation:liam-pasos-sale .22s ease-in-out infinite alternate}
+@keyframes liam-sale-v20{from{transform:translateX(0) scale(1);opacity:1}
+  to{transform:translateX(470px) scale(.84);opacity:0}}
+@keyframes liam-pasos-sale{from{transform:scaleX(-1) translateY(0) rotate(-2deg)}
+  to{transform:scaleX(-1) translateY(-11px) rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){
+  #pas-pastel.en-estrella,#pas-pastel.en-manos,
+  #pas-liam.entra-estrella #pas-liam-foto,#pas-liam.sale-v20 #pas-liam-foto{animation:none}}

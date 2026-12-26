@@ -422,3 +422,20 @@ playtest con clics reales en Chromium a 915×412, 960×432 y 1280×720
 tamaño, cambiando de nivel desde la consola derecha), cero errores de
 consola. Capturas `v19-*.png` en `pasteleria-fer-y-eli-capturas/`.
 Sin subir ni compilar; falta su prueba en el teléfono.
+
+## v20 — Decisión en la estrella y Liam con interacción física
+
+- Laterales integrados confirmados en Principiante, Intermedio y Avanzado.
+- Al entregar (y al acabarse el tiempo), el pastel o la torre viaja por la
+  banda sin detenerse y **justo cuando va pasando sobre la plataforma de la
+  estrella** se decide si pasa: si pasa, sigue de largo celebrando con puntos
+  al pasarla; si no pasa, ahí mismo se marca el error y Liam
+  entra caminando, se agacha, toma el pastel de la estrella con ambas manos,
+  gira el cuerpo y lo lanza en arco con gravedad y sombra hasta caer dentro
+  del bote, con salpicadura; luego mira el bote y se retira caminando.
+- Motor honesto (Prompt Master §20): animación 2.5D por poses y
+  transformaciones CSS/WAAPI en el navegador, no actuación 3D real tipo Veo.
+  La interacción mano-pastel-bote es continua, sin teletransporte.
+- Capturas v20- en `pasteleria-fer-y-eli-capturas/`: moldes solo
+  (corazón/círculo/cuadrado), primer piso, pisos apilándose, torre armada,
+  llegada a la estrella, pasa/no pasa y Liam tomando/cargando/lanzando/bote.

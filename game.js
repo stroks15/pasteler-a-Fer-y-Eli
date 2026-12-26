@@ -1042,8 +1042,17 @@ var Pasteleria = {
     this.segundos = this.segundosTotal;
     this.jugando = true; this.entregando = false;
     var pastelEl = $("#pas-pastel");
-    pastelEl.classList.remove("a-la-basura", "en-manos"); pastelEl.style.opacity = "";
-    $("#pas-liam").className = "oculto";
+    this._secuencia = (this._secuencia || 0) + 1;
+    pastelEl.classList.remove("a-la-basura", "en-manos", "viajando-estrella",
+      "en-estrella", "rechazado", "aprobado", "volando");
+    pastelEl.style.opacity = ""; pastelEl.style.transform = "";
+    pastelEl.getAnimations && pastelEl.getAnimations().forEach(function (a) { a.cancel(); });
+    var sombra = $("#pas-sombra-pastel");
+    if (sombra) { sombra.className = ""; sombra.style.opacity = "0"; }
+    var salpica = $("#pas-bote-salpica");
+    if (salpica) salpica.className = "";
+    var liamEl = $("#pas-liam");
+    liamEl.className = "oculto"; liamEl.style.left = ""; liamEl.style.right = "";
     $("#pas-dialogo-liam").classList.add("oculto");
     this.estacion = 0;
     pastelEl.style.transition = "none"; pastelEl.style.left = (270 * factorX()) + "px"; pastelEl.style.bottom = "14px";
@@ -1273,6 +1282,45 @@ var Pasteleria = {
       disp.classList.remove("activo");
     }, 520);
   },
+  /* v20 corregida: la decisión ocurre PASANDO la estrella. Al
+     entregar, el pastel o la torre viaja por la banda sin detenerse
+     y justo cuando va pasando sobre la plataforma de la estrella se
+     sabe si pasa o no pasa: si pasa sigue y celebra al pasarla; si
+     no pasa, ahí mismo se marca el error y Liam entra por él. */
+  estrellaX: 1001, /* centro de la plataforma, en espacio 1280 */
+  boteX: 1052,     /* boca del bote cromado de la escena */
+  liamX: 918,      /* donde Liam se planta a tomar el pastel */
+  viajarAEstrella: function (alPasar) {
+    var self = this, pastelEl = $("#pas-pastel");
+    var sec = this._secuencia;
+    this.entregando = true;
+    this.mensaje("¡Va pasando por la estrella! Ahí se decide si pasa…", "bien");
+    AudioJuego.cinta();
+    var banda = $("#pas-banda-movimiento");
+    banda.classList.remove("moviendo"); void banda.offsetWidth; banda.classList.add("moviendo");
+    var fx = factorX();
+    var inicioX = (parseFloat(pastelEl.style.left) || 0) / fx;
+    var destinoX = this.estrellaX + 80; /* sigue de largo, no se detiene en la estrella */
+    var duracion = 1250;
+    pastelEl.classList.add("viajando-estrella");
+    pastelEl.style.left = (destinoX * fx) + "px";
+    pastelEl.style.bottom = "36px";
+    /* instante en que el centro del pastel cruza el centro de la
+       plataforma (transición lineal: fracción de distancia = fracción
+       de tiempo) */
+    var fraccion = destinoX > inicioX
+      ? Math.min(1, Math.max(0, (this.estrellaX - inicioX) / (destinoX - inicioX))) : 0;
+    setTimeout(function () {
+      if (sec !== self._secuencia) return;
+      pastelEl.classList.add("en-estrella");
+      AudioJuego.toque();
+      alPasar();
+    }, Math.round(duracion * fraccion));
+    setTimeout(function () {
+      if (sec !== self._secuencia) return;
+      pastelEl.classList.remove("viajando-estrella");
+    }, duracion + 60);
+  },
   entregar: function () {
     if (!this.jugando || this.entregando) return;
     var falta = this.faltante();
@@ -1284,30 +1332,34 @@ var Pasteleria = {
       this.avisarFalta(falta.atributo, falta.piso);
       return;
     }
-    var resultado = compararPedido(this.pedido, this.pastel, this.dificultad);
     var self = this;
+    this.viajarAEstrella(function () { self.decidirEnEstrella(); });
+  },
+  decidirEnEstrella: function () {
+    var resultado = compararPedido(this.pedido, this.pastel, this.dificultad);
+    var self = this, pastelEl = $("#pas-pastel");
     if (resultado.correcto) {
-      this.entregando = true;
+      pastelEl.classList.add("aprobado");
       var desglose = desglosePuntos(this.dificultad, this.segundos, this.racha, this.totalPisos());
       var ganados = desglose.total;
       this.puntos += ganados; this.racha++;
       guardarRecord("pasteleria", this.puntos);
       $("#pas-puntos").textContent = this.puntos;
       $("#pas-racha").textContent = this.racha;
-      AudioJuego.campana(); AudioJuego.cinta();
+      AudioJuego.campana();
       $("#pas-puntos-pantalla").textContent = this.puntos;
       $("#pas-racha-pantalla").textContent = this.racha;
       var extra = (this.racha === 3 && this.dificultad !== "avanzado")
         ? " ¡Racha de 3! Prueba un nivel más alto." : "";
-      this.mensaje("¡Pedido perfecto! +" + ganados + " ⭐ (pedido " + desglose.base +
+      this.mensaje("¡Pasó la estrella! Pedido perfecto +" + ganados + " ⭐ (pedido " + desglose.base +
         (desglose.pisos ? " · pisos +" + desglose.pisos : "") +
         " · tiempo +" + desglose.tiempo + " · racha +" + desglose.racha + ")" + extra, "bien");
       var cel = $("#pas-celebracion");
       cel.textContent = "✨ 🎉 ✨"; cel.classList.remove("visible"); void cel.offsetWidth; cel.classList.add("visible");
-      $("#pas-pastel").style.left = (this.columnas().empaque * factorX()) + "px";
-      setTimeout(function () { self.nuevoPedido(); }, 1250);
+      var sec = this._secuencia;
+      setTimeout(function () { if (sec === self._secuencia) self.nuevoPedido(); }, 1600);
     } else {
-      this.entregando = true;
+      pastelEl.classList.add("rechazado");
       this.racha = 0; $("#pas-racha").textContent = "0"; $("#pas-racha-pantalla").textContent = "0";
       AudioJuego.error();
       $$("#pas-paneles .panel").forEach(function (panel) {
@@ -1326,46 +1378,102 @@ var Pasteleria = {
           return NOMBRES_ATRIBUTO[m.slice(corte + 1)] + " del piso " + m.slice(4, corte);
         return NOMBRES_ATRIBUTO[m];
       }).join(", ");
-      this.mostrarLiam("Revisa " + lista + ".");
-      this.tirarALaBasura();
-      setTimeout(function () { self.nuevoPedido(); }, 3500);
+      this.mensaje("No pasó la estrella… Liam viene por el pastel.", "mal");
+      this.liamTiraPastel("Revisa " + lista + ".");
     }
   },
-  mostrarLiam: function (revisa) {
+  /* v20 movimiento de Liam (Prompt Master §20, motor honesto):
+     animación 2.5D por poses + transformaciones CSS/WAAPI en el
+     navegador, NO actuación 3D real tipo Veo. La interacción sí es
+     física y continua: camina con balanceo, se agacha, toma el pastel
+     de la estrella con ambas manos (queda pegado a sus manos y se
+     balancea con él), gira el cuerpo, lanza y el pastel sale de sus
+     manos en arco con gravedad girando hasta caer dentro del bote,
+     con sombra que lo sigue y salpicadura al caer. Sin teletransporte. */
+  liamTiraPastel: function (revisa) {
+    var self = this, sec = this._secuencia;
+    var liam = $("#pas-liam"), foto = $("#pas-liam-foto"), pastelEl = $("#pas-pastel");
+    var fx = factorX();
     $("#pas-dialogo-titulo").textContent = "Pastel incorrecto";
     $("#pas-dialogo-revisa").textContent = revisa || "";
-    var liam = $("#pas-liam"), foto = $("#pas-liam-foto");
+    /* Liam se planta frente a la estrella, entra caminando desde la derecha */
+    liam.style.right = "auto";
+    liam.style.left = (this.liamX * fx - 94) + "px";
     foto.src = window.LIAM_CAMINA || "";
-    liam.className = "caminando-entra";
-  },
-  tirarALaBasura: function () {
-    var liam = $("#pas-liam"), foto = $("#pas-liam-foto"), pastelEl = $("#pas-pastel");
-    var self = this;
-    setTimeout(function () { /* llega y carga el pastel */
-      foto.src = window.LIAM_CARGA || ""; liam.className = "cargando";
-      pastelEl.style.left = (ANCHO_ESCENA - 300) + "px"; pastelEl.style.bottom = "120px";
+    liam.className = "entra-estrella";
+    var enSecuencia = function (fn) {
+      return function () { if (sec === self._secuencia) fn(); };
+    };
+    /* 1) llega, se agacha y toma el pastel de la estrella con ambas manos */
+    setTimeout(enSecuencia(function () {
+      pastelEl.classList.remove("en-estrella", "rechazado");
       pastelEl.classList.add("en-manos");
-    }, 950);
-    setTimeout(function () { /* lo lanza en arco al bote */
-      foto.src = window.LIAM_LANZA || ""; liam.className = "lanzando";
+      pastelEl.style.left = (self.liamX * fx) + "px";
+      pastelEl.style.bottom = "-92px";
+    }), 820);
+    setTimeout(enSecuencia(function () {
+      foto.src = window.LIAM_CARGA || "";
+      liam.className = "agachado";
+      AudioJuego.toque();
+    }), 980);
+    /* 2) lo levanta pegado a sus manos y gira el cuerpo hacia el bote */
+    setTimeout(enSecuencia(function () {
+      liam.className = "cargando-gira";
+      pastelEl.style.bottom = "-68px";
       $("#pas-dialogo-liam").classList.remove("oculto");
+    }), 1550);
+    /* 3) lanza: el pastel sale de sus manos en arco con gravedad */
+    setTimeout(enSecuencia(function () {
+      foto.src = window.LIAM_LANZA || "";
+      liam.className = "lanzando-v20";
       AudioJuego.basura();
-      pastelEl.classList.remove("en-manos"); pastelEl.classList.add("a-la-basura");
-      pastelEl.style.left = (ANCHO_ESCENA - 92) + "px"; pastelEl.style.bottom = "196px";
-    }, 1650);
-    setTimeout(function () { pastelEl.style.bottom = "96px"; pastelEl.style.opacity = "0"; }, 2250);
-    setTimeout(function () { /* se retira caminando */
-      foto.src = window.LIAM_CAMINA || ""; liam.className = "caminando-sale";
-    }, 2450);
+      pastelEl.classList.remove("en-manos");
+      pastelEl.classList.add("volando");
+      var dx = (self.boteX - self.liamX) * fx;
+      var sombra = $("#pas-sombra-pastel");
+      if (sombra) {
+        sombra.style.left = (self.liamX * fx) + "px";
+        sombra.style.opacity = "1";
+        sombra.animate([
+          { transform: "translateX(-50%) scale(1)", opacity: .55 },
+          { transform: "translateX(calc(-50% + " + (dx * .55) + "px)) scale(.55)", opacity: .28, offset: .5 },
+          { transform: "translateX(calc(-50% + " + dx + "px)) scale(.3)", opacity: 0 }
+        ], { duration: 780, easing: "linear", fill: "forwards" });
+      }
+      pastelEl.animate([
+        { transform: "translateX(-50%) translate(0,0) rotate(0deg) scale(.62)" },
+        { transform: "translateX(-50%) translate(" + (dx * .42) + "px,-168px) rotate(150deg) scale(.5)", offset: .42 },
+        { transform: "translateX(-50%) translate(" + (dx * .8) + "px,-96px) rotate(285deg) scale(.38)", offset: .76 },
+        { transform: "translateX(-50%) translate(" + dx + "px,26px) rotate(360deg) scale(.3)", opacity: 1 }
+      ], { duration: 780, easing: "cubic-bezier(.3,.6,.5,1)", fill: "forwards" });
+    }), 2150);
+    /* 4) cae dentro del bote: salpicadura, Liam mira el bote */
+    setTimeout(enSecuencia(function () {
+      pastelEl.style.opacity = "0";
+      var salpica = $("#pas-bote-salpica");
+      if (salpica) {
+        salpica.style.left = (self.boteX * fx) + "px";
+        salpica.className = "salpicando";
+      }
+      liam.className = "mirando-bote";
+    }), 2950);
+    /* 5) se retira caminando hacia la derecha */
+    setTimeout(enSecuencia(function () {
+      foto.src = window.LIAM_CAMINA || "";
+      liam.className = "sale-v20";
+    }), 3450);
+    setTimeout(enSecuencia(function () { self.nuevoPedido(); }), 4450);
   },
   sinTiempo: function () {
-    this.racha = 0; $("#pas-racha").textContent = "0";
-    AudioJuego.error();
-    this.entregando = true;
+    if (!this.jugando || this.entregando) return;
+    this.racha = 0; $("#pas-racha").textContent = "0"; $("#pas-racha-pantalla").textContent = "0";
     var self = this;
-    this.mostrarLiam("Se acabó el tiempo. Revisa el pedido de la izquierda e inténtalo otra vez.");
-    this.tirarALaBasura();
-    setTimeout(function () { self.nuevoPedido(); }, 3500);
+    this.viajarAEstrella(function () {
+      $("#pas-pastel").classList.add("rechazado");
+      AudioJuego.error();
+      self.mensaje("Se acabó el tiempo: no pasó la estrella.", "mal");
+      self.liamTiraPastel("Se acabó el tiempo. Revisa el pedido de la izquierda e inténtalo otra vez.");
+    });
   }
 };
 
