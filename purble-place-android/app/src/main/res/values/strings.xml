@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Purble Place</string>
+    <string name="app_name">Fábrica de Pasteles Fer y Eli</string>
     <string name="exit_question">¿Quieres salir del juego?</string>
     <string name="exit_yes">Salir</string>
     <string name="exit_no">Seguir jugando</string>
