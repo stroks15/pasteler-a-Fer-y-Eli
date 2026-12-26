@@ -1452,3 +1452,108 @@ button{touch-action:manipulation}
 @media (prefers-reduced-motion:reduce){
   #pas-pastel.en-estrella,#pas-pastel.en-manos,
   #pas-liam.entra-estrella #pas-liam-foto,#pas-liam.sale-v20 #pas-liam-foto{animation:none}}
+
+/* ===== v21: 6 cuadros, meta/errores, Vistazo, efectos, notch =====
+   Fondo oscuro acordado (#2b102f) para cero franjas blancas; el
+   escenario cubre el 100% físico y solo los botones de esquina se
+   desplazan con safe-area para no quedar bajo el notch. */
+html,body{background:#2b102f}
+#marco{background:#2b102f;padding:0}
+#btn-como-jugar{left:calc(18px + env(safe-area-inset-left));top:calc(18px + env(safe-area-inset-top))}
+#btn-sonido-menu{right:calc(18px + env(safe-area-inset-right));top:calc(18px + env(safe-area-inset-top))}
+#pas-consola-izquierda{padding-left:calc(13px*var(--fx,1) + env(safe-area-inset-left))}
+#pas-consola-derecha{padding-right:calc(13px*var(--fx,1) + env(safe-area-inset-right))}
+.panel.panel-bloqueado{filter:grayscale(.75) brightness(.82);opacity:.72}
+.panel.panel-bloqueado .opcion{pointer-events:none}
+.panel .panel-nota{font-size:calc(11px*var(--fx,1));font-weight:900;color:#5a6478;text-align:center}
+#pantalla-pasteleria .pantalla-linea{font-size:calc(15px*var(--fx,1));line-height:1.35}
+#pas-vistazo{width:100%;padding:8px 0;border-radius:999px;font-size:calc(16px*var(--fx,1));font-weight:900;
+  color:#5c3a00;background:linear-gradient(180deg,#ffe9a8,#ffc94d 55%,#f39c12);
+  border:3px solid #fff3cf;box-shadow:0 4px 0 #9a5b00,inset 0 2px 0 #fff}
+#pas-vistazo.oculto{display:none}
+#pas-vistazo:disabled{filter:grayscale(.8);opacity:.6}
+#pas-vistazo-mini svg{height:190px;max-width:100%}
+#pas-efecto{position:absolute;bottom:150px;z-index:9;transform:translateX(-50%);
+  pointer-events:none;text-align:center;opacity:0}
+#pas-efecto.efecto-piston{opacity:1;animation:piston-baja .85s ease-in-out}
+.piston-vastago{width:22px;height:86px;margin:0 auto;background:linear-gradient(90deg,#79838f,#e8ecf2,#59636f);
+  border:3px solid #454e5c;border-bottom:none}
+.piston-cabeza{width:104px;height:30px;margin:0 auto;border-radius:10px;
+  background:linear-gradient(180deg,#e8ecf2,#9aa5b5 60%,#59636f);border:3px solid #454e5c;
+  box-shadow:0 8px 12px rgba(0,0,0,.35)}
+@keyframes piston-baja{0%{transform:translateX(-50%) translateY(-70px)}45%,65%{transform:translateX(-50%) translateY(38px)}100%{transform:translateX(-50%) translateY(-70px);opacity:0}}
+#pas-efecto.efecto-azucar{opacity:1;color:#fff;font-size:30px;line-height:1.15;
+  text-shadow:0 0 10px #fff,0 2px 4px rgba(90,50,170,.7);animation:azucar-cae .9s ease-in}
+@keyframes azucar-cae{from{transform:translateX(-50%) translateY(-56px)}to{transform:translateX(-50%) translateY(46px);opacity:0}}
+#pas-efecto.efecto-soplete{opacity:1;font-size:64px;filter:drop-shadow(0 0 18px rgba(77,195,255,.95));
+  animation:soplete-llama .9s ease-in-out}
+@keyframes soplete-llama{0%{transform:translateX(-50%) rotate(-24deg) scale(.7)}
+  45%{transform:translateX(-50%) rotate(10deg) scale(1.15)}
+  100%{transform:translateX(-50%) rotate(-8deg) scale(.9);opacity:0}}
+#pas-caja{position:absolute;bottom:6px;z-index:11;width:190px;height:150px;transform:translateX(-50%);
+  pointer-events:none;animation:caja-cae .6s cubic-bezier(.3,1.5,.4,1)}
+#pas-caja.oculto{display:none}
+.caja-cuerpo{position:absolute;left:8px;right:8px;bottom:0;height:96px;border-radius:10px;
+  background:linear-gradient(90deg,#ff8ac2 0 44%,#fff 44% 56%,#ff8ac2 56%);
+  border:4px solid #d81b72;box-shadow:0 12px 18px rgba(60,10,40,.45)}
+.caja-tapa{position:absolute;left:0;right:0;bottom:92px;height:34px;border-radius:10px;
+  background:linear-gradient(90deg,#ff5fa2 0 44%,#fff 44% 56%,#ff5fa2 56%);border:4px solid #d81b72}
+.caja-lazo{position:absolute;left:50%;bottom:112px;transform:translateX(-50%);font-size:52px;
+  filter:drop-shadow(0 4px 5px rgba(60,10,40,.5))}
+@keyframes caja-cae{from{transform:translateX(-50%) translateY(-130px) scale(.8);opacity:0}
+  to{transform:translateX(-50%) translateY(0) scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  #pas-efecto.efecto-piston,#pas-efecto.efecto-azucar,
+  #pas-efecto.efecto-soplete,#pas-caja{animation:none}}
+
+/* v21 literal: cola de pasteles del mismo pedido en la banda */
+#pas-cola{position:absolute;left:190px;bottom:120px;display:flex;gap:6px;z-index:3;pointer-events:none}
+.pas-cola-mini{width:92px;opacity:.92;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35))}
+.pas-cola-mini svg{width:100%;height:auto;display:block}
+.panel[data-panel="betun"] .opcion{min-height:40px}
+.panel[data-panel="betun"] .opcion{min-height:36px;padding:3px 4px;font-size:15px}
+.panel[data-panel="betun"] .opcion svg{height:20px}
+#pas-cola{left:205px;bottom:150px;z-index:6}
+.panel[data-panel="betun"] .opciones{gap:4px}
+.panel[data-panel="betun"] .opcion{min-height:30px;padding:2px;font-size:13px;line-height:1.05}
+.panel[data-panel="betun"] .opcion svg{height:15px;width:26px}
+.panel[data-panel="betun"] .opciones{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.panel[data-panel="betun"] .opcion{min-height:52px;font-size:13px}
+.panel[data-panel="betun"] .panel-opciones{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.panel[data-panel="betun"] .opcion{min-height:64px;font-size:13px}
+.panel[data-panel="betun"] .opcion{min-width:0;padding:4px 2px;overflow:hidden}
+.panel[data-panel="betun"] .opcion span{max-width:100%;overflow-wrap:anywhere}
+.panel[data-panel="betun"] .opcion{font-size:11px}
+
+/* ===== v22 selector de juego ===== */
+#pantalla-selector{background:radial-gradient(ellipse at 50% 30%,#7b2d8b,#2b102f 75%);text-align:center;color:#fff}
+#selector-titulo{margin-top:42px;font-size:58px;font-weight:900;text-shadow:0 4px 0 rgba(0,0,0,.4)}
+#selector-sub{font-size:24px;font-weight:700;opacity:.92;margin:6px 0 26px}
+#selector-juegos{display:flex;gap:34px;justify-content:center;padding:0 60px}
+.selector-tarjeta{width:480px;border-radius:30px;padding:18px;color:#fff;display:flex;flex-direction:column;align-items:center;gap:10px;border:4px solid rgba(255,255,255,.9);box-shadow:0 12px 0 rgba(0,0,0,.3),0 22px 38px rgba(0,0,0,.45);text-shadow:0 2px 3px rgba(0,0,0,.45)}
+.selector-feryeli{background:linear-gradient(180deg,#ff9ed2,#c2187a 75%)}
+.selector-clasica{background:linear-gradient(180deg,#8fd8ff,#1668b8 78%)}
+#selector-icono{width:100%;height:250px;object-fit:cover;border-radius:20px;border:3px solid #fff}
+.selector-clasica-arte{width:100%;height:250px;border-radius:20px;border:3px solid #fff;background:linear-gradient(180deg,#f6c9a8 0 62%,#3d424b 62% 74%,#f4f4f4 74%);display:flex;align-items:center;justify-content:center;gap:26px;position:relative;overflow:hidden}
+.clasica-tv{font-size:74px;background:#e8f4ff;border:5px solid #7db9e8;border-radius:16px;padding:8px 14px}
+.clasica-pastel{font-size:118px;filter:drop-shadow(0 10px 8px rgba(0,0,0,.35))}
+.selector-nombre{font-size:38px;font-weight:900;line-height:1.12}
+.selector-desc{font-size:20px;font-weight:650;line-height:1.3;min-height:52px}
+.selector-jugar{font-size:26px;font-weight:900;background:linear-gradient(180deg,#b6ff7a,#37960a);padding:10px 42px;border-radius:999px;border:3px solid #eaffd6;box-shadow:0 5px 0 rgba(0,0,0,.3)}
+#pantalla-selector .btn-sonido{position:absolute;top:18px;right:18px}
+#btn-cambiar-juego{position:absolute;top:82px;left:18px;z-index:6;font-size:19px;font-weight:900;color:#fff;background:linear-gradient(180deg,#c9a7ff,#5f27b8);border:3px solid rgba(255,255,255,.9);border-radius:999px;padding:10px 20px;box-shadow:0 4px 0 rgba(0,0,0,.3)}
+#pas-cambiar-juego{width:100%;font-size:calc(17px*var(--fx,1));font-weight:900;color:#fff;background:linear-gradient(180deg,#c9a7ff,#5f27b8);border:3px solid rgba(255,255,255,.85);border-radius:999px;padding:7px 0}
+/* ===== v22 Pastelería clásica: sin personajes, presentación clásica ===== */
+#pantalla-pasteleria.modo-clasica{filter:saturate(.82) sepia(.18)}
+#pantalla-pasteleria.modo-clasica #pas-eli,#pantalla-pasteleria.modo-clasica #pas-fer,
+#pantalla-pasteleria.modo-clasica #pas-reglas{display:none!important}
+#pantalla-pasteleria.modo-clasica .pas-consola{background:linear-gradient(180deg,#fdf6e3,#f3dfae);border-color:#b98a3d}
+#pantalla-pasteleria.modo-clasica #pas-pedido{background:linear-gradient(180deg,#eaf6ff,#cfe9ff);border:4px solid #5b8db8;border-radius:12px}
+
+/* v23 aviso Juego 2 en navegador */
+#juego2-aviso{position:absolute;inset:0;background:rgba(20,5,35,.72);display:flex;align-items:center;justify-content:center;z-index:50}
+#juego2-aviso.oculto{display:none}
+#juego2-aviso-caja{background:#fff;color:#33234b;border-radius:24px;padding:34px 40px;max-width:640px;text-align:center;box-shadow:0 24px 50px rgba(0,0,0,.5)}
+#juego2-aviso-caja h2{font-size:40px;margin:0 0 12px;color:#592e91}
+#juego2-aviso-caja p{font-size:23px;line-height:1.45;margin:0 0 24px}
+#juego2-aviso-cerrar{background:linear-gradient(180deg,#69d84f,#1d9e3f);color:#fff;border:3px solid #fff;border-radius:999px;font-size:24px;font-weight:900;padding:12px 42px;box-shadow:0 6px 0 rgba(0,0,0,.3)}
