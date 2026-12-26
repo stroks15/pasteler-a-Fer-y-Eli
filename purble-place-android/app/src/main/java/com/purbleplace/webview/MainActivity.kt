@@ -29,6 +29,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var webView: WebView
     private lateinit var progress: ProgressBar
     private lateinit var errorText: TextView
+    private lateinit var portada: View
     private var loadFailed = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -47,6 +48,9 @@ class MainActivity : AppCompatActivity() {
         webView = findViewById(R.id.webView)
         progress = findViewById(R.id.progress)
         errorText = findViewById(R.id.errorText)
+        portada = findViewById(R.id.portada)
+        // Portada Fer y Eli: se retira al cargar o a los 4 s, lo primero.
+        portada.postDelayed({ portada.visibility = View.GONE }, 4000)
 
         errorText.setOnClickListener {
             errorText.visibility = View.GONE
@@ -87,6 +91,8 @@ class MainActivity : AppCompatActivity() {
         }
 
         webView.setInitialScale(100)
+        webView.setLayerType(View.LAYER_TYPE_HARDWARE, null)
+        webView.settings.offscreenPreRaster = true
         webView.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                 val url = request.url
@@ -117,6 +123,7 @@ class MainActivity : AppCompatActivity() {
             override fun onPageFinished(view: WebView, url: String) {
                 view.evaluateJavascript(JS_PANTALLA_COMPLETA, null)
                 progress.visibility = View.GONE
+                portada.visibility = View.GONE
                 if (!loadFailed) errorText.visibility = View.GONE
             }
 
@@ -234,8 +241,8 @@ class MainActivity : AppCompatActivity() {
   window.__feryeliPantallaCompleta=ajustar;
   ajustar();
   addEventListener('resize',ajustar); addEventListener('orientationchange',function(){setTimeout(ajustar,250);});
-  new MutationObserver(function(){ajustar();}).observe(document.documentElement,{childList:true,subtree:true});
-  var n=0, t=setInterval(function(){ajustar(); if(++n>40) clearInterval(t);},500);
+  var obs=new MutationObserver(function(){if(window.__feryeliPendiente)return;window.__feryeliPendiente=true;requestAnimationFrame(function(){window.__feryeliPendiente=false;ajustar();if(document.querySelector('canvas,iframe'))obs.disconnect();});});obs.observe(document.documentElement,{childList:true,subtree:true});setTimeout(function(){obs.disconnect();},8000);
+  var n=0, t=setInterval(function(){ajustar(); if(++n>12) clearInterval(t);},300);
 })();
 """
         val AD_HOSTS = listOf(
