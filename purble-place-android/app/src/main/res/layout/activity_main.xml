@@ -10,6 +10,14 @@
         android:layout_height="match_parent"
         android:background="#F7B1C8" />
 
+    <ImageView
+        android:id="@+id/portada"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="Fábrica de Pasteles Fer y Eli"
+        android:scaleType="centerCrop"
+        android:src="@drawable/portada" />
+
     <ProgressBar
         android:id="@+id/progress"
         android:layout_width="wrap_content"
