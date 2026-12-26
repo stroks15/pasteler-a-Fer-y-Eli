@@ -43,6 +43,8 @@ class MainActivity : AppCompatActivity() {
             window.attributes = params
         }
         WindowCompat.setDecorFitsSystemWindows(window, false)
+        window.statusBarColor = Color.TRANSPARENT
+        window.navigationBarColor = Color.TRANSPARENT
 
         setContentView(R.layout.activity_main)
         webView = findViewById(R.id.webView)
