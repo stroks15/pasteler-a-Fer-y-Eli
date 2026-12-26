@@ -1821,12 +1821,27 @@ function iniciarJuego() {
     mostrarPantalla("menu", false);
   });
   /* v23 Juego 2: pantalla nativa WebView (rama agregar-purble-place).
-     En Android el puente Juego2Nativo abre Juego2Activity; en navegador
+     En Android el plugin Capacitor Juego2 abre Juego2Activity; en navegador
      solo aviso en español, sin iframe. */
+  function pluginJuego2() {
+    var cap = window.Capacitor;
+    if (cap && cap.Plugins && cap.Plugins.Juego2) return cap.Plugins.Juego2;
+    if (window.Juego2Nativo && typeof window.Juego2Nativo.abrir === "function")
+      return window.Juego2Nativo;
+    return null;
+  }
+  // Precarga en segundo plano al ver el selector (solo app Android).
+  setTimeout(function () {
+    var plugin = pluginJuego2();
+    if (plugin && typeof plugin.precargar === "function") {
+      try { plugin.precargar(); } catch (e) { /* sin precarga, carga al tocar */ }
+    }
+  }, 600);
   $("#selector-juego2").addEventListener("click", function () {
     AudioJuego.iniciar(); AudioJuego.toque();
-    if (window.Juego2Nativo && typeof window.Juego2Nativo.abrir === "function") {
-      window.Juego2Nativo.abrir();
+    var plugin = pluginJuego2();
+    if (plugin) {
+      plugin.abrir();
     } else {
       $("#juego2-aviso").classList.remove("oculto");
       $("#juego2-aviso-cerrar").focus();
