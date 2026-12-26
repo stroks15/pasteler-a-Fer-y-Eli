@@ -1213,3 +1213,176 @@ button{touch-action:manipulation}
 #pas-liam{right:calc(170px*var(--fx,1));bottom:-205px;z-index:16}
 #pas-dialogo-liam{right:calc(390px*var(--fx,1));bottom:-190px;z-index:17}
 #pas-celebracion{left:calc(1028px*var(--fx,1));bottom:250px}
+
+/* ===== v18: pedido + cronómetro en la franja azul izquierda =====
+   La tarjeta vive en la franja azul, bajo el botón Menú y sobre
+   «De nuevo», sin tapar la fábrica ni los dispensadores. Su ancho
+   sigue a --fx (la proporción real de la pantalla): en pantallas
+   sin franja ancha se angosta en la misma proporción y tampoco tapa
+   el primer panel (Forma). La imagen del pastel va más grande y el
+   cronómetro lleva anillo + barra + segundos. */
+#pas-pedido{left:calc(14px*var(--fx,1));top:64px;width:calc(202px*var(--fx,1));
+  padding:calc(9px*var(--fx,1)) calc(11px*var(--fx,1)) calc(11px*var(--fx,1));border:8px solid #7fb6d9;border-radius:22px;z-index:9;
+  background:linear-gradient(180deg,#f0dcff,#d9b8ff 62%,#c49af5);
+  box-shadow:0 12px 24px rgba(30,60,110,.45),inset 0 2px 0 #fff,inset 0 0 0 3px rgba(255,255,255,.55)}
+#pas-pedido-titulo{display:block;font-size:calc(17px*var(--fx,1));font-weight:900;color:#4a1d7a;
+  letter-spacing:.4px;margin-bottom:2px}
+#pas-pedido-mini{height:calc(140px*var(--fx,1));display:flex;align-items:center;justify-content:center}
+#pas-pedido-mini svg{height:100%;max-width:100%}
+#pas-pedido.torre #pas-pedido-mini{height:calc(152px*var(--fx,1))}
+#pas-pedido-texto{font-size:calc(12px*var(--fx,1));font-weight:800;line-height:1.32;color:#3d2b5c;
+  min-height:0;margin-top:2px}
+#pas-pedido.torre #pas-pedido-texto{font-size:calc(11px*var(--fx,1));line-height:1.3}
+#pas-tiempo{display:flex;align-items:center;gap:10px;margin-top:calc(8px*var(--fx,1));
+  background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.4));
+  border:3px solid rgba(255,255,255,.85);border-radius:18px;padding:7px 10px;
+  box-shadow:inset 0 2px 0 #fff,0 4px 10px rgba(74,29,122,.25)}
+#pas-tiempo-reloj{position:relative;width:calc(68px*var(--fx,1));height:calc(68px*var(--fx,1));flex:0 0 auto}
+#pas-tiempo-reloj svg{width:100%;height:100%;transform:rotate(-90deg);
+  filter:drop-shadow(0 3px 4px rgba(74,29,122,.35))}
+#pas-tiempo-fondo{fill:rgba(255,255,255,.65);stroke:#c9a7ff;stroke-width:9}
+#pas-tiempo-anillo{fill:none;stroke:#3fae0e;stroke-width:9;stroke-linecap:round;
+  transition:stroke-dashoffset .3s linear,stroke .3s}
+#pas-tiempo-anillo.poco{stroke:#e04a12}
+#pas-tiempo-texto{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:calc(17px*var(--fx,1));font-weight:900;color:#3d2b5c;margin:0}
+#pas-tiempo.poco #pas-tiempo-texto{color:#c2430a;animation:tiempo-late .5s ease-in-out infinite alternate}
+@keyframes tiempo-late{from{transform:scale(1)}to{transform:scale(1.14)}}
+@media (prefers-reduced-motion:reduce){#pas-tiempo.poco #pas-tiempo-texto{animation:none}}
+#pas-tiempo-lado{flex:1;min-width:0;text-align:left}
+#pas-tiempo-etiqueta{font-size:calc(13px*var(--fx,1));font-weight:900;color:#4a1d7a;margin-bottom:5px}
+#pas-tiempo-barra{height:calc(13px*var(--fx,1));margin:0;border-radius:999px;background:#e6d4ff;
+  border:2px solid #9a72d8;overflow:hidden;box-shadow:inset 0 2px 4px rgba(74,29,122,.3)}
+#pas-tiempo-relleno{height:100%;border-radius:999px;
+  background:linear-gradient(180deg,#b6ff7a,#58c916 60%,#37960a);transition:width .25s linear}
+#pas-tiempo-relleno.poco{background:linear-gradient(180deg,#ffb27a,#f06414 60%,#c2430a)}
+/* Pastel con volumen: un poco más grande sobre la banda; la torre
+   terminada se angosta para no tapar los dispensadores */
+#pas-pastel{width:232px;bottom:10px}
+#pas-pastel.torre{width:208px}
+
+#pas-estacion{font-size:20px;white-space:nowrap}
+.panel h3{font-size:calc(9px*var(--fx,1));letter-spacing:0;white-space:nowrap}
+.panel[data-panel="extras"] h3{font-size:calc(7.6px*var(--fx,1))}
+
+/* ===== v19: consolas laterales integradas a la máquina =====
+   Ambas franjas azules dejan de ser espacio vacío: son los laterales
+   metálicos de la fábrica, con remaches, rieles y pantallas lavanda a
+   juego con los paneles de estaciones. Izquierda: Menú + pedido grande
+   + De nuevo. Derecha: sonido + cronómetro grande + puntos/racha +
+   nivel + estación. El centro (fábrica, dispensadores, banda y
+   paneles) queda libre: las consolas miden 196px*--fx, así que ni a
+   1280×720 (sin franja ancha) tapan el primer/último panel. */
+.pas-consola{position:absolute;top:0;bottom:0;z-index:12;width:calc(196px*var(--fx,1));
+  display:flex;flex-direction:column;gap:calc(10px*var(--fx,1));
+  padding:calc(14px*var(--fx,1)) calc(13px*var(--fx,1));
+  background:
+    radial-gradient(ellipse 90px 340px at 18% 32%,rgba(255,255,255,.55),rgba(255,255,255,0) 70%),
+    repeating-linear-gradient(180deg,rgba(255,255,255,.10) 0 3px,transparent 3px 118px),
+    linear-gradient(90deg,#075fae 0%,#1593dd 30%,#5cc8f7 58%,#1593dd 82%,#075fae 100%);
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.75),inset 0 -26px 34px rgba(3,50,100,.55)}
+#pas-consola-izquierda{left:0;border-right:5px solid #0a4d8f;
+  box-shadow:inset -14px 0 22px -12px rgba(3,40,80,.85),inset 0 3px 0 rgba(255,255,255,.75),8px 0 18px rgba(30,60,110,.35)}
+#pas-consola-derecha{right:0;border-left:5px solid #0a4d8f;
+  box-shadow:inset 14px 0 22px -12px rgba(3,40,80,.85),inset 0 3px 0 rgba(255,255,255,.75),-8px 0 18px rgba(30,60,110,.35)}
+/* remaches de la carcasa, arriba y abajo de cada consola */
+.pas-consola::before,.pas-consola::after{content:"";position:absolute;left:10px;right:10px;height:14px;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 7px 7px,#fff 0 2px,#c7d6e8 3px,#5c7d9e 5px,transparent 6px),
+    radial-gradient(circle at calc(100% - 7px) 7px,#fff 0 2px,#c7d6e8 3px,#5c7d9e 5px,transparent 6px);
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
+.pas-consola::before{top:5px}.pas-consola::after{bottom:5px}
+/* riel metálico interior que cose la consola con el mueble central */
+.pas-consola>*{position:relative;z-index:1}
+/* --- izquierda --- */
+#pas-consola-izquierda .btn-volver{margin:0;width:100%;font-size:calc(19px*var(--fx,1));
+  padding:calc(10px*var(--fx,1)) 0;border-radius:16px}
+#pas-pedido{position:relative;left:auto;top:auto;width:100%;flex:1;min-height:0;
+  display:flex;flex-direction:column;align-items:center;
+  padding:calc(10px*var(--fx,1)) calc(11px*var(--fx,1)) calc(12px*var(--fx,1));
+  border:5px solid #7fb6d9;border-radius:20px;
+  background:linear-gradient(180deg,#f0dcff,#d9b8ff 62%,#c49af5);
+  box-shadow:inset 0 2px 0 #fff,inset 0 0 0 3px rgba(255,255,255,.55),
+    inset 0 -18px 26px rgba(90,50,170,.28),0 8px 18px rgba(3,40,80,.45)}
+#pas-pedido-titulo{font-size:calc(19px*var(--fx,1))}
+#pas-pedido-mini{flex:1;min-height:0;width:100%;height:auto;display:flex;align-items:center;justify-content:center}
+#pas-pedido-mini svg{height:100%;max-height:calc(248px*var(--fx,1));max-width:100%}
+#pas-pedido.torre #pas-pedido-mini{height:auto}
+#pas-pedido-texto{font-size:calc(12.5px*var(--fx,1));line-height:1.35}
+#pas-pedido.torre #pas-pedido-texto{font-size:calc(11.5px*var(--fx,1))}
+#pas-consola-izquierda .btn-reiniciar{width:100%;flex-direction:row;justify-content:center;gap:8px;
+  font-size:calc(24px*var(--fx,1));padding:calc(9px*var(--fx,1)) 0;border-radius:16px}
+#pas-consola-izquierda .btn-reiniciar span{font-size:calc(18px*var(--fx,1));font-weight:900}
+/* --- derecha --- */
+#pas-consola-sonido{display:flex;align-items:center;justify-content:space-between;
+  padding:calc(5px*var(--fx,1)) calc(6px*var(--fx,1)) calc(5px*var(--fx,1)) calc(14px*var(--fx,1));
+  border-radius:16px;color:#eaf7ff;font-size:calc(17px*var(--fx,1));font-weight:900;
+  text-shadow:0 2px 3px rgba(3,40,80,.7);
+  background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.08));
+  border:3px solid rgba(255,255,255,.55);box-shadow:inset 0 2px 0 rgba(255,255,255,.7),0 5px 12px rgba(3,40,80,.4)}
+#pas-consola-derecha .btn-sonido{width:calc(46px*var(--fx,1));height:calc(46px*var(--fx,1));
+  font-size:calc(23px*var(--fx,1));margin:0}
+#pas-tiempo{flex-direction:column;align-items:center;gap:calc(8px*var(--fx,1));margin:0;width:100%;
+  padding:calc(10px*var(--fx,1)) calc(11px*var(--fx,1)) calc(12px*var(--fx,1));
+  border:5px solid #7fb6d9;border-radius:20px;
+  background:linear-gradient(180deg,#f0dcff,#d9b8ff 62%,#c49af5);
+  box-shadow:inset 0 2px 0 #fff,inset 0 0 0 3px rgba(255,255,255,.55),
+    inset 0 -18px 26px rgba(90,50,170,.28),0 8px 18px rgba(3,40,80,.45)}
+#pas-tiempo-etiqueta{font-size:calc(17px*var(--fx,1));margin:0}
+#pas-tiempo-reloj{width:calc(122px*var(--fx,1));height:calc(122px*var(--fx,1))}
+#pas-tiempo-texto{font-size:calc(27px*var(--fx,1))}
+#pas-tiempo-barra{width:100%;height:calc(15px*var(--fx,1))}
+#pas-pantalla-puntos{position:relative;right:auto;top:auto;width:100%;
+  padding:calc(10px*var(--fx,1)) calc(14px*var(--fx,1));
+  border:5px solid #7fb6d9;border-radius:18px;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 0 24px rgba(70,140,255,.35),0 8px 18px rgba(3,40,80,.45)}
+#pas-nivel{padding:calc(9px*var(--fx,1)) calc(10px*var(--fx,1)) calc(11px*var(--fx,1));border-radius:18px;
+  background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.10));
+  border:3px solid rgba(255,255,255,.55);box-shadow:inset 0 2px 0 rgba(255,255,255,.7),0 5px 12px rgba(3,40,80,.4)}
+#pas-nivel-titulo{text-align:center;color:#eaf7ff;font-size:calc(16px*var(--fx,1));font-weight:900;
+  letter-spacing:1px;text-transform:uppercase;text-shadow:0 2px 3px rgba(3,40,80,.7);margin-bottom:7px}
+#pas-dificultades{position:static;transform:none;flex-direction:column;gap:6px;padding:0;background:none}
+#pas-dificultades button{width:100%;font-size:calc(16px*var(--fx,1));padding:calc(8px*var(--fx,1)) 0;
+  border-radius:999px;color:#eaf7ff;background:linear-gradient(180deg,rgba(10,70,130,.55),rgba(6,45,90,.65));
+  border:2px solid rgba(255,255,255,.5);box-shadow:inset 0 2px 0 rgba(255,255,255,.45)}
+#pas-dificultades button.elegida{background:linear-gradient(180deg,#ffe9a8,#ffc94d 55%,#f39c12);
+  color:#5c3a00;border-color:#fff3cf;box-shadow:0 4px 0 #9a5b00,inset 0 2px 0 #fff}
+#pas-ayuda{flex:1;display:flex;flex-direction:column;justify-content:center;margin:0;width:100%;
+  padding:calc(10px*var(--fx,1));border-radius:18px;text-align:center;
+  background:linear-gradient(180deg,rgba(16,24,54,.88),rgba(8,12,34,.92));
+  border:3px solid rgba(127,182,217,.8);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 0 24px rgba(70,140,255,.30),0 8px 18px rgba(3,40,80,.45)}
+#pas-estacion{font-size:calc(18px*var(--fx,1));line-height:1.25;white-space:normal;color:#ffe98a}
+.pas-ayuda-sub{font-size:calc(13.5px*var(--fx,1));line-height:1.3;margin-top:5px}
+/* centro: sin barra superior, la fábrica ocupa todo el alto */
+#pas-zona-cinta{height:402px}
+#pas-paneles{height:203px}
+#pas-piso{height:115px;justify-content:center;padding:0}
+#pas-pedal{margin-left:0}
+#pas-mensaje{bottom:118px;max-width:calc(760px*var(--fx,1))}
+#pas-celebracion{left:calc(990px*var(--fx,1))}
+/* v19 ajuste tras captura: el alto de diseño es fijo (720), así que los
+   tamaños verticales no siguen a --fx (solo el ancho); si no, en
+   pantallas anchas la estación se salía por abajo. */
+.pas-consola{gap:9px;padding:12px calc(13px*var(--fx,1))}
+#pas-consola-izquierda .btn-volver{padding:9px 0}
+#pas-pedido{padding:9px calc(11px*var(--fx,1)) 11px}
+#pas-pedido-mini svg{width:calc(196px*var(--fx,1));height:auto;max-width:none;max-height:252px}
+#pas-consola-izquierda .btn-reiniciar{padding:8px 0}
+#pas-consola-sonido{padding:4px 5px 4px calc(14px*var(--fx,1))}
+#pas-consola-derecha .btn-sonido{width:44px;height:44px;font-size:22px}
+#pas-tiempo{gap:7px;padding:9px calc(11px*var(--fx,1)) 11px}
+#pas-tiempo-reloj{width:112px;height:112px}
+#pas-tiempo-texto{font-size:25px}
+#pas-tiempo-barra{height:14px}
+#pas-pantalla-puntos{padding:8px calc(14px*var(--fx,1))}
+#pas-nivel{padding:8px calc(10px*var(--fx,1)) 10px}
+#pas-dificultades button{padding:7px 0}
+#pas-ayuda{padding:9px calc(10px*var(--fx,1));min-height:0}
+/* v19 ajuste 2: la estación no desborda sobre los botones de nivel */
+#pas-tiempo-reloj{width:102px;height:102px}
+#pas-estacion{font-size:16px}
+.pas-ayuda-sub{font-size:12.5px}
+#pas-ayuda{overflow:hidden}
+#pas-consola-derecha .btn-sonido{color:#075fae}

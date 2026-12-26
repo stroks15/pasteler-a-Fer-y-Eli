@@ -43,7 +43,7 @@
         <div class="tarjeta-velo tarjeta-ayuda">
           <h2>¿Cómo se juega?</h2>
           <div class="ayuda-lista">
-            <p><strong>🍰 La Pastelería:</strong> mira el pedido y arma el pastel por estaciones (molde, masa, relleno, betún y decoración) con los paneles lavanda; empieza con el papel vacío. Mueve el pastel con las flechas verdes del pedal; en Empaque, la flecha derecha lo entrega. Si te equivocas, Liam lo tira a la basura.</p>
+            <p><strong>🍰 La Pastelería:</strong> mira el pedido de la izquierda y arma el pastel por estaciones (molde, masa, relleno, betún y decoración) con los paneles lavanda; empieza con el papel vacío. En Avanzado el pedido es una torre de 2 o 3 pisos que armas piso por piso. Mueve el pastel con las flechas verdes del pedal; en Empaque, la flecha derecha lo entrega. Si te equivocas, Liam lo tira a la basura.</p>
             <p><strong>🃏 Memorama:</strong> toca dos cartas para encontrar cada pareja antes de que se acabe el tiempo. En el tablero hay 3 cartas comodín escondidas: el ojo 👁️ voltea todas 2 segundos, el reloj ⏰ da +20 segundos y el bufón 🃏 mezcla las que faltan.</p>
             <p><strong>🎭 Adivina el personaje:</strong> elige ojos, nariz, boca y sombrero; cada intento te dice cuántos rasgos coinciden, pero no cuáles. Tienes 6 intentos y el historial guarda cada uno.</p>
           </div>
@@ -54,35 +54,54 @@
 
     <!-- ===== LA PASTELERÍA ===== -->
     <section id="pantalla-pasteleria" class="pantalla">
-      <header class="barra-superior">
+      <!-- v19: consolas laterales de la máquina. Izquierda: Menú, pedido
+           grande y De nuevo. Derecha: sonido, cronómetro, puntos/racha,
+           dificultad y estación. El centro queda libre para la fábrica. -->
+      <aside id="pas-consola-izquierda" class="pas-consola" aria-label="Pedido">
         <button class="btn-volver" data-volver aria-label="Volver al menú">◀ Menú</button>
-        <h1 class="titulo-juego">🍰 La Pastelería</h1>
-        <div class="chip chip-puntos">⭐ <span id="pas-puntos">0</span></div>
-        <div class="chip chip-racha">🔥 Racha <span id="pas-racha">0</span></div>
-        <div id="pas-dificultades" role="group" aria-label="Nivel de dificultad">
-          <button data-dificultad="principiante">Principiante</button>
-          <button data-dificultad="intermedio">Intermedio</button>
-          <button data-dificultad="avanzado">Avanzado</button>
-        </div>
-        <button class="btn-sonido" data-sonido aria-label="Activar o silenciar el sonido">♪</button>
-      </header>
-
-      <div id="pas-zona-cinta">
         <div id="pas-pedido" aria-live="polite">
           <div id="pas-pedido-titulo">📋 Pedido</div>
           <div id="pas-pedido-mini"></div>
           <div id="pas-pedido-texto"></div>
-          <div id="pas-tiempo-barra"><div id="pas-tiempo-relleno"></div></div>
-          <div id="pas-tiempo-texto">⏱ 90 s</div>
         </div>
-
-        <figure id="pas-eli" aria-hidden="true"><img id="pas-eli-foto" alt=""><figcaption>Eli</figcaption></figure>
-        <figure id="pas-fer" aria-hidden="true"><img id="pas-fer-foto" alt=""><figcaption>Fer</figcaption></figure>
-        <div id="pas-dispensadores" aria-hidden="true"></div>
+        <button id="pas-reiniciar" class="btn-reiniciar" aria-label="Empezar de nuevo">↩<span>De nuevo</span></button>
+      </aside>
+      <aside id="pas-consola-derecha" class="pas-consola" aria-label="Tiempo, puntos y nivel">
+        <div id="pas-consola-sonido">
+          <span>♪ Sonido</span>
+          <button class="btn-sonido" data-sonido aria-label="Activar o silenciar el sonido">♪</button>
+        </div>
+        <div id="pas-tiempo">
+          <div id="pas-tiempo-etiqueta">⏱ Cronómetro</div>
+          <div id="pas-tiempo-reloj" aria-hidden="true">
+            <svg viewBox="0 0 84 84">
+              <circle id="pas-tiempo-fondo" cx="42" cy="42" r="34"></circle>
+              <circle id="pas-tiempo-anillo" cx="42" cy="42" r="34"></circle>
+            </svg>
+            <div id="pas-tiempo-texto">90 s</div>
+          </div>
+          <div id="pas-tiempo-barra"><div id="pas-tiempo-relleno"></div></div>
+        </div>
         <div id="pas-pantalla-puntos" aria-hidden="true">
           <div class="pantalla-linea">PUNTOS <span id="pas-puntos-pantalla">0</span></div>
           <div class="pantalla-linea">RACHA <span id="pas-racha-pantalla">0</span></div>
         </div>
+        <div id="pas-nivel">
+          <div id="pas-nivel-titulo">Nivel</div>
+          <div id="pas-dificultades" role="group" aria-label="Nivel de dificultad">
+            <button data-dificultad="principiante">Principiante</button>
+            <button data-dificultad="intermedio">Intermedio</button>
+            <button data-dificultad="avanzado">Avanzado</button>
+          </div>
+        </div>
+        <div id="pas-ayuda"><div id="pas-estacion">Estación: Molde</div><div class="pas-ayuda-sub">Elige en los paneles y avanza con la flecha verde</div></div>
+        <span id="pas-puntos" hidden>0</span><span id="pas-racha" hidden>0</span>
+      </aside>
+
+      <div id="pas-zona-cinta">
+        <figure id="pas-eli" aria-hidden="true"><img id="pas-eli-foto" alt=""><figcaption>Eli</figcaption></figure>
+        <figure id="pas-fer" aria-hidden="true"><img id="pas-fer-foto" alt=""><figcaption>Fer</figcaption></figure>
+        <div id="pas-dispensadores" aria-hidden="true"></div>
         <div id="pas-banda-movimiento" aria-hidden="true"></div>
         <div id="pas-chorro" aria-hidden="true"></div>
         <div id="pas-pastel"></div>
@@ -107,7 +126,7 @@
         <div id="pas-liam" class="oculto" aria-hidden="true"><div id="pas-liam-sombra"></div><img id="pas-liam-foto" alt=""></div>
         <div id="pas-dialogo-liam" class="oculto" role="alert">
           <div id="pas-dialogo-titulo">Pastel incorrecto</div>
-          <p>No igualaste el pastel de la televisión. ¡El cliente es muy exigente con este pedido! Trata de igualar el pastel.</p>
+          <p>No igualaste el pedido de la izquierda. ¡El cliente es muy exigente con este pedido! Trata de igualar el pastel.</p>
           <p id="pas-dialogo-revisa"></p>
         </div>
         <div id="pas-celebracion" aria-hidden="true"></div>
@@ -179,7 +198,6 @@
       <div id="pas-paneles"></div>
 
       <footer id="pas-piso">
-        <button id="pas-reiniciar" class="btn-reiniciar" aria-label="Empezar de nuevo">↩<span>De nuevo</span></button>
         <div id="pas-pedal">
           <svg id="pas-cable" viewBox="0 0 260 90" aria-hidden="true">
             <circle cx="16" cy="14" r="15" fill="#c9a7ff" stroke="#8b4fe8" stroke-width="4"/>
@@ -192,7 +210,6 @@
             <button id="pas-adelante" class="btn-flecha" aria-label="Avanzar a la siguiente estación">➡</button>
           </div>
         </div>
-        <div id="pas-ayuda"><div id="pas-estacion">Estación: Molde</div><div class="pas-ayuda-sub">Elige en los paneles y avanza con la flecha verde</div></div>
       </footer>
 
       <div id="pas-demo" class="oculto" role="dialog" aria-live="polite">
@@ -205,8 +222,8 @@
       <div id="pas-reglas" class="oculto" role="dialog" aria-live="polite">
         <img id="pas-reglas-arte" alt="Fer y Eli pasteleras en la fábrica">
         <div id="pas-reglas-caja">
-          <div class="pas-regla"><strong>Eli:</strong> ¡Hola! Mira el pedido de arriba: así debe quedar tu pastel. El papel empieza vacío.</div>
-          <div class="pas-regla"><strong>Fer:</strong> Elige en cada panel bajo su manga y mueve el pastel con las flechas verdes. En Empaque, la flecha derecha lo entrega.</div>
+          <div class="pas-regla"><strong>Eli:</strong> ¡Hola! Mira el pedido de la izquierda: así debe quedar tu pastel. El papel empieza vacío.</div>
+          <div class="pas-regla"><strong>Fer:</strong> Elige en cada panel bajo su manga y mueve el pastel con las flechas verdes. En Avanzado armas la torre piso por piso y decoras el de arriba. En Empaque, la flecha derecha lo entrega.</div>
           <div class="pas-regla"><strong>Eli:</strong> Si no queda igualito, Liam lo tira a la basura. ¡Nos retiramos para no taparte el juego!</div>
           <button id="pas-reglas-empezar">¡A hornear! ➜</button>
         </div>
@@ -214,11 +231,11 @@
       <div id="pas-velo" class="velo">
         <div class="tarjeta-velo">
           <h2>🍰 La Pastelería</h2>
-          <p>El papel empieza vacío: elige el molde, vierte la masa y sigue estación por estación con las flechas verdes hasta igualar el pastel de la televisión.</p>
+          <p>El papel empieza vacío: elige el molde, vierte la masa y sigue estación por estación con las flechas verdes hasta igualar el pedido de la izquierda.</p>
           <div class="velo-opciones">
             <button data-empezar="principiante"><strong>Principiante</strong><span>Molde, masa, betún y decoración · 90 s</span></button>
             <button data-empezar="intermedio"><strong>Intermedio</strong><span>+ relleno y chispas · 75 s</span></button>
-            <button data-empezar="avanzado"><strong>Avanzado</strong><span>+ vela · 60 s</span></button>
+            <button data-empezar="avanzado"><strong>Avanzado</strong><span>Torres de 2 o 3 pisos + vela · 90-120 s</span></button>
           </div>
         </div>
       </div>

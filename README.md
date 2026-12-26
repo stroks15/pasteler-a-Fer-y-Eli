@@ -330,3 +330,95 @@ Eli a la izquierda con pastel de corazón, Yola junto a ella presentando
 pastel blanco con fresas (cabello a los hombros balayage castaño a rubio
 dorado, raya de lado), Liz pequeña de 9 años supervisando al centro
 junto a la banda con su libreta y Fer a la derecha con su manga.
+
+## v17 — Eli con cola de caballo en la pantalla de inicio
+Misma imagen de inicio v16 (Eli, Yola, Liz pequeña supervisando y Fer),
+con un solo cambio pedido por Edgar: Eli lleva cola de caballo alta y
+recogida, cabello negro tirante hacia atrás cayendo por la espalda, con
+su gorro de chef y moño rosa acomodados. Todo lo demás intacto.
+
+## v18 — Volumen 3D, torres de 2-3 pisos y pedido en la franja azul (local, sin subir)
+
+A partir de la captura de Edgar (franjas azules laterales, TV de pedido
+arriba a la izquierda tapando la fábrica, paneles lavanda,
+dispensadores arriba):
+
+1. **Molde/charola y pastel con volumen 3D real desde la primera
+   capa**: paredes altas del molde con extrusión metálica gruesa,
+   borde grueso brillante, pared interior y fondo hundido en
+   perspectiva, masa abombada a ras, cuerpo con extrusión lateral
+   gruesa por capas (betún chorreando, masa, relleno, masa) con
+   separadores, cara superior en perspectiva con filo y brillo,
+   luz/sombra laterales y sombras de contacto. Círculo, cuadrado y
+   corazón (punta hacia el jugador) en cada etapa: molde vacío, masa,
+   relleno, betún y decoración.
+2. **Avanzado con torres de 2 o 3 pisos**: cada piso se arma por
+   separado (Molde → Masa → Relleno → Betún) con «Piso 1 de 3» visible
+   en la UI; los pisos terminados quedan apilados con volumen junto al
+   piso en curso sobre la banda y al final la decoración, las chispas
+   y la vela van sobre el piso superior, antes de Empaque. El pedido
+   muestra la torre y el texto por pisos. La comparación es piso por
+   piso y Liam dice qué piso falló («Revisa el betún del piso 2»).
+   Puntos según pisos (+140 por piso extra) y más tiempo (2 pisos =
+   90 s, 3 pisos = 120 s). Principiante e Intermedio siguen de 1 piso.
+3. **Pedido + cronómetro en la franja azul izquierda**, bajo el botón
+   Menú y sobre «De nuevo», sin tapar la fábrica ni los dispensadores:
+   imagen del pastel a crear más grande y cronómetro con anillo +
+   barra + segundos. El ancho y el contenido de la tarjeta siguen la
+   proporción real de la pantalla (`--fx`), así que en pantallas sin
+   franja ancha (p. ej. 1280×720) se angosta y tampoco tapa el panel
+   Forma ni «De nuevo». Los textos que decían «pedido de arriba» /
+   «pastel de la televisión» ahora dicen «pedido de la izquierda».
+
+Verificación: `node --check www/game.js`, `npm test` (17 pruebas,
+incluye crearPedido avanzado de 2-3 pisos y comparar detectando el
+piso equivocado) y playtest con clics reales en Chromium a 915×412
+(principiante completo, avanzado 2 pisos correcto) y 960×432
+(intermedio completo, avanzado 3 pisos correcto, avanzado incorrecto
+en el piso 2 con Liam tirando la torre), más geometría del pedido a
+1280×720; cero errores de consola. Capturas `v18-*.png` en
+`pasteleria-fer-y-eli-capturas/`, revisadas contra la captura de Edgar.
+Sin subir ni compilar; falta su prueba en el teléfono.
+
+### Análisis del XAPK (sin ejecutar ni copiar assets)
+
+`purble-place-original-1.9.2` (xapk), paquete
+`com.noonecares.purbleplace` v1.9.2 (version_code 9): es un clon hecho
+en **Unity con IL2CPP y anuncios** (Unity Ads; permisos INTERNET y
+AD_ID), **no** el juego de Microsoft. De su lógica se documentaron
+solo los nombres de clases como referencia de diseño —`Cake`,
+`CakeGenerator`, `CakeSequence`, `CakeShape`, `CompareCakes`,
+`IncorrectCake`, `possibleCakeBase{Hearts,Rounds,Squares}`,
+`possibleCakeIcings*`, `possibleCakeStickers`, `pointsPerCake`,
+`incorrectCakePenalty`— que confirman el modelo ya usado aquí (base
+corazón/redonda/cuadrada, betunes, decoraciones, comparación contra el
+pedido, puntos por pastel y penalización por pastel incorrecto). No
+se ejecutó el paquete ni se copió ningún asset: todo el arte sigue
+siendo SVG/CSS propio.
+
+## v19 — Consolas laterales integradas a la máquina (local, sin subir)
+
+A pedido de Edgar («aprovecha el espacio de azul del otro lado e
+integra las indicaciones del pastel y del cronómetro con los botones
+y con el juego para que no se vea tan mal integrado»), ambas franjas
+azules son ahora los laterales metálicos de la fábrica, con remaches,
+rieles y pantallas lavanda a juego con los paneles de estaciones:
+
+- **Izquierda:** botón Menú, pedido grande (imagen de la torre/pastel
+  e indicaciones por piso) y botón De nuevo, todo en la misma carcasa.
+- **Derecha:** sonido, cronómetro grande con anillo + barra + segundos,
+  pantalla negra de PUNTOS/RACHA, selector de Nivel vertical y la
+  estación actual, integrados en el lateral.
+- El centro queda libre para fábrica, dispensadores, banda y paneles:
+  las consolas miden 196px×--fx y no tapan el primer/último panel ni
+  a 1280×720 (sin franja ancha). Sin barra superior: la escena ocupa
+  todo el alto (402+203+115=720). Los tamaños verticales no siguen a
+  --fx para que en pantallas anchas nada se salga por abajo ni tape
+  los botones de nivel.
+
+Verificación: `node --check www/game.js`, `npm test` (17/17) y
+playtest con clics reales en Chromium a 915×412, 960×432 y 1280×720
+(principiante completo y avanzado torre de 3 pisos correcta en cada
+tamaño, cambiando de nivel desde la consola derecha), cero errores de
+consola. Capturas `v19-*.png` en `pasteleria-fer-y-eli-capturas/`.
+Sin subir ni compilar; falta su prueba en el teléfono.
