@@ -6,6 +6,8 @@ package com.feryeli.purbleplace;
 // añadir el plugin de Kotlin. GAME_URL y BLOCK_ADS tal cual la rama.
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.content.Context;
+import android.view.ViewGroup;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
@@ -39,9 +41,34 @@ public class Juego2Activity extends Activity {
 
 
     // Pantalla completa extendida: sin franjas ni recorte, ocupa 100vw x 100vh.
-    private static final String JS_PANTALLA_COMPLETA = "\n(function(){\n  if(window.__feryeliPantallaCompleta) { window.__feryeliPantallaCompleta(); return; }\n  var css=document.createElement('style');\n  css.textContent='html,body{margin:0!important;padding:0!important;width:100vw!important;height:100vh!important;overflow:hidden!important;background:linear-gradient(180deg,#f9b8d0,#f7c873)!important;}';\n  (document.head||document.documentElement).appendChild(css);\n  var meta=document.querySelector('meta[name=viewport]');\n  if(!meta){meta=document.createElement('meta');meta.name='viewport';(document.head||document.documentElement).appendChild(meta);}\n  meta.content='width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover';\n  function candidato(){\n    var lista=[].slice.call(document.querySelectorAll('canvas,iframe,embed,object'));\n    if(!lista.length) lista=[].slice.call(document.querySelectorAll('div'));\n    var mejor=null,area=0;\n    lista.forEach(function(el){\n      var r=el.getBoundingClientRect();\n      var a=r.width*r.height;\n      if(r.width>innerWidth*0.4&&r.height>innerHeight*0.4&&a>area){area=a;mejor=el;}\n    });\n    return mejor;\n  }\n  function ajustar(){\n    document.documentElement.style.cssText+='margin:0;padding:0;width:100vw;height:100vh;overflow:hidden;background:#f7b1c8;';\n    if(document.body) document.body.style.cssText+='margin:0;padding:0;width:100vw;height:100vh;overflow:hidden;background:linear-gradient(180deg,#f9b8d0,#f7c873);';\n    var el=candidato(); if(!el) return;\n    if(!el.dataset.feryeliAncho){\n      var r0=el.getBoundingClientRect();\n      el.dataset.feryeliAncho=r0.width; el.dataset.feryeliAlto=r0.height;\n    }\n    var w=parseFloat(el.dataset.feryeliAncho), h=parseFloat(el.dataset.feryeliAlto);\n    if(!w||!h) return;\n    // Extendida completa: 100vw x 100vh exactos, sin recorte aunque estire.\n    el.style.position='fixed'; el.style.left='0'; el.style.top='0';\n    el.style.width='100vw'; el.style.height='100vh'; el.style.maxWidth='none'; el.style.maxHeight='none';\n    el.style.margin='0'; el.style.transformOrigin='center center';\n    el.style.transform='none';\n    el.style.zIndex='2147483646';\n  }\n  window.__feryeliPantallaCompleta=ajustar;\n  ajustar();\n  addEventListener('resize',ajustar); addEventListener('orientationchange',function(){setTimeout(ajustar,250);});\n  new MutationObserver(function(){ajustar();}).observe(document.documentElement,{childList:true,subtree:true});\n  var n=0, t=setInterval(function(){ajustar(); if(++n>40) clearInterval(t);},500);\n})();\n";
+    private static final String JS_PANTALLA_COMPLETA = "\n(function(){\n  if(window.__feryeliPantallaCompleta) { window.__feryeliPantallaCompleta(); return; }\n  var css=document.createElement('style');\n  css.textContent='html,body{margin:0!important;padding:0!important;width:100vw!important;height:100vh!important;overflow:hidden!important;background:linear-gradient(180deg,#f9b8d0,#f7c873)!important;}';\n  (document.head||document.documentElement).appendChild(css);\n  var meta=document.querySelector('meta[name=viewport]');\n  if(!meta){meta=document.createElement('meta');meta.name='viewport';(document.head||document.documentElement).appendChild(meta);}\n  meta.content='width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover';\n  function candidato(){\n    var lista=[].slice.call(document.querySelectorAll('canvas,iframe,embed,object'));\n    if(!lista.length) lista=[].slice.call(document.querySelectorAll('div'));\n    var mejor=null,area=0;\n    lista.forEach(function(el){\n      var r=el.getBoundingClientRect();\n      var a=r.width*r.height;\n      if(r.width>innerWidth*0.4&&r.height>innerHeight*0.4&&a>area){area=a;mejor=el;}\n    });\n    return mejor;\n  }\n  function ajustar(){\n    document.documentElement.style.cssText+='margin:0;padding:0;width:100vw;height:100vh;overflow:hidden;background:#f7b1c8;';\n    if(document.body) document.body.style.cssText+='margin:0;padding:0;width:100vw;height:100vh;overflow:hidden;background:linear-gradient(180deg,#f9b8d0,#f7c873);';\n    var el=candidato(); if(!el) return;\n    if(!el.dataset.feryeliAncho){\n      var r0=el.getBoundingClientRect();\n      el.dataset.feryeliAncho=r0.width; el.dataset.feryeliAlto=r0.height;\n    }\n    var w=parseFloat(el.dataset.feryeliAncho), h=parseFloat(el.dataset.feryeliAlto);\n    if(!w||!h) return;\n    // Extendida completa: 100vw x 100vh exactos, sin recorte aunque estire.\n    el.style.position='fixed'; el.style.left='0'; el.style.top='0';\n    el.style.width='100vw'; el.style.height='100vh'; el.style.maxWidth='none'; el.style.maxHeight='none';\n    el.style.margin='0'; el.style.transformOrigin='center center';\n    el.style.transform='none';\n    el.style.zIndex='2147483646';\n  }\n  window.__feryeliPantallaCompleta=ajustar;\n  ajustar();\n  addEventListener('resize',ajustar); addEventListener('orientationchange',function(){setTimeout(ajustar,250);});\n  var obs=new MutationObserver(function(){if(window.__feryeliPendiente)return;window.__feryeliPendiente=true;requestAnimationFrame(function(){window.__feryeliPendiente=false;ajustar();if(document.querySelector('canvas,iframe'))obs.disconnect();});});obs.observe(document.documentElement,{childList:true,subtree:true});setTimeout(function(){obs.disconnect();},8000);\n  var n=0, t=setInterval(function(){ajustar(); if(++n>12) clearInterval(t);},300);\n})();\n";
 
+    private static WebView precargado;
+    private static boolean precargaLista = false;
     private WebView webView;
+
+    // Precarga al abrir el selector: calienta DNS/TLS/caché y deja el
+    // WebView cargando para que Juego 2 abra casi al instante.
+    public static void precargar(Context contexto) {
+        if (precargado != null) return;
+        precargado = new WebView(contexto.getApplicationContext());
+        precargado.setLayerType(View.LAYER_TYPE_HARDWARE, null);
+        WebSettings s = precargado.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setDatabaseEnabled(true);
+        s.setCacheMode(WebSettings.LOAD_DEFAULT);
+        s.setMediaPlaybackRequiresUserGesture(false);
+        s.setUseWideViewPort(true);
+        s.setLoadWithOverviewMode(true);
+        precargado.setWebViewClient(new WebViewClient() {
+            @Override public void onPageFinished(WebView view, String url) {
+                precargaLista = true;
+                view.evaluateJavascript(JS_PANTALLA_COMPLETA, null);
+            }
+        });
+        precargado.loadUrl(GAME_URL);
+    }
     private ProgressBar progress;
     private TextView errorText;
     private boolean loadFailed = false;
@@ -58,7 +85,14 @@ public class Juego2Activity extends Activity {
         }
         FrameLayout raiz = new FrameLayout(this);
         raiz.setBackgroundColor(Color.parseColor("#F7B1C8")); // cielo del juego, sin franjas azules/negras
-        webView = new WebView(this);
+        if (precargado != null) {
+            webView = precargado;
+            if (webView.getParent() instanceof ViewGroup) {
+                ((ViewGroup) webView.getParent()).removeView(webView);
+            }
+        } else {
+            webView = new WebView(this);
+        }
         webView.setBackgroundColor(Color.parseColor("#F7B1C8"));
         raiz.addView(webView, new FrameLayout.LayoutParams(
             FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
@@ -85,7 +119,11 @@ public class Juego2Activity extends Activity {
         setContentView(raiz);
         configureWebView();
         hideSystemBars();
-        if (savedInstanceState == null || webView.restoreState(savedInstanceState) == null) {
+        if (precargaLista) {
+            progress.setVisibility(View.GONE);
+            webView.evaluateJavascript(JS_PANTALLA_COMPLETA, null);
+        } else if (webView.getUrl() == null
+                && (savedInstanceState == null || webView.restoreState(savedInstanceState) == null)) {
             webView.loadUrl(GAME_URL);
         }
     }
@@ -105,6 +143,8 @@ public class Juego2Activity extends Activity {
         s.setBuiltInZoomControls(false);
         s.setDisplayZoomControls(false);
         webView.setInitialScale(100);
+        webView.setLayerType(View.LAYER_TYPE_HARDWARE, null);
+        s.setOffscreenPreRaster(true);
         s.setJavaScriptCanOpenWindowsAutomatically(false);
         s.setSupportMultipleWindows(false);
         s.setAllowFileAccess(false);
@@ -217,7 +257,13 @@ public class Juego2Activity extends Activity {
 
     @Override
     protected void onDestroy() {
-        webView.destroy();
+        if (webView == precargado) {
+            if (webView.getParent() instanceof ViewGroup) {
+                ((ViewGroup) webView.getParent()).removeView(webView);
+            }
+        } else {
+            webView.destroy();
+        }
         super.onDestroy();
     }
 }

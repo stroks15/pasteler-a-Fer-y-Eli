@@ -174,6 +174,7 @@ jobs:
           destino = pathlib.Path("android/app/src/main/java/com/feryeli/purbleplace")
           destino.mkdir(parents=True, exist_ok=True)
           shutil.copy("nativo/Juego2Activity.java", destino / "Juego2Activity.java")
+          shutil.copy("nativo/Juego2Plugin.java", destino / "Juego2Plugin.java")
           # Manifiesto: permiso de internet y actividad del Juego 2
           ruta = pathlib.Path("android/app/src/main/AndroidManifest.xml")
           texto = ruta.read_text(encoding="utf-8")
@@ -181,6 +182,8 @@ jobs:
               texto = texto.replace("<application",
                   '<uses-permission android:name="android.permission.INTERNET" />\n'
                   '    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />\n\n    <application', 1)
+          if "hardwareAccelerated" not in texto:
+              texto = texto.replace("<application", '<application\n        android:hardwareAccelerated="true"', 1)
           if "Juego2Activity" not in texto:
               actividad = ('        <activity\n'
                   '            android:name=".Juego2Activity"\n'
@@ -189,26 +192,19 @@ jobs:
                   '            android:screenOrientation="sensorLandscape" />\n')
               texto = texto.replace("    </application>", actividad + "    </application>", 1)
           ruta.write_text(texto, encoding="utf-8")
-          # Puente JS mínimo en la MainActivity de Capacitor
+          # Plugin Capacitor registrado ANTES de super.onCreate: el puente
+          # anterior (addJavascriptInterface tras la carga) no era visible
+          # para la página ya cargada y salía el aviso de internet.
           candidatos = list(pathlib.Path("android/app/src/main/java").rglob("MainActivity.java"))
           ruta = candidatos[0]; texto = ruta.read_text(encoding="utf-8")
-          if "Juego2Nativo" not in texto:
-              texto = texto.replace("import com.getcapacitor.BridgeActivity;",
-                  "import com.getcapacitor.BridgeActivity;\n"
-                  "import android.content.Intent;\n"
-                  "import android.webkit.JavascriptInterface;", 1)
-              puente = """
-                  getBridge().getWebView().addJavascriptInterface(new Object() {
-                      @JavascriptInterface
-                      public void abrir() {
-                          runOnUiThread(() -> startActivity(
-                              new Intent(MainActivity.this, Juego2Activity.class)));
-                      }
-                  }, "Juego2Nativo");
-          """
-              texto = texto.replace("ocultarBarrasDelSistema();\n            }",
-                  "ocultarBarrasDelSistema();" + puente + "            }", 1)
-              ruta.write_text(texto, encoding="utf-8")
+          if "Juego2Plugin" not in texto:
+              import re
+              texto2, n = re.subn(r"(public void onCreate\(Bundle savedInstanceState\) \{\s*)super\.onCreate",
+                                  r"\1registerPlugin(Juego2Plugin.class);\n                  super.onCreate", texto, count=1)
+              if n == 0:
+                  raise SystemExit("No se pudo registrar Juego2Plugin en MainActivity")
+              ruta.write_text(texto2, encoding="utf-8")
+          print("Juego2Plugin registrado antes de super.onCreate en", ruta)
           print("Juego 2 nativo integrado: actividad, manifiesto y puente")
           PY
 

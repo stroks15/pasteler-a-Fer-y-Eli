@@ -524,3 +524,8 @@ Elemento por elemento, como el juego de la página:
   extendida a 100vw×100vh exactos sin recorte, aunque estire, con viewport-fit=cover. Aplicado en
   `nativo/Juego2Activity.java` y en la app propia
   `purble-place-android` (MainActivity.kt, layout y tema).
+
+## v24
+- Juego 2: plugin Capacitor `Juego2` registrado antes de `super.onCreate()` (el puente anterior se añadía tras cargar la página y JS no lo veía: salía el aviso de internet). Precarga al abrir el selector y WebView reutilizable.
+- Rendimiento: capa hardware, caché/domStorage, audio sin gesto, inyección de pantalla completa con observador que se desconecta.
+- APK sola: nombre e icono «Fábrica de Pasteles Fer y Eli» y portada de inicio sin botones mientras carga.

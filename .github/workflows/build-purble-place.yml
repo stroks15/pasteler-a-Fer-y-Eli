@@ -5,10 +5,16 @@ on:
     branches: [main]
     paths:
       - 'purble-place-android/**'
+      - 'icono.b64'
+      - 'www/logo.js'
+      - 'logo.js'
       - '.github/workflows/build-purble-place.yml'
   pull_request:
     paths:
       - 'purble-place-android/**'
+      - 'icono.b64'
+      - 'www/logo.js'
+      - 'logo.js'
       - '.github/workflows/build-purble-place.yml'
   workflow_dispatch:
 
@@ -30,6 +36,33 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
+
+      - name: Icono y portada Fer y Eli
+        run: |
+          pip install --quiet pillow
+          python3 - <<'PY'
+          import base64, io, pathlib, re
+          from PIL import Image, ImageDraw
+          res = pathlib.Path("purble-place-android/app/src/main/res")
+          icono = Image.open(io.BytesIO(base64.b64decode(pathlib.Path("icono.b64").read_text()))).convert("RGB")
+          for carpeta, lado in [("mipmap-mdpi",48),("mipmap-hdpi",72),("mipmap-xhdpi",96),("mipmap-xxhdpi",144),("mipmap-xxxhdpi",192)]:
+              d = res/carpeta; d.mkdir(parents=True, exist_ok=True)
+              icono.resize((lado,lado), Image.LANCZOS).save(d/"ic_launcher.png")
+              red = Image.new("RGBA",(lado,lado),(0,0,0,0)); m = Image.new("L",(lado,lado),0)
+              ImageDraw.Draw(m).ellipse((0,0,lado,lado), fill=255)
+              red.paste(icono.resize((lado,lado),Image.LANCZOS),(0,0),m); red.save(d/"ic_launcher_round.png")
+          for carpeta, lado in [("mipmap-mdpi",108),("mipmap-hdpi",162),("mipmap-xhdpi",216),("mipmap-xxhdpi",324),("mipmap-xxxhdpi",432)]:
+              d = res/carpeta; d.mkdir(parents=True, exist_ok=True)
+              frente = Image.new("RGBA",(lado,lado),(0,0,0,0)); interior = int(lado*0.72)
+              frente.paste(icono.resize((interior,interior),Image.LANCZOS),((lado-interior)//2,(lado-interior)//2))
+              frente.save(d/"ic_launcher_foreground.png")
+          fuente = pathlib.Path("www/logo.js") if pathlib.Path("www/logo.js").exists() else pathlib.Path("logo.js")
+          m = re.search(r'LOGO_FER_Y_ELI\s*=\s*"data:image/[^;]+;base64,([^"]+)"', fuente.read_text())
+          img = Image.open(io.BytesIO(base64.b64decode(m.group(1)))).convert("RGB")
+          d = res/"drawable-nodpi"; d.mkdir(parents=True, exist_ok=True)
+          img.save(d/"portada.jpg", quality=88)
+          print("Icono y portada Fer y Eli generados")
+          PY
 
       - name: Compilar APK debug
         working-directory: purble-place-android
