@@ -58,6 +58,7 @@ jobs:
               raise SystemExit(0)
           icono = Image.open(io.BytesIO(base64.b64decode(fuente.read_text()))).convert("RGB")
           res = pathlib.Path("android/app/src/main/res")
+          # Iconos clásicos y redondos por densidad
           for carpeta, lado in [("mipmap-mdpi",48),("mipmap-hdpi",72),("mipmap-xhdpi",96),
                                 ("mipmap-xxhdpi",144),("mipmap-xxxhdpi",192)]:
               destino = res / carpeta; destino.mkdir(parents=True, exist_ok=True)
@@ -67,6 +68,7 @@ jobs:
               ImageDraw.Draw(mascara).ellipse((0,0,lado,lado),fill=255)
               redondo.paste(icono.resize((lado,lado),Image.LANCZOS),(0,0),mascara)
               redondo.save(destino/"ic_launcher_round.png")
+          # Icono adaptable: primer plano con margen seguro (zona central 72%)
           for carpeta, lado in [("mipmap-mdpi",108),("mipmap-hdpi",162),("mipmap-xhdpi",216),
                                 ("mipmap-xxhdpi",324),("mipmap-xxxhdpi",432)]:
               destino = res / carpeta; destino.mkdir(parents=True, exist_ok=True)
@@ -75,6 +77,7 @@ jobs:
               frente.paste(icono.resize((interior,interior),Image.LANCZOS),
                            ((lado-interior)//2,(lado-interior)//2))
               frente.save(destino/"ic_launcher_foreground.png")
+          # Fondo adaptable rosa pastel si existe el recurso de color
           for xml in res.rglob("ic_launcher_background.xml"):
               texto = xml.read_text(encoding="utf-8")
               import re
@@ -162,6 +165,51 @@ jobs:
               print("Orientación horizontal aplicada")
           else:
               print("La orientación ya estaba definida")
+          PY
+
+      - name: Integrar Juego 2 nativo (Purble Place WebView de la rama)
+        run: |
+          python3 - <<'PY'
+          import pathlib, shutil
+          destino = pathlib.Path("android/app/src/main/java/com/feryeli/purbleplace")
+          destino.mkdir(parents=True, exist_ok=True)
+          shutil.copy("nativo/Juego2Activity.java", destino / "Juego2Activity.java")
+          # Manifiesto: permiso de internet y actividad del Juego 2
+          ruta = pathlib.Path("android/app/src/main/AndroidManifest.xml")
+          texto = ruta.read_text(encoding="utf-8")
+          if "android.permission.INTERNET" not in texto:
+              texto = texto.replace("<application",
+                  '<uses-permission android:name="android.permission.INTERNET" />\n'
+                  '    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />\n\n    <application', 1)
+          if "Juego2Activity" not in texto:
+              actividad = ('        <activity\n'
+                  '            android:name=".Juego2Activity"\n'
+                  '            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode"\n'
+                  '            android:exported="false"\n'
+                  '            android:screenOrientation="sensorLandscape" />\n')
+              texto = texto.replace("    </application>", actividad + "    </application>", 1)
+          ruta.write_text(texto, encoding="utf-8")
+          # Puente JS mínimo en la MainActivity de Capacitor
+          candidatos = list(pathlib.Path("android/app/src/main/java").rglob("MainActivity.java"))
+          ruta = candidatos[0]; texto = ruta.read_text(encoding="utf-8")
+          if "Juego2Nativo" not in texto:
+              texto = texto.replace("import com.getcapacitor.BridgeActivity;",
+                  "import com.getcapacitor.BridgeActivity;\n"
+                  "import android.content.Intent;\n"
+                  "import android.webkit.JavascriptInterface;", 1)
+              puente = """
+                  getBridge().getWebView().addJavascriptInterface(new Object() {
+                      @JavascriptInterface
+                      public void abrir() {
+                          runOnUiThread(() -> startActivity(
+                              new Intent(MainActivity.this, Juego2Activity.class)));
+                      }
+                  }, "Juego2Nativo");
+          """
+              texto = texto.replace("ocultarBarrasDelSistema();\n            }",
+                  "ocultarBarrasDelSistema();" + puente + "            }", 1)
+              ruta.write_text(texto, encoding="utf-8")
+          print("Juego 2 nativo integrado: actividad, manifiesto y puente")
           PY
 
       - name: Sincronizar Capacitor

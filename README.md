@@ -439,3 +439,88 @@ Sin subir ni compilar; falta su prueba en el teléfono.
 - Capturas v20- en `pasteleria-fer-y-eli-capturas/`: moldes solo
   (corazón/círculo/cuadrado), primer piso, pisos apilándose, torre armada,
   llegada a la estrella, pasa/no pasa y Liam tomando/cargando/lanzando/bote.
+
+## v21 — Comfy Cakes literal (recreación nativa offline)
+
+Referencia analizada: la página de Comfy Cakes que compartió Edgar
+(solo como referencia visual/de reglas; la app NO abre la página, no
+usa WebView ni iframe, no contiene su URL ni depende de red: todo es
+código propio offline con arte equivalente, sin assets del sitio).
+Solo es nuestro el menú de inicio «Fábrica de Pasteles Fer y Eli»
+con Fer, Eli, Yola y Liz, el icono y los otros dos minijuegos.
+
+Elemento por elemento, como el juego de la página:
+
+- Pedido en pantalla a la izquierda; máquinas sobre la banda y
+  paneles bajo cada máquina: 1 Moldes, 2 Masa, 3 Relleno, 4 Betún,
+  5 Adornos, 6 Acabados.
+- Moldes cuadrado, círculo o corazón; masa fresa, chocolate o
+  vainilla; relleno rosa, amarillo o café entre capas; betún
+  OPCIONAL (sin betún, chocolate, fresa o crema); adorno gomitas,
+  corazón, carita o trébol; en Avanzado un solo efecto: azúcar o
+  soplete (nunca ambos).
+- Flujo: molde una vez, masa y relleno entre capas, betún arriba,
+  adorno, efecto y salida. Flechas retroceden/avanzan un cuadro;
+  retroceder permite corregir antes de enviar.
+- Al final de la banda: si coincide se empaca en caja con lazo y se
+  envía; si no, va a la basura. Sin personaje chef (Liam eliminado
+  de La Pastelería), sin estrella y sin monedas de Vistazo.
+- Principiante: 1 capa, un pastel a la vez, banda manual sin
+  temporizador, meta 5. Intermedio: 2 capas con relleno, varios
+  pasteles del mismo pedido (cola visible en la banda),
+  temporizador de banda por inactividad, meta 5. Avanzado: 3 capas,
+  efecto azúcar o soplete, temporizador más corto, meta 6.
+- Tres pasteles incorrectos = fin del juego, con pantalla en
+  español de puntos y Reintentar / Volver al menú.
+- Equivalencias internas (ids históricos, no visibles): chispas =
+  azúcar, vela = soplete, rellenos crema/mora/limón = rosa/amarillo/
+  café.
+- Límites honestos: la cola de Intermedio/Avanzado muestra los
+  siguientes pasteles del mismo pedido y se arman uno a uno en la
+  banda (no se decoran varios a la vez en paralelo); los segundos
+  exactos del temporizador de banda (18/12) son inferencia nuestra,
+  la página solo dice que en Avanzado avanza antes; la puntuación
+  final es aproximada (pasteles, errores y racha), no la fórmula
+  interna del original.
+
+## v22 — Selector de dos juegos y correcciones de molde/betún
+- Al abrir la app aparece un selector con 2 juegos: (1) Fábrica de
+  Pasteles Fer y Eli con su icono/portada y menú con personajes;
+  (2) Pastelería clásica, recreación propia fiel de la mecánica
+  clásica (sin extraer código ni assets de ninguna página, sin
+  iframe ni URL, offline), sin personajes y con presentación
+  clásica diferenciada. Botón «Cambiar juego / Juegos» para volver
+  al selector. Ambos comparten motor de pastelería.
+- Niveles con pisos claros: Principiante 1 piso, Intermedio 2,
+  Avanzado 3, en pedido, velo de niveles y estación.
+- El molde es metálico vacío y cambia al color de la masa solo
+  cuando se agrega la masa, en el primer piso y en todos.
+- El betún no se agrega solo: ninguna capa de betún (ni relleno ni
+  adorno) se pinta hasta que el jugador la elige en su estación;
+  la línea amarilla solo aparece si elige relleno amarillo o betún
+  crema.
+
+## v23 — Dos juegos, dos APK
+
+- **APK principal (una sola app con selector):** workflow «Compilar APK»
+  (`.github/workflows/build-apk.yml`). Al abrir, selector: Juego 1
+  «Fábrica de Pasteles Fer y Eli» (nuestro, offline) y Juego 2
+  «Purble Place», que en Android abre la pantalla nativa WebView
+  `nativo/Juego2Activity.java` (adaptación a Java del proyecto de la rama
+  `agregar-purble-place/purble-place-android`, con su `GAME_URL` y
+  `BLOCK_ADS` tal cual; necesita internet; atrás regresa al selector).
+  El workflow copia la actividad al proyecto Capacitor generado, registra
+  la actividad y el permiso de internet en el manifiesto y añade el
+  puente JS `Juego2Nativo.abrir()` en la MainActivity. En navegador,
+  Juego 2 solo muestra un aviso en español, sin iframe.
+- **APK aparte de Purble Place:** carpeta `purble-place-android/` sin
+  alterar, con su workflow «Compilar APK Purble Place»
+  (`.github/workflows/build-purble-place.yml`, artifact
+  `PurblePlace-Android-APK`). Se compila sola cuando cambia esa carpeta
+  o a mano con workflow_dispatch.
+- Ajuste pantalla completa Juego 2 (ambas APK): fondo cielo rosa en
+  vez de azul/negro, zoom bloqueado, escala inicial 100 e inyección
+  JS al cargar que centra el canvas/contenedor del juego y lo escala
+  extendida a 100vw×100vh exactos sin recorte, aunque estire, con viewport-fit=cover. Aplicado en
+  `nativo/Juego2Activity.java` y en la app propia
+  `purble-place-android` (MainActivity.kt, layout y tema).

@@ -11,8 +11,36 @@
 <div id="marco">
   <div id="escenario">
 
+    <!-- ===== SELECTOR DE JUEGO (v22) ===== -->
+    <section id="pantalla-selector" class="pantalla activa">
+      <h1 id="selector-titulo">¿Qué quieres jugar?</h1>
+      <p id="selector-sub">Elige un juego para empezar</p>
+      <div id="selector-juegos">
+        <button id="selector-juego1" class="selector-tarjeta selector-feryeli">
+          <img id="selector-icono" alt="Icono de Fábrica de Pasteles Fer y Eli">
+          <span class="selector-nombre">Fábrica de Pasteles<br>Fer y Eli</span>
+          <span class="selector-desc">Nuestro juego: La Pastelería, Memorama y Adivina el personaje</span>
+          <span class="selector-jugar">▶ Jugar</span>
+        </button>
+        <button id="selector-juego2" class="selector-tarjeta selector-clasica">
+          <span class="selector-clasica-arte" aria-hidden="true"><span class="clasica-tv">📋</span><span class="clasica-pastel">🎂</span><span class="clasica-banda"></span></span>
+          <span class="selector-nombre">Purble Place</span>
+          <span class="selector-desc">El juego clásico completo · necesita internet</span>
+          <span class="selector-jugar">▶ Jugar</span>
+        </button>
+      </div>
+      <button class="btn-sonido" data-sonido aria-label="Activar o silenciar el sonido">♪</button>
+      <div id="juego2-aviso" class="oculto" role="dialog" aria-modal="true" aria-labelledby="juego2-aviso-titulo">
+        <div id="juego2-aviso-caja">
+          <h2 id="juego2-aviso-titulo">Purble Place</h2>
+          <p>Este juego se abre dentro de la app de Android y necesita conexión a internet. En el navegador no se carga aquí.</p>
+          <button id="juego2-aviso-cerrar">Entendido</button>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== MENÚ PRINCIPAL ===== -->
-    <section id="pantalla-menu" class="pantalla activa">
+    <section id="pantalla-menu" class="pantalla">
       <img id="logo-menu" alt="Fábrica de Pasteles Fer y Eli, Eli y Fer pasteleras en la fábrica de pasteles">
       <h1 id="menu-titulo"><span>Fábrica de Pasteles</span><strong>Fer y Eli</strong></h1>
       <div id="menu-gancho" aria-hidden="true">✨ ¡Toca un juego y a hornear! ✨</div>
@@ -38,12 +66,13 @@
         </button>
       </div>
       <button id="btn-como-jugar">? Cómo jugar</button>
+      <button id="btn-cambiar-juego" data-selector>⇄ Cambiar juego</button>
       <button id="btn-sonido-menu" class="btn-sonido" aria-label="Activar o silenciar el sonido">♪</button>
       <div id="menu-ayuda" class="velo oculto">
         <div class="tarjeta-velo tarjeta-ayuda">
           <h2>¿Cómo se juega?</h2>
           <div class="ayuda-lista">
-            <p><strong>🍰 La Pastelería:</strong> mira el pedido de la izquierda y arma el pastel por estaciones (molde, masa, relleno, betún y decoración) con los paneles lavanda; empieza con el papel vacío. En Avanzado el pedido es una torre de 2 o 3 pisos que armas piso por piso. Mueve el pastel con las flechas verdes del pedal; en Empaque, la flecha derecha lo entrega. Si te equivocas, Liam lo tira a la basura.</p>
+            <p><strong>🍰 La Pastelería:</strong> iguala el pedido de la pantalla de la izquierda. Elige molde (cuadrado, círculo o corazón), masa (fresa, chocolate o vainilla), relleno (rosa, amarillo o café) entre capas, betún opcional, un adorno y, en Avanzado, azúcar o soplete. Mueve la banda con las flechas verdes; retrocede para corregir. Al final, si coincide se empaca en caja y se envía; si no, va a la basura. Principiante: 1 piso, un pastel a la vez, meta 5. Intermedio: 2 pisos, varios pasteles del mismo pedido, temporizador de banda, meta 5. Avanzado: 3 pisos, efecto azúcar o soplete, temporizador más corto, meta 6. Tres errores y se acaba el juego.</p>
             <p><strong>🃏 Memorama:</strong> toca dos cartas para encontrar cada pareja antes de que se acabe el tiempo. En el tablero hay 3 cartas comodín escondidas: el ojo 👁️ voltea todas 2 segundos, el reloj ⏰ da +20 segundos y el bufón 🃏 mezcla las que faltan.</p>
             <p><strong>🎭 Adivina el personaje:</strong> elige ojos, nariz, boca y sombrero; cada intento te dice cuántos rasgos coinciden, pero no cuáles. Tienes 6 intentos y el historial guarda cada uno.</p>
           </div>
@@ -59,6 +88,7 @@
            dificultad y estación. El centro queda libre para la fábrica. -->
       <aside id="pas-consola-izquierda" class="pas-consola" aria-label="Pedido">
         <button class="btn-volver" data-volver aria-label="Volver al menú">◀ Menú</button>
+        <button id="pas-cambiar-juego" data-selector>⇄ Juegos</button>
         <div id="pas-pedido" aria-live="polite">
           <div id="pas-pedido-titulo">📋 Pedido</div>
           <div id="pas-pedido-mini"></div>
@@ -72,7 +102,7 @@
           <button class="btn-sonido" data-sonido aria-label="Activar o silenciar el sonido">♪</button>
         </div>
         <div id="pas-tiempo">
-          <div id="pas-tiempo-etiqueta">⏱ Cronómetro</div>
+          <div id="pas-tiempo-etiqueta">⏱ Temporizador de banda</div>
           <div id="pas-tiempo-reloj" aria-hidden="true">
             <svg viewBox="0 0 84 84">
               <circle id="pas-tiempo-fondo" cx="42" cy="42" r="34"></circle>
@@ -85,6 +115,8 @@
         <div id="pas-pantalla-puntos" aria-hidden="true">
           <div class="pantalla-linea">PUNTOS <span id="pas-puntos-pantalla">0</span></div>
           <div class="pantalla-linea">RACHA <span id="pas-racha-pantalla">0</span></div>
+          <div class="pantalla-linea">META <span id="pas-meta-pantalla">—</span></div>
+          <div class="pantalla-linea">ERRORES <span id="pas-errores-pantalla">○○○</span></div>
         </div>
         <div id="pas-nivel">
           <div id="pas-nivel-titulo">Nivel</div>
@@ -125,13 +157,10 @@
             <ellipse cx="70" cy="25" rx="44" ry="12.5" fill="#101318"/>
             <ellipse cx="70" cy="26" rx="56" ry="18" fill="none" stroke="#eef2f8" stroke-width="4"/></svg>
         </div>
-        <div id="pas-liam" class="oculto" aria-hidden="true"><div id="pas-liam-sombra"></div><img id="pas-liam-foto" alt=""></div>
-        <div id="pas-dialogo-liam" class="oculto" role="alert">
-          <div id="pas-dialogo-titulo">Pastel incorrecto</div>
-          <p>No igualaste el pedido de la izquierda. ¡El cliente es muy exigente con este pedido! Trata de igualar el pastel.</p>
-          <p id="pas-dialogo-revisa"></p>
-        </div>
         <div id="pas-celebracion" aria-hidden="true"></div>
+        <div id="pas-cola" aria-hidden="true"></div>
+        <div id="pas-efecto" aria-hidden="true"></div>
+        <div id="pas-caja" class="oculto" aria-hidden="true"><div class="caja-tapa"></div><div class="caja-lazo">🎀</div><div class="caja-cuerpo"></div></div>
         <div id="pas-cinta" aria-hidden="true">
           <!-- Banda ancha en perspectiva como el original: superficie superior
                en trapecio, segmentos con costuras que convergen, laterales que
@@ -225,8 +254,8 @@
         <img id="pas-reglas-arte" alt="Fer y Eli pasteleras en la fábrica">
         <div id="pas-reglas-caja">
           <div class="pas-regla"><strong>Eli:</strong> ¡Hola! Mira el pedido de la izquierda: así debe quedar tu pastel. El papel empieza vacío.</div>
-          <div class="pas-regla"><strong>Fer:</strong> Elige en cada panel bajo su manga y mueve el pastel con las flechas verdes. En Avanzado armas la torre piso por piso y decoras el de arriba. En Empaque, la flecha derecha lo entrega.</div>
-          <div class="pas-regla"><strong>Eli:</strong> Si no queda igualito, Liam lo tira a la basura. ¡Nos retiramos para no taparte el juego!</div>
+          <div class="pas-regla"><strong>Fer:</strong> Elige en cada panel bajo su manga y mueve el pastel con las flechas verdes. En Intermedio y Avanzado pones relleno entre capas y la banda avanza sola si te duermes. En la salida, la flecha derecha lo envía.</div>
+          <div class="pas-regla"><strong>Eli:</strong> Si no queda igualito, va a la basura; tres errores y se acaba. ¡Nos retiramos para no taparte el juego!</div>
           <button id="pas-reglas-empezar">¡A hornear! ➜</button>
         </div>
       </div>
@@ -235,9 +264,19 @@
           <h2>🍰 La Pastelería</h2>
           <p>El papel empieza vacío: elige el molde, vierte la masa y sigue estación por estación con las flechas verdes hasta igualar el pedido de la izquierda.</p>
           <div class="velo-opciones">
-            <button data-empezar="principiante"><strong>Principiante</strong><span>Molde, masa, betún y decoración · 90 s</span></button>
-            <button data-empezar="intermedio"><strong>Intermedio</strong><span>+ relleno y chispas · 75 s</span></button>
-            <button data-empezar="avanzado"><strong>Avanzado</strong><span>Torres de 2 o 3 pisos + vela · 90-120 s</span></button>
+            <button data-empezar="principiante"><strong>Principiante</strong><span>1 piso · un pastel a la vez · meta 5</span></button>
+            <button data-empezar="intermedio"><strong>Intermedio</strong><span>2 pisos · relleno entre pisos · meta 5</span></button>
+            <button data-empezar="avanzado"><strong>Avanzado</strong><span>3 pisos · azúcar o soplete · meta 6</span></button>
+          </div>
+        </div>
+      </div>
+      <div id="pas-fin" class="velo oculto">
+        <div class="tarjeta-velo">
+          <h2 id="pas-fin-titulo">Fin del juego</h2>
+          <p id="pas-fin-texto"></p>
+          <div class="velo-opciones">
+            <button id="pas-fin-reintentar"><strong>Reintentar ➜</strong></button>
+            <button data-volver><strong>Volver al menú</strong></button>
           </div>
         </div>
       </div>
@@ -312,7 +351,6 @@
   </div>
 </div>
 <script src="logo.js"></script>
-<script src="liam.js"></script>
 <script src="game.js"></script>
 </body>
 </html>
