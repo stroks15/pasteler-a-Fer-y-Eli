@@ -235,12 +235,6 @@ button:active{transform:translateY(2px)}
   background:linear-gradient(180deg,#fffdf4,#ffe9c4);border:4px solid #c98a3d;
   box-shadow:0 14px 28px rgba(40,70,110,.4),inset 0 3px 0 #fff;color:#4a2405}
 #mem-lateral h2{font-size:29px;font-weight:900;text-align:center}
-.btn-comodin{display:flex;flex-direction:column;align-items:center;gap:0;padding:12px;border-radius:18px;
-  font-size:34px;color:#3d2b5c;background:linear-gradient(180deg,#f3eaff,#d9c2ff 55%,#b794f2);
-  border:3px solid #8f6fd8;box-shadow:0 5px 0 #6d4bb0,inset 0 2px 0 #fff}
-.btn-comodin strong{font-size:23px;font-weight:900}
-.btn-comodin span{font-size:16px;font-weight:700}
-.btn-comodin:disabled{filter:grayscale(.9);opacity:.5;pointer-events:none}
 #mem-mensaje{flex:1;display:flex;align-items:center;text-align:center;font-size:19px;font-weight:800;line-height:1.35}
 #mem-reiniciar{justify-content:center}
 
@@ -705,9 +699,6 @@ html,body{width:100dvw;height:100dvh;background:#f2b28c}
 .btn-volver{font-size:23px;padding:12px 24px}
 .barra-superior .btn-sonido{width:56px;height:56px;font-size:27px}
 /* Memorama y personaje: botones principales más grandes */
-.btn-comodin{font-size:41px;padding:15px}
-.btn-comodin strong{font-size:27px}
-.btn-comodin span{font-size:18px}
 .btn-verde-chico{font-size:30px;padding:15px 30px}
 .btn-verde-chico span{font-size:21px}
 .btn-verde-grande{font-size:35px;padding:23px 50px}
@@ -1054,3 +1045,171 @@ button{touch-action:manipulation}
   border-radius:16px;box-shadow:0 6px 0 #3d1470,0 14px 26px rgba(0,0,0,.45),text-shadow:0 2px 3px rgba(0,0,0,.5)}
 #pas-pedal{margin-left:60px}
 #pas-ayuda{background:rgba(20,10,30,.72);border-radius:14px}
+
+/* ===== v11: sin título, pedido arriba, Fer/Eli solo en reglas,
+   Liam animado por poses, banda en movimiento, dispensadores al ocuparse ===== */
+#pas-titulo-glossy{display:none!important}
+/* Pedido arriba, donde iba el nombre: tarjeta horizontal que no tapa la charola */
+#pas-pedido{left:158px;top:6px;width:452px;padding:6px 14px 8px;display:flex;align-items:center;gap:12px}
+#pas-pedido::before{top:-20px;left:34px;transform:none;font-size:28px}
+#pas-pedido-mini{height:64px;flex:0 0 92px}#pas-pedido-mini svg{height:64px}
+#pas-pedido-texto{flex:1;font-size:15.5px;min-height:0;line-height:1.3}
+#pas-tiempo-barra{position:absolute;left:14px;right:14px;bottom:5px;height:9px;margin:0}
+#pas-tiempo-texto{flex:0 0 auto;font-size:16px;font-weight:900}
+#pas-dificultades{left:auto;right:286px;top:10px;transform:none}
+#pantalla-pasteleria .barra-superior .btn-sonido{margin-right:calc(258px*var(--fx,1))}
+/* Dispensadores reales sobre la escena limpia; aparecen al ocuparse su estación */
+#pas-dispensadores{display:block;left:0;right:0;top:96px;height:190px;z-index:7}
+.dispensador{width:172px;filter:drop-shadow(0 10px 9px rgba(90,45,0,.4))}
+.dispensador svg{width:172px;height:161px}
+.dispensador.disp-aparece{animation:disp-baja .55s cubic-bezier(.3,1.5,.4,1)}
+@keyframes disp-baja{from{transform:translateX(-50%) translateY(-190px);opacity:0}to{transform:translateX(-50%) translateY(0);opacity:1}}
+#pas-chorro{top:252px;z-index:6}
+/* Banda con movimiento real: costuras en perspectiva que se desplazan */
+#pas-banda-movimiento{position:absolute;left:0;right:0;bottom:52px;height:104px;z-index:4;pointer-events:none;
+  overflow:hidden;transform:skewX(-24deg);transform-origin:50% 100%;opacity:.55;
+  background:repeating-linear-gradient(90deg,transparent 0 150px,rgba(8,10,14,.85) 150px 158px,rgba(255,255,255,.35) 158px 161px)}
+#pas-banda-movimiento.moviendo{animation:banda-avanza .9s linear}
+@keyframes banda-avanza{from{background-position:0 0}to{background-position:161px 0}}
+#pas-pastel{bottom:22px;z-index:6}
+#pas-pastel.en-manos{transform:translateX(-50%) scale(.62) rotate(-4deg)}
+#pas-pastel.a-la-basura{transform:translateX(-50%) rotate(320deg) scale(.3);transition:left .6s cubic-bezier(.3,.7,.4,1),bottom .6s cubic-bezier(.2,.9,.5,1),transform .6s ease-in,opacity .3s}
+/* Fer y Eli solo al inicio explicando reglas; luego se retiran */
+#pas-reglas{position:absolute;inset:0;z-index:40;overflow:hidden;background:#f2b28c}
+#pas-reglas.oculto{display:none}
+#pas-reglas-arte{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#pas-reglas-caja{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:min(920px,94%);
+  display:flex;flex-direction:column;gap:8px;align-items:center}
+.pas-regla{background:rgba(255,255,255,.94);border:3px solid #e7548f;border-radius:18px;
+  padding:9px 20px;font-size:19px;font-weight:700;color:#4a1d3a;box-shadow:0 8px 20px rgba(0,0,0,.35);text-align:center}
+.pas-regla strong{color:#c2187a}
+#pas-reglas-empezar{font-size:27px;font-weight:900;color:#fff;padding:13px 46px;border-radius:999px;border:3px solid #fff;
+  background:linear-gradient(180deg,#8fe84d,#2f9e0a);box-shadow:0 7px 0 #14540a,0 16px 30px rgba(0,0,0,.45)}
+#pas-reglas.saliendo{animation:reglas-sale .75s ease-in forwards}
+@keyframes reglas-sale{to{transform:translateY(105%);opacity:.2}}
+/* Liam niño pastelero animado por poses con profundidad */
+#pas-liam{position:absolute;right:calc(150px*var(--fx,1));bottom:-238px;width:230px;z-index:16;
+  pointer-events:none;perspective:600px}
+#pas-liam.oculto{opacity:0;pointer-events:none}
+#pas-liam-foto{width:230px;height:auto;display:block;border:none;border-radius:0;background:none;
+  filter:drop-shadow(0 14px 12px rgba(0,0,0,.45))}
+#pas-liam-sombra{position:absolute;left:50%;bottom:6px;width:150px;height:26px;transform:translateX(-50%);
+  background:radial-gradient(ellipse,rgba(0,0,0,.5),transparent 70%);border-radius:50%}
+#pas-liam.caminando-entra{animation:liam-entra-v11 .95s cubic-bezier(.3,.7,.4,1) forwards}
+#pas-liam.caminando-entra #pas-liam-foto{animation:liam-pasos .24s ease-in-out infinite alternate}
+@keyframes liam-entra-v11{from{transform:translateX(340px) scale(.78) rotateY(-18deg);opacity:0}
+  to{transform:translateX(0) scale(1) rotateY(0);opacity:1}}
+@keyframes liam-pasos{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-11px) rotate(2deg)}}
+#pas-liam.cargando{animation:liam-carga .7s ease-in-out}
+@keyframes liam-carga{0%{transform:translateY(0)}40%{transform:translateY(10px) scale(.97)}100%{transform:translateY(0)}}
+#pas-liam.lanzando{animation:liam-lanza .65s cubic-bezier(.3,1.4,.4,1)}
+@keyframes liam-lanza{0%{transform:rotate(0)}35%{transform:rotate(-7deg) translateY(6px)}70%{transform:rotate(6deg) translateY(-12px)}100%{transform:rotate(0)}}
+#pas-liam.caminando-sale{animation:liam-sale-v11 .95s ease-in forwards}
+#pas-liam.caminando-sale #pas-liam-foto{animation:liam-pasos .24s ease-in-out infinite alternate}
+@keyframes liam-sale-v11{from{transform:scaleX(-1) translateX(0);opacity:1}
+  to{transform:scaleX(-1) translateX(-360px) scale(.8);opacity:0}}
+#pas-dialogo-liam{right:calc(400px*var(--fx,1));bottom:-196px;z-index:17}
+@media (prefers-reduced-motion:reduce){
+  #pas-banda-movimiento.moviendo,#pas-liam.caminando-entra #pas-liam-foto,
+  #pas-liam.caminando-sale #pas-liam-foto{animation:none}}
+/* v11 ajustes tras captura */
+#pas-pedido{padding-bottom:16px}
+#pas-pedido-texto{font-size:14.5px}
+#pas-dispensadores{top:64px}
+#pas-chorro{top:220px}
+#pas-banda-movimiento{bottom:8px;height:86px;opacity:.38;transform:skewX(-16deg)}
+#pas-pastel{width:252px;bottom:10px}
+#pas-liam{width:188px;bottom:-196px}
+#pas-liam-foto{width:188px}
+.dispensador::before{content:"";position:absolute;left:50%;top:-64px;width:14px;height:70px;transform:translateX(-50%);
+  background:linear-gradient(90deg,#6d7684,#eef2f8 45%,#7e8898);border-radius:6px;z-index:-1}
+#pas-liam-foto{width:auto;height:318px;margin:0 auto}
+
+/* ===== v12: comodines como cartas del tablero (Purble Pairs) e
+   historial completo de intentos (Purble Shop) ===== */
+.carta-comodin .carta-frente{flex-direction:column;gap:2px;padding:6px;
+  background:linear-gradient(180deg,#fff3b0,#ffd94d 55%,#f5a623);
+  border-color:#fff3cf;box-shadow:0 7px 0 rgba(120,70,0,.5),0 12px 20px rgba(120,70,0,.35),inset 0 3px 0 #fff}
+.carta-comodin .carta-simbolo{font-size:46px}
+.carta-comodin-nombre{font-size:20px;font-weight:900;color:#5c3400;line-height:1.05;text-align:center}
+.carta-comodin-efecto{font-size:14.5px;font-weight:800;color:#7a4a00;line-height:1.1;text-align:center}
+.carta-comodin.usada{animation:pareja .5s}
+.carta-comodin.usada .carta-frente{background:linear-gradient(180deg,#eaffd8,#b6f28a);border-color:#d8ffb0}
+.mem-leyenda-intro{font-size:17px;font-weight:700;line-height:1.3;text-align:center;margin:0}
+.mem-leyenda{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:16px;
+  background:linear-gradient(180deg,#fff3b0,#ffd94d 55%,#f5a623);
+  border:3px solid #b97a00;box-shadow:0 4px 0 #96600a,inset 0 2px 0 #fff;color:#5c3400}
+.mem-leyenda>span:first-child{font-size:32px;line-height:1}
+.mem-leyenda strong{font-size:21px;font-weight:900}
+.mem-leyenda>span:last-child{margin-left:auto;font-size:15.5px;font-weight:800;text-align:right}
+/* Historial: los 6 intentos visibles en dos columnas */
+#per-historial{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.intento{gap:8px;padding:4px 10px;font-size:15.5px}
+.intento .intento-cara svg{height:38px}
+.intento .intento-puntos{font-size:15px;letter-spacing:1px}
+#per-mensaje{font-size:20px;line-height:1.25}
+
+/* v12 ajuste tras captura: la leyenda completa sin cortar Reiniciar */
+#mem-lateral{gap:10px;padding:16px 18px}
+#mem-lateral h2{font-size:26px}
+.mem-leyenda{padding:7px 12px}
+.mem-leyenda>span:first-child{font-size:26px}
+.mem-leyenda strong{font-size:19px}
+.mem-leyenda-intro{font-size:15.5px}
+#mem-mensaje{font-size:17.5px}
+#mem-reiniciar{padding:11px 22px}
+
+/* ===== v13: réplica del original (zip) — solo Fer, Eli y Liam nuestros =====
+   Escena calcada de la referencia: TV izquierda, máquinas colgantes del
+   fondo, banda ancha, plataforma estrella, bote, mueble metálico, ajedrez.
+   Se revierten v11: pedido en su TV, dispensadores todos en su disposición. */
+#pantalla-pasteleria{background-size:100% 100%;background-position:center;background-repeat:no-repeat}
+#pantalla-pasteleria .barra-superior{background:none;border:none;box-shadow:none;height:54px;pointer-events:none}
+#pantalla-pasteleria .titulo-juego,#pantalla-pasteleria .chip-puntos,#pantalla-pasteleria .chip-racha{display:none}
+#pantalla-pasteleria .btn-volver{margin-left:6px;font-size:17px;padding:8px 16px}
+#pas-dificultades{position:absolute;left:50%;top:8px;right:auto;transform:translateX(-50%)}
+#pas-dificultades button{font-size:15px;padding:7px 15px}
+#pantalla-pasteleria .barra-superior .btn-sonido{width:44px;height:44px;font-size:20px;margin-right:6px}
+#pas-zona-cinta{height:402px;background:none;overflow:visible}
+#pas-zona-cinta::before,#pas-zona-cinta::after{display:none}
+#pas-dispensadores,#pas-cinta,#pas-bote-wrap,#pas-plataforma,#pas-eli,#pas-fer{display:none!important}
+/* TV de pedido arriba izquierda como el original */
+#pas-pedido{left:calc(188px*var(--fx,1));top:58px;width:200px;display:block;padding:10px 12px 12px;
+  border:11px solid #7fb6d9;border-radius:20px;text-align:center;
+  background:linear-gradient(180deg,#ecd9ff,#cdb2f5 75%,#b794f2);
+  box-shadow:0 10px 22px rgba(60,30,0,.45),inset 0 2px 0 #fff}
+#pas-pedido::before{content:none}
+#pas-pedido-titulo{display:none}
+#pas-pedido-mini{height:104px;flex:none}#pas-pedido-mini svg{height:104px}
+#pas-pedido-texto{font-size:13.5px;min-height:34px;line-height:1.3;color:#3d2b5c}
+#pas-tiempo-barra{position:static;height:13px;margin-top:6px}
+#pas-tiempo-texto{font-size:15px;margin-top:3px}
+/* Marcador negro arriba derecha como el original */
+#pas-pantalla-puntos{right:calc(188px*var(--fx,1));top:58px;width:190px;border:10px solid #7fb6d9;border-radius:18px;
+  background:#05070a;box-shadow:0 10px 22px rgba(60,30,0,.45),inset 0 2px 0 rgba(255,255,255,.5)}
+/* Pastel sobre la banda del fondo, charola con volumen */
+#pas-pastel{width:218px;bottom:16px;z-index:6}
+#pas-banda-movimiento{bottom:14px;height:78px;opacity:.30}
+#pas-chorro{top:238px;z-index:6}
+#pas-mensaje{bottom:118px}
+/* Paneles lavanda sobre el mueble metálico del fondo, bajo cada máquina */
+#pas-paneles{height:203px;background:none;border:none;box-shadow:none;padding:0;position:relative;z-index:3}
+#pas-paneles .panel{top:8px;bottom:6px;padding:5px 7px 6px;border-radius:10px;
+  background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(226,232,241,.88) 45%,rgba(174,183,198,.9));
+  border:3px solid #8d96a6;box-shadow:inset 0 2px 0 #fff,inset 0 -14px 20px rgba(70,85,110,.4),0 4px 8px rgba(0,0,0,.25)}
+.panel h3{font-size:12.5px;letter-spacing:.6px;margin-bottom:4px}
+.opcion{min-height:48px;font-size:11.5px;color:#43186e;text-shadow:none;
+  background:linear-gradient(180deg,#f3e8ff,#d9b8ff 48%,#b794f2);
+  border:3px solid #9a72d8;box-shadow:0 4px 0 #7c4fc4,inset 0 2px 0 #fff}
+.opcion.elegida{background:linear-gradient(180deg,#ffe98a,#ffc94d 55%,#f39c12);border-color:#fff;box-shadow:0 4px 0 #9a5b00,0 0 0 4px rgba(255,217,77,.85)}
+.opcion .op-icono{height:27px}.opcion .op-icono svg{max-height:27px}
+.panel-opciones.rejilla .opcion,.panel[data-panel="extras"] .opcion{min-height:76px}
+.panel-opciones.rejilla .op-icono{height:44px}.panel-opciones.rejilla .op-icono svg{max-height:44px}
+/* Piso/pedal como el original: pedal blanco abajo, cable a la izquierda */
+#pas-piso{height:115px;background:none;border:none;overflow:visible;padding:0 24px}
+#pas-piso::before{display:none}
+#pas-pedal{margin-left:calc(250px*var(--fx,1))}
+#pas-ayuda{margin-right:calc(150px*var(--fx,1));background:rgba(20,10,30,.66)}
+#pas-liam{right:calc(170px*var(--fx,1));bottom:-205px;z-index:16}
+#pas-dialogo-liam{right:calc(390px*var(--fx,1));bottom:-190px;z-index:17}
+#pas-celebracion{left:calc(1028px*var(--fx,1));bottom:250px}

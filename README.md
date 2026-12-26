@@ -40,12 +40,14 @@ junto al pedido y los puntos, sin tapar banda ni paneles.
    incorrecto» del original, tira el pastel a la basura y desaparece.
    Al acertar no aparece: el pastel va a la plataforma de estrella.
    La primera vez hay una demo guiada de 3 pasos.
-2. **Memorama**: cartas con volteo animado, 4 niveles progresivos
-   (6 a 15 parejas) y tres comodines por nivel: **Vistazo** (voltea todas
-   2 s), **Reloj** (+20 s) y **Bufón** (mezcla las cartas sin emparejar).
+2. **Memorama**: cartas con volteo animado y 4 niveles progresivos
+   (6, 9, 11 y 16 parejas). Los comodines son **cartas del tablero**,
+   como en el original: el **ojo** voltea todas 2 s, el **reloj** da
+   +20 s y el **bufón** mezcla las parejas que faltan.
 3. **Adivina el personaje**: personaje oculto tras la cortina; elige ojos,
-   nariz, boca y sombrero. Tienes 6 intentos y cada uno dice qué rasgos
-   ya coinciden (ojos, nariz, boca o sombrero). Al ganar o perder se abre la cortina.
+   nariz, boca y sombrero. Tienes 6 intentos y cada uno dice **cuántos**
+   rasgos coinciden, pero no cuáles (la pista del original), con el
+   historial de intentos a la vista. Al ganar o perder se abre la cortina.
 
 Los récords, la demo vista y el silencio se guardan en el teléfono en un
 JSON versionado con respaldo (`localStorage`), migrando los récords de la v1.
@@ -219,3 +221,112 @@ ni física de cuerpos en este juego.
 
 ## v10 (local, sin subir)
 La Pastelería con el diseño de la propuesta 3D glossy: escena generada con Fer y Eli de cuerpo completo integradas (Eli izquierda presentando el pedido, Fer derecha junto al bote), dispensadores brillantes, banda isométrica, plataforma con estrella, piso ajedrez; encima los elementos reales (pedido rosa con moño, pastel, paneles morados en relieve, pedal, PUNTOS/RACHA). «Corazón» bien escrito. Inicio e icono v9 se conservan.
+
+## v11
+Sin título en La Pastelería, pedido arriba, Fer y Eli solo explican reglas al inicio y se retiran, Liam niño pastelero animado por poses tira el pastel al bote, banda con movimiento, molde/pastel con volumen desde la primera capa y dispensadores que aparecen solo cuando su estación se ocupa.
+
+## v12 (local, sin subir ni compilar)
+
+Réplica fiel de **Purble Place** (Comfy Cakes / Purble Pairs / Purble
+Shop) conservando solo lo aprobado: Fer, Eli y Liam, el nombre
+«Fábrica de Pasteles Fer y Eli», español total y todas las correcciones
+v11 (sin título en La Pastelería, pedido arriba, Fer y Eli solo explican
+las reglas al inicio y se retiran, Liam animado tira el pastel al bote,
+banda en movimiento, pastel con volumen, dispensadores que aparecen
+solo al ocuparse su estación, sin selección por defecto, pantalla
+completa, inicio e icono).
+
+### Análisis del zip de Edgar (sin ejecutar nada)
+
+El zip contiene un instalador Inno Setup de winaero.com, «Windows 7
+Games for Windows 11, 10 and 8» v4.3 (ejecutable PE32; su sha256
+coincide con el publicado). El payload va comprimido y no trae texto
+«Purble» en claro. **No se ejecutó el instalador ni se copiaron assets
+de Microsoft**: la réplica se hizo desde el conocimiento del juego
+original y las capturas de referencia de Edgar
+(`13520_1_m4q3.jpg`, `13520_0_j4ta.jpg`, `12416_10_g6qw.jpg`), con
+arte SVG/CSS propio como en las versiones anteriores.
+
+### Qué se replicó por minijuego
+
+- **La Pastelería (Comfy Cakes)**: estaciones y orden del original
+  (Molde → Masa → Relleno → Betún → Decoración → Chispas y vela →
+  Empaque, con la flecha verde derecha entregando en Empaque);
+  dificultades Principiante / Intermedio / Avanzado con atributos
+  crecientes (forma, masa, betún y decoración → + relleno y chispas →
+  + vela) y menos tiempo por pedido (90 / 75 / 60 s); pedido en la
+  tarjeta/TV de arriba; puntos por acierto con desglose visible
+  (pedido + bono por tiempo + bono por racha); entrega incorrecta o
+  sin tiempo consume el pedido, corta la racha y Liam lo tira al bote
+  antes de que entre el siguiente.
+- **Memorama (Purble Pairs)**: los comodines dejaron de ser botones
+  laterales y ahora son **cartas del tablero** como en el original:
+  el **ojo** voltea todas las cartas 2 segundos, el **reloj** suma
+  20 segundos y el **bufón** mezcla las parejas que faltan; al
+  voltearse quedan usadas a la vista y no cuentan como carta de
+  pareja (si ya había una abierta, sigue abierta, salvo con el
+  bufón). Tableros crecientes por nivel con temporizador: nivel 1
+  5×3 (6 parejas + 3 comodines, 90 s), nivel 2 7×3 (9 parejas, 120 s),
+  nivel 3 5×5 (11 parejas, 150 s) y nivel 4 7×5 (16 parejas, 180 s).
+  A la derecha queda solo la leyenda que explica las tres cartas.
+- **Adivina el personaje (Purble Shop)**: rasgos ojos / nariz / boca /
+  sombrero con 6 intentos y la pista del original: cada intento dice
+  **cuántos** rasgos coinciden («Coinciden 2 de 4 rasgos… pero no te
+  digo cuáles»), sin revelar cuáles; el historial muestra los 6
+  intentos con su miniatura y su número de coincidencias, y al ganar
+  o agotar los intentos se abre la cortina y se revela el personaje.
+
+### Qué no se pudo verificar
+
+- El instalador no se ejecutó, así que no se contrastó contra el
+  binario original: los valores exactos del original (segundos por
+  pedido/nivel, puntos por pareja y por acierto, número de intentos)
+  son los ya aprobados en versiones anteriores, no cifras extraídas
+  del juego de Microsoft.
+- No se verificó en el teléfono de Edgar ni se compiló el APK: la v12
+  quedó solo en local, esperando su sí para subir y compilar.
+- Audio, botón atrás e inmersivo en Android siguen sin probar en
+  dispositivo (igual que en v10/v11).
+
+## v13 — Réplica del original (zip Windows 7 Games)
+
+A petición de Edgar, el juego vuelve a ser tal cual el Purble Place original:
+TV de pedido arriba a la izquierda, marcador negro de puntos arriba a la
+derecha, máquinas dispensadoras colgantes todas presentes en su disposición
+(principiante: molde, batidoras, conos de betún y frascos; intermedio/
+avanzado: seis máquinas con relleno y chispas/vela), banda ancha en
+perspectiva, plataforma lavanda con estrella, bote cromado, mueble metálico
+con paneles lavanda bajo cada máquina, piso de ajedrez y pedal blanco con
+dos botones verdes y cable. Se revierten los cambios v11 que se apartaban
+del original (pedido arriba y dispensadores que aparecían al ocuparse).
+Solo se conservan de lo nuestro los personajes Fer, Eli y Liam y el nombre
+«Fábrica de Pasteles Fer y Eli». Arte generado propio estilo equivalente,
+sin assets de Microsoft. Memorama con comodines en el tablero y Adivina el
+personaje con pista por número, como el original.
+
+## v14 — Liz, jefa supervisora, en la pantalla de inicio
+
+A petición de Edgar, se creó a Liz como jefa supervisora (niña de cabello
+largo negro, gorro de chef con moño morado, blusa blanca con botones
+morados, delantal morado, libreta y lápiz, mano en la cintura) y se
+incorporó a la pantalla de inicio supervisando la fábrica: Eli a la
+izquierda presentando el pastel, Liz al centro-fondo junto a la banda con
+su libreta mirando el trabajo, y Fer a la derecha con su manga pastelera,
+con la misma luz y sombras, sin montaje. Título, botones de los 3 juegos
+y el resto de la v13 quedan intactos. El mismo arte se usa en la pantalla
+de reglas de La Pastelería.
+
+## v15 — Liz más pequeña (9 años)
+
+Corrección de Edgar: Liz tiene 9 años y es más pequeña. Se regeneró el
+arte de inicio para que Liz se vea claramente niña, con estatura
+infantil (su gorro llega a la altura del pecho de Fer y Eli), supervisando
+al centro junto a la banda con su libreta, integrada sin montaje. Título,
+botones y el resto quedan intactos.
+
+## v16 — Yola, hermana de Eli, en la pantalla de inicio
+Arte de inicio regenerado con los 4 personajes integrados sin montaje:
+Eli a la izquierda con pastel de corazón, Yola junto a ella presentando
+pastel blanco con fresas (cabello a los hombros balayage castaño a rubio
+dorado, raya de lado), Liz pequeña de 9 años supervisando al centro
+junto a la banda con su libreta y Fer a la derecha con su manga.

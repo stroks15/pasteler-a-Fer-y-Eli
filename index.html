@@ -44,8 +44,8 @@
           <h2>¿Cómo se juega?</h2>
           <div class="ayuda-lista">
             <p><strong>🍰 La Pastelería:</strong> mira el pedido y arma el pastel por estaciones (molde, masa, relleno, betún y decoración) con los paneles lavanda; empieza con el papel vacío. Mueve el pastel con las flechas verdes del pedal; en Empaque, la flecha derecha lo entrega. Si te equivocas, Liam lo tira a la basura.</p>
-            <p><strong>🃏 Memorama:</strong> toca dos cartas para encontrar cada pareja antes de que se acabe el tiempo. Usa Vistazo, Reloj y Bufón cuando los necesites.</p>
-            <p><strong>🎭 Adivina el personaje:</strong> elige ojos, nariz, boca y sombrero; cada intento te dice cuántos rasgos coinciden. Tienes 6 intentos.</p>
+            <p><strong>🃏 Memorama:</strong> toca dos cartas para encontrar cada pareja antes de que se acabe el tiempo. En el tablero hay 3 cartas comodín escondidas: el ojo 👁️ voltea todas 2 segundos, el reloj ⏰ da +20 segundos y el bufón 🃏 mezcla las que faltan.</p>
+            <p><strong>🎭 Adivina el personaje:</strong> elige ojos, nariz, boca y sombrero; cada intento te dice cuántos rasgos coinciden, pero no cuáles. Tienes 6 intentos y el historial guarda cada uno.</p>
           </div>
           <div class="velo-opciones"><button id="btn-cerrar-ayuda"><strong>¡A jugar! ➜</strong></button></div>
         </div>
@@ -67,7 +67,6 @@
         <button class="btn-sonido" data-sonido aria-label="Activar o silenciar el sonido">♪</button>
       </header>
 
-      <div id="pas-titulo-glossy" aria-hidden="true"><span>Fábrica de Pasteles</span><strong>Fer y Eli</strong></div>
       <div id="pas-zona-cinta">
         <div id="pas-pedido" aria-live="polite">
           <div id="pas-pedido-titulo">📋 Pedido</div>
@@ -84,6 +83,7 @@
           <div class="pantalla-linea">PUNTOS <span id="pas-puntos-pantalla">0</span></div>
           <div class="pantalla-linea">RACHA <span id="pas-racha-pantalla">0</span></div>
         </div>
+        <div id="pas-banda-movimiento" aria-hidden="true"></div>
         <div id="pas-chorro" aria-hidden="true"></div>
         <div id="pas-pastel"></div>
         <div id="pas-plataforma" aria-hidden="true"><span>★</span></div>
@@ -104,10 +104,7 @@
             <ellipse cx="70" cy="25" rx="44" ry="12.5" fill="#101318"/>
             <ellipse cx="70" cy="26" rx="56" ry="18" fill="none" stroke="#eef2f8" stroke-width="4"/></svg>
         </div>
-        <div id="pas-liam" class="oculto" aria-hidden="true">
-          <svg id="pas-liam-gorro" viewBox="0 0 120 70"><g fill="#ffffff" stroke="#c9ced8" stroke-width="3"><circle cx="34" cy="34" r="22"/><circle cx="60" cy="24" r="26"/><circle cx="86" cy="34" r="22"/><rect x="22" y="42" width="76" height="22" rx="8"/></g></svg>
-          <img id="pas-liam-foto" alt="">
-        </div>
+        <div id="pas-liam" class="oculto" aria-hidden="true"><div id="pas-liam-sombra"></div><img id="pas-liam-foto" alt=""></div>
         <div id="pas-dialogo-liam" class="oculto" role="alert">
           <div id="pas-dialogo-titulo">Pastel incorrecto</div>
           <p>No igualaste el pastel de la televisión. ¡El cliente es muy exigente con este pedido! Trata de igualar el pastel.</p>
@@ -205,6 +202,15 @@
           <button id="pas-demo-siguiente">Siguiente ➜</button>
         </div>
       </div>
+      <div id="pas-reglas" class="oculto" role="dialog" aria-live="polite">
+        <img id="pas-reglas-arte" alt="Fer y Eli pasteleras en la fábrica">
+        <div id="pas-reglas-caja">
+          <div class="pas-regla"><strong>Eli:</strong> ¡Hola! Mira el pedido de arriba: así debe quedar tu pastel. El papel empieza vacío.</div>
+          <div class="pas-regla"><strong>Fer:</strong> Elige en cada panel bajo su manga y mueve el pastel con las flechas verdes. En Empaque, la flecha derecha lo entrega.</div>
+          <div class="pas-regla"><strong>Eli:</strong> Si no queda igualito, Liam lo tira a la basura. ¡Nos retiramos para no taparte el juego!</div>
+          <button id="pas-reglas-empezar">¡A hornear! ➜</button>
+        </div>
+      </div>
       <div id="pas-velo" class="velo">
         <div class="tarjeta-velo">
           <h2>🍰 La Pastelería</h2>
@@ -232,10 +238,11 @@
       <div id="mem-zona">
         <div id="mem-tablero"></div>
         <aside id="mem-lateral">
-          <h2>Comodines</h2>
-          <button id="mem-vistazo" class="btn-comodin">👀<strong>Vistazo</strong><span>Voltea todas 2 s</span></button>
-          <button id="mem-reloj" class="btn-comodin">⏰<strong>Reloj</strong><span>+20 segundos</span></button>
-          <button id="mem-bufon" class="btn-comodin">🃏<strong>Bufón</strong><span>Mezcla las cartas</span></button>
+          <h2>Cartas comodín</h2>
+          <p class="mem-leyenda-intro">Están escondidas en el tablero, como en el original. Al voltearlas hacen su efecto:</p>
+          <div class="mem-leyenda"><span aria-hidden="true">👁️</span><strong>Ojo</strong><span>Mira todas 2 s</span></div>
+          <div class="mem-leyenda"><span aria-hidden="true">⏰</span><strong>Reloj</strong><span>+20 segundos</span></div>
+          <div class="mem-leyenda"><span aria-hidden="true">🃏</span><strong>Bufón</strong><span>Mezcla las que faltan</span></div>
           <div id="mem-mensaje" aria-live="polite">Toca dos cartas para encontrar la pareja.</div>
           <button id="mem-reiniciar" class="btn-verde btn-verde-chico">↩<span>Reiniciar nivel</span></button>
         </aside>
@@ -269,7 +276,7 @@
             <div class="cortina-mitad cortina-der"></div>
             <div id="per-cortina-letrero">¿Quién soy?</div>
           </div>
-          <div id="per-mensaje" aria-live="polite">Elige los rasgos y toca «¡Ese es!».</div>
+          <div id="per-mensaje" aria-live="polite">Elige ojos, nariz, boca y sombrero. Cada intento dice cuántos rasgos coinciden, no cuáles.</div>
           <div id="per-historial"></div>
         </div>
         <div id="per-panel">

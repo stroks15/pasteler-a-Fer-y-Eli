@@ -59,9 +59,16 @@ function compararPedido(pedido, pastel, dificultad) {
   var mal = cfg.atributos.filter(function (a) { return pedido[a] !== pastel[a]; });
   return { correcto: mal.length === 0, mal: mal };
 }
-function puntosPedido(dificultad, segundosRestantes, racha) {
+function desglosePuntos(dificultad, segundosRestantes, racha) {
   var cfg = DIFICULTADES[dificultad] || DIFICULTADES.principiante;
-  return cfg.base + Math.max(0, Math.round(segundosRestantes)) * 2 + Math.min(racha, 5) * 20;
+  var d = { base: cfg.base,
+    tiempo: Math.max(0, Math.round(segundosRestantes)) * 2,
+    racha: Math.min(Math.max(racha, 0), 5) * 20 };
+  d.total = d.base + d.tiempo + d.racha;
+  return d;
+}
+function puntosPedido(dificultad, segundosRestantes, racha) {
+  return desglosePuntos(dificultad, segundosRestantes, racha).total;
 }
 function barajar(lista, azar) {
   var copia = lista.slice(), rnd = azar || Math.random;
@@ -70,20 +77,33 @@ function barajar(lista, azar) {
   }
   return copia;
 }
-var SIMBOLOS_MEMORAMA = ["🎂", "🍒", "🍓", "🍋", "🍇", "❤️", "⭐", "☘️", "😊", "🕯️", "🌸", "🦋", "☀️", "🌙", "🔔"];
+var SIMBOLOS_MEMORAMA = ["🎂", "🍒", "🍓", "🍋", "🍇", "❤️", "⭐", "☘️", "😊", "🕯️", "🌸", "🦋", "☀️", "🌙", "🔔", "🧁"];
+/* v12, como Purble Pairs: los comodines son CARTAS del tablero, no
+   botones. Ojo = vistazo a todas, reloj = +20 s, bufón = mezcla las
+   que faltan. Cada nivel lleva las 3 cartas comodín (sin pareja) más
+   las parejas; por eso el total de cartas es impar. */
+var COMODINES_MEMORAMA = [
+  { id: "vistazo", nombre: "Vistazo", simbolo: "👁️", efecto: "Mira todas 2 s" },
+  { id: "reloj", nombre: "Reloj", simbolo: "⏰", efecto: "+20 segundos" },
+  { id: "bufon", nombre: "Bufón", simbolo: "🃏", efecto: "Mezcla las que faltan" }
+];
 var NIVELES_MEMORAMA = [
-  { columnas: 4, filas: 3, segundos: 90 },
-  { columnas: 5, filas: 4, segundos: 120 },
-  { columnas: 6, filas: 4, segundos: 150 },
-  { columnas: 6, filas: 5, segundos: 180 }
+  { columnas: 5, filas: 3, parejas: 6, segundos: 90 },
+  { columnas: 7, filas: 3, parejas: 9, segundos: 120 },
+  { columnas: 5, filas: 5, parejas: 11, segundos: 150 },
+  { columnas: 7, filas: 5, parejas: 16, segundos: 180 }
 ];
 function crearMazo(nivel, azar) {
-  var cfg = NIVELES_MEMORAMA[Math.min(nivel, NIVELES_MEMORAMA.length) - 1];
-  var parejas = (cfg.columnas * cfg.filas) / 2;
-  var simbolos = barajar(SIMBOLOS_MEMORAMA, azar).slice(0, parejas);
-  return barajar(simbolos.concat(simbolos), azar).map(function (s, i) {
-    return { id: i, simbolo: s, volteada: false, emparejada: false };
+  var cfg = NIVELES_MEMORAMA[Math.min(Math.max(nivel, 1), NIVELES_MEMORAMA.length) - 1];
+  var simbolos = barajar(SIMBOLOS_MEMORAMA, azar).slice(0, cfg.parejas);
+  var cartas = simbolos.concat(simbolos).map(function (s) {
+    return { tipo: "pareja", comodin: null, simbolo: s, volteada: false, emparejada: false, usada: false };
   });
+  COMODINES_MEMORAMA.forEach(function (c) {
+    cartas.push({ tipo: "comodin", comodin: c.id, simbolo: c.simbolo,
+      volteada: false, emparejada: false, usada: false });
+  });
+  return barajar(cartas, azar).map(function (carta, i) { carta.id = i; return carta; });
 }
 var RASGOS = {
   ojos: [{ id: "alegres", nombre: "Alegres" }, { id: "guino", nombre: "Guiño" },
@@ -105,9 +125,11 @@ function coincidenciasPersonaje(secreto, intento) {
 }
 if (typeof module !== "undefined" && module.exports) {
   module.exports = { crearPedido: crearPedido, compararPedido: compararPedido,
-    puntosPedido: puntosPedido, barajar: barajar, crearMazo: crearMazo,
+    puntosPedido: puntosPedido, desglosePuntos: desglosePuntos,
+    barajar: barajar, crearMazo: crearMazo,
     crearPersonaje: crearPersonaje, coincidenciasPersonaje: coincidenciasPersonaje,
-    DIFICULTADES: DIFICULTADES, NIVELES_MEMORAMA: NIVELES_MEMORAMA, CATALOGOS: CATALOGOS };
+    DIFICULTADES: DIFICULTADES, NIVELES_MEMORAMA: NIVELES_MEMORAMA,
+    COMODINES_MEMORAMA: COMODINES_MEMORAMA, CATALOGOS: CATALOGOS };
 }
 
 /* ================= Arte SVG original ================= */
@@ -216,8 +238,8 @@ function extrusionSVG(forma, cx, cy, rx, ry, grosor, bandas) {
    a ras del borde (todavía no es el pastel crecido). */
 function charolaSVG(forma, cx, cy, rx, ry, uid, masa) {
   var borde = rutaCara(forma, cx, cy, rx, ry);
-  var s = extrusionSVG(forma, cx, cy, rx, ry, 10,
-      [{ hasta: 0.45, color: "#aeb8c6" }, { hasta: 1, color: "#79838f" }]) +
+  var s = extrusionSVG(forma, cx, cy, rx, ry, 30,
+      [{ hasta: 0.35, color: "#d7dee9" }, { hasta: 0.7, color: "#8d99aa" }, { hasta: 1, color: "#525b68" }]) +
     /* borde metálico delgado y brillante */
     '<path d="' + borde + '" fill="url(#' + uid + 'metal)" stroke="#646d7a" stroke-width="2.5"/>' +
     '<path d="' + rutaCara(forma, cx, cy + ry * 0.02, rx * 0.965, ry * 0.94) + '" fill="#eef2f8"/>' +
@@ -225,7 +247,8 @@ function charolaSVG(forma, cx, cy, rx, ry, uid, masa) {
     '<path d="' + rutaCara(forma, cx, cy + ry * 0.05, rx * 0.925, ry * 0.9) + '" fill="#7e8898"/>';
   if (masa) {
     /* masa a ras del borde, dentro de la charola */
-    s += '<path d="' + rutaCara(forma, cx, cy + ry * 0.08, rx * 0.885, ry * 0.84) +
+    s += extrusionSVG(forma, cx, cy - 14, rx * 0.9, ry * 0.86, 16, [{ hasta: 1, color: masa.oscuro }]) +
+      '<path d="' + rutaCara(forma, cx, cy - 14 + ry * 0.08, rx * 0.885, ry * 0.84) +
       '" fill="url(#' + uid + 'm)" stroke="' + masa.oscuro + '" stroke-width="2"/>' +
       '<ellipse cx="' + (cx - rx * 0.34) + '" cy="' + (cy - ry * 0.2) + '" rx="' + (rx * 0.42) +
       '" ry="' + (ry * 0.2) + '" fill="rgba(255,255,255,.4)" transform="rotate(-8 ' +
@@ -259,15 +282,15 @@ function pastelSVG(pastel, enConstruccion) {
     return '<svg viewBox="0 0 300 252" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Papel vacío">' + papel + "</svg>";
   var masa = buscar(MASAS, pastel.masa || "vainilla"), betun = buscar(BETUNES, pastel.betun || "crema");
   var relleno = buscar(RELLENOS, pastel.relleno || "crema");
-  var cx = 150, cy = 146, rx = 88, ry = 52, uid = "p" + (++contadorSVG);
+  var cx = 150, cy = 116, rx = 88, ry = 52, uid = "p" + (++contadorSVG);
   /* altura que crece por estación: masa en charola → +relleno → +betún */
-  var grosor = pastel.betun ? 38 : 32;
+  var grosor = pastel.betun ? 64 : 54;
   if (pastel.forma === "corazon") {
     /* v7.3: corazón tendido sobre la banda: más ancho, cara superior
        acostada (lóbulos a la pared, punta al frente) y grosor lateral
        moderado, sin pared frontal ni efecto aplastado. */
-    cy = 150; rx = 86; ry = 50;
-    grosor = pastel.betun ? 32 : 27;
+    cy = 120; rx = 86; ry = 50;
+    grosor = pastel.betun ? 56 : 46;
   }
   var cara = rutaCara(pastel.forma, cx, cy, rx, ry);
   var conVela = pastel.vela === "si";
@@ -285,11 +308,11 @@ function pastelSVG(pastel, enConstruccion) {
   if (enConstruccion && !pastel.masa) {
     /* Molde vacío: charola baja y plana acostada sobre el papel */
     sombra = '<ellipse cx="' + cx + '" cy="224" rx="' + (rx * 0.94) + '" ry="11" fill="rgba(40,25,10,.34)"/>';
-    cuerpo = charolaSVG(pastel.forma, cx, 184, rx + 5, ry * 0.96, uid, null);
+    cuerpo = charolaSVG(pastel.forma, cx, 156, rx + 5, ry * 0.96, uid, null);
   } else if (enConstruccion && pastel.masa && !pastel.relleno && !pastel.betun) {
     /* Masa recién vertida: llena la charola a ras del borde */
     sombra = '<ellipse cx="' + cx + '" cy="224" rx="' + (rx * 0.94) + '" ry="11" fill="rgba(40,25,10,.34)"/>';
-    cuerpo = charolaSVG(pastel.forma, cx, 184, rx + 5, ry * 0.96, uid, masa);
+    cuerpo = charolaSVG(pastel.forma, cx, 156, rx + 5, ry * 0.96, uid, masa);
   } else {
     var bandas = pastel.relleno
       ? [{ hasta: 0.4, color: masa.oscuro }, { hasta: 0.72, color: relleno.oscuro }, { hasta: 1, color: masa.oscuro }]
@@ -646,7 +669,7 @@ function pintarSonido() {
 /* ================= LA PASTELERÍA ================= */
 var Pasteleria = {
   dificultad: "principiante", pedido: null, pastel: null, puntos: 0, racha: 0,
-  segundos: 0, timer: null, jugando: false, entregando: false, demoPaso: -1,
+  segundos: 0, timer: null, jugando: false, entregando: false, demoPaso: -1, reglas: false, dispVistos: 0,
   paneles: [
     { atributo: "forma", titulo: "Forma", dispensador: "molde" },
     { atributo: "masa", titulo: "Masa", dispensador: "masa" },
@@ -666,11 +689,11 @@ var Pasteleria = {
       ? ["forma", "masa", "relleno", "betun", "decoracion", "extras"]
       : ["forma", "masa", "betun", "decoracion"];
     var centros = paneles.length === 6
-      ? [322, 450, 578, 706, 834, 962] : [360, 545, 730, 915];
+      ? [300, 430, 565, 705, 860, 1010] : [438, 552, 668, 788];
     var mapa = {};
     paneles.forEach(function (pn, i) { mapa[pn] = centros[i]; });
-    mapa.empaque = 1092;
-    mapa.anchoPanel = paneles.length === 6 ? 120 : 172;
+    mapa.empaque = 1028;
+    mapa.anchoPanel = 116;
     mapa.paneles = paneles;
     return mapa;
   },
@@ -727,7 +750,10 @@ var Pasteleria = {
         return dispPorPanel[k] === d.dataset.disp;
       })[0];
       var centro = panel ? col[panel] : null;
-      d.style.display = centro ? "" : "none";
+      var idxEst = Pasteleria.estaciones().findIndex(function (e) { return e.disp === d.dataset.disp; });
+      var visible = false; /* v13: máquinas integradas en la escena original */
+      d.style.display = visible ? "" : "none";
+      d.classList.toggle("disp-aparece", !!visible && idxEst === Pasteleria.dispVistos && Pasteleria.dispVistos > 0);
       if (centro) d.style.left = (centro * fx) + "px";
     });
   },
@@ -767,6 +793,7 @@ var Pasteleria = {
     });
     $("#pas-atras").addEventListener("click", function () { self.moverEstacion(-1); });
     $("#pas-adelante").addEventListener("click", function () { self.moverEstacion(1); });
+    $("#pas-reglas-empezar").addEventListener("click", function () { self.reglasTerminar(); });
     $("#pas-demo-siguiente").addEventListener("click", function () { AudioJuego.toque(); self.demoAvanzar(); });
     $("#pas-demo-saltar").addEventListener("click", function () { AudioJuego.toque(); self.demoTerminar(); });
     $("#pas-reiniciar").addEventListener("click", function () {
@@ -785,8 +812,9 @@ var Pasteleria = {
     $$("#pas-dificultades button").forEach(function (b) {
       b.classList.toggle("elegida", b.dataset.dificultad === dificultad);
     });
+    this.dispVistos = 0;
     this.nuevoPedido();
-    if (!cargarGuardado().demoVista) this.demoEmpezar();
+    this.reglasEmpezar();
   },
   demoPasos: [
     { texto: "1 de 3 · Mira el pastel de la televisión: así debe quedar el tuyo. El papel empieza vacío.", resalta: "#pas-pedido" },
@@ -812,14 +840,27 @@ var Pasteleria = {
     this.demoPaso = -1; this.demoPintar();
     var datos = cargarGuardado(); datos.demoVista = true; persistirGuardado();
   },
+  reglasEmpezar: function () {
+    this.reglas = true;
+    var r = $("#pas-reglas"); r.classList.remove("oculto", "saliendo");
+    AudioJuego.toque();
+  },
+  reglasTerminar: function () {
+    if (!this.reglas) return;
+    AudioJuego.toque();
+    var r = $("#pas-reglas"); r.classList.add("saliendo");
+    var self = this;
+    setTimeout(function () { r.classList.add("oculto"); r.classList.remove("saliendo"); self.reglas = false; }, 750);
+    var datos = cargarGuardado(); datos.demoVista = true; persistirGuardado();
+  },
   nuevoPedido: function () {
     this.pedido = crearPedido(this.dificultad);
     this.pastel = this.pastelBase();
     this.segundos = DIFICULTADES[this.dificultad].segundos;
     this.jugando = true; this.entregando = false;
     var pastelEl = $("#pas-pastel");
-    pastelEl.classList.remove("a-la-basura");
-    $("#pas-liam").classList.add("oculto");
+    pastelEl.classList.remove("a-la-basura", "en-manos"); pastelEl.style.opacity = "";
+    $("#pas-liam").className = "oculto";
     $("#pas-dialogo-liam").classList.add("oculto");
     this.estacion = 0;
     pastelEl.style.transition = "none"; pastelEl.style.left = (270 * factorX()) + "px"; pastelEl.style.bottom = "14px";
@@ -830,7 +871,7 @@ var Pasteleria = {
     if (this.timer) clearInterval(this.timer);
     var self = this;
     this.timer = setInterval(function () {
-      if (pantallaActual !== "pasteleria" || !self.jugando || self.entregando || self.demoPaso >= 0) return;
+      if (pantallaActual !== "pasteleria" || !self.jugando || self.entregando || self.demoPaso >= 0 || self.reglas) return;
       self.segundos--;
       self.pintarTiempo();
       if (self.segundos <= 0) self.sinTiempo();
@@ -847,6 +888,9 @@ var Pasteleria = {
     return partes.join(" · ");
   },
   pintarTodo: function () {
+    var escena = DIFICULTADES[this.dificultad].atributos.indexOf("relleno") >= 0
+      ? window.ESCENA_AVANZADA : window.ESCENA_PASTELERIA;
+    if (escena) $("#pantalla-pasteleria").style.backgroundImage = "url(" + escena + ")";
     var attrsTV = DIFICULTADES[this.dificultad].atributos;
     var pedidoVisible = Object.assign({}, this.pedido, {
       relleno: attrsTV.indexOf("relleno") >= 0 ? this.pedido.relleno : null,
@@ -901,6 +945,9 @@ var Pasteleria = {
   },
   pintarEstacion: function () {
     var lista = this.estaciones();
+    if (this.estacion > this.dispVistos) { this.dispVistos = this.estacion; this.alinearColumnas(); }
+    var banda = $("#pas-banda-movimiento");
+    banda.classList.remove("moviendo"); void banda.offsetWidth; banda.classList.add("moviendo");
     this.estacion = Math.max(0, Math.min(this.estacion, lista.length - 1));
     var est = lista[this.estacion];
     $("#pas-pastel").style.left = (est.x * factorX()) + "px";
@@ -917,7 +964,7 @@ var Pasteleria = {
       est.id === "empaque" ? "Entregar pastel" : "Avanzar a la siguiente estación");
   },
   moverEstacion: function (direccion) {
-    if (!this.jugando || this.entregando || this.demoPaso >= 0) return;
+    if (!this.jugando || this.entregando || this.demoPaso >= 0 || this.reglas) return;
     var lista = this.estaciones();
     if (direccion > 0 && lista[this.estacion].id === "empaque") { this.entregar(); return; }
     /* No se avanza sin elegir en la estación actual (sin defecto) */
@@ -938,7 +985,7 @@ var Pasteleria = {
     }
   },
   elegir: function (atributo, valor) {
-    if (!this.jugando || this.entregando) return;
+    if (!this.jugando || this.entregando || this.reglas) return;
     if (DIFICULTADES[this.dificultad].atributos.indexOf(atributo) < 0) return;
     /* En orden y sin defecto: primero la base/forma, luego masa, etc. */
     var orden = this.requeridos();
@@ -999,7 +1046,8 @@ var Pasteleria = {
     var self = this;
     if (resultado.correcto) {
       this.entregando = true;
-      var ganados = puntosPedido(this.dificultad, this.segundos, this.racha);
+      var desglose = desglosePuntos(this.dificultad, this.segundos, this.racha);
+      var ganados = desglose.total;
       this.puntos += ganados; this.racha++;
       guardarRecord("pasteleria", this.puntos);
       $("#pas-puntos").textContent = this.puntos;
@@ -1009,7 +1057,8 @@ var Pasteleria = {
       $("#pas-racha-pantalla").textContent = this.racha;
       var extra = (this.racha === 3 && this.dificultad !== "avanzado")
         ? " ¡Racha de 3! Prueba un nivel más alto." : "";
-      this.mensaje("¡Pedido perfecto! +" + ganados + " ⭐" + extra, "bien");
+      this.mensaje("¡Pedido perfecto! +" + ganados + " ⭐ (pedido " + desglose.base +
+        " · tiempo +" + desglose.tiempo + " · racha +" + desglose.racha + ")" + extra, "bien");
       var cel = $("#pas-celebracion");
       cel.textContent = "✨ 🎉 ✨"; cel.classList.remove("visible"); void cel.offsetWidth; cel.classList.add("visible");
       $("#pas-pastel").style.left = (this.columnas().empaque * factorX()) + "px";
@@ -1029,25 +1078,35 @@ var Pasteleria = {
       var lista = resultado.mal.map(function (a) { return NOMBRES_ATRIBUTO[a]; }).join(", ");
       this.mostrarLiam("Revisa " + lista + ".");
       this.tirarALaBasura();
-      setTimeout(function () { self.nuevoPedido(); }, 2900);
+      setTimeout(function () { self.nuevoPedido(); }, 3500);
     }
   },
   mostrarLiam: function (revisa) {
     $("#pas-dialogo-titulo").textContent = "Pastel incorrecto";
     $("#pas-dialogo-revisa").textContent = revisa || "";
-    $("#pas-dialogo-liam").classList.remove("oculto");
-    var liam = $("#pas-liam");
-    liam.classList.remove("oculto", "tirando"); void liam.offsetWidth; liam.classList.add("entrando");
+    var liam = $("#pas-liam"), foto = $("#pas-liam-foto");
+    foto.src = window.LIAM_CAMINA || "";
+    liam.className = "caminando-entra";
   },
   tirarALaBasura: function () {
-    AudioJuego.basura();
-    var liam = $("#pas-liam");
-    setTimeout(function () { liam.classList.remove("entrando"); liam.classList.add("tirando"); }, 450);
-    var pastelEl = $("#pas-pastel");
-    setTimeout(function () {
-      pastelEl.style.left = (ANCHO_ESCENA - 75) + "px"; pastelEl.style.bottom = "168px";
-      pastelEl.classList.add("a-la-basura");
-    }, 450);
+    var liam = $("#pas-liam"), foto = $("#pas-liam-foto"), pastelEl = $("#pas-pastel");
+    var self = this;
+    setTimeout(function () { /* llega y carga el pastel */
+      foto.src = window.LIAM_CARGA || ""; liam.className = "cargando";
+      pastelEl.style.left = (ANCHO_ESCENA - 300) + "px"; pastelEl.style.bottom = "120px";
+      pastelEl.classList.add("en-manos");
+    }, 950);
+    setTimeout(function () { /* lo lanza en arco al bote */
+      foto.src = window.LIAM_LANZA || ""; liam.className = "lanzando";
+      $("#pas-dialogo-liam").classList.remove("oculto");
+      AudioJuego.basura();
+      pastelEl.classList.remove("en-manos"); pastelEl.classList.add("a-la-basura");
+      pastelEl.style.left = (ANCHO_ESCENA - 92) + "px"; pastelEl.style.bottom = "196px";
+    }, 1650);
+    setTimeout(function () { pastelEl.style.bottom = "96px"; pastelEl.style.opacity = "0"; }, 2250);
+    setTimeout(function () { /* se retira caminando */
+      foto.src = window.LIAM_CAMINA || ""; liam.className = "caminando-sale";
+    }, 2450);
   },
   sinTiempo: function () {
     this.racha = 0; $("#pas-racha").textContent = "0";
@@ -1056,19 +1115,17 @@ var Pasteleria = {
     var self = this;
     this.mostrarLiam("Se acabó el tiempo. Revisa el pastel de la televisión e inténtalo otra vez.");
     this.tirarALaBasura();
-    setTimeout(function () { self.nuevoPedido(); }, 2900);
+    setTimeout(function () { self.nuevoPedido(); }, 3500);
   }
 };
 
 /* ================= MEMORAMA ================= */
 var Memorama = {
   nivel: 1, cartas: [], abiertas: [], puntos: 0, parejas: 0, segundos: 0,
-  timer: null, bloqueado: false, comodines: {},
+  timer: null, bloqueado: false,
+  totalParejas: function () { return NIVELES_MEMORAMA[this.nivel - 1].parejas; },
   construir: function () {
     var self = this;
-    $("#mem-vistazo").addEventListener("click", function () { self.usarVistazo(); });
-    $("#mem-reloj").addEventListener("click", function () { self.usarReloj(); });
-    $("#mem-bufon").addEventListener("click", function () { self.usarBufon(); });
     $("#mem-reiniciar").addEventListener("click", function () { AudioJuego.toque(); self.empezarNivel(self.nivel); });
     $("#mem-siguiente").addEventListener("click", function () {
       AudioJuego.toque();
@@ -1080,10 +1137,10 @@ var Memorama = {
     this.nivel = nivel; this.cartas = crearMazo(nivel); this.abiertas = [];
     this.parejas = 0; this.bloqueado = false;
     this.segundos = NIVELES_MEMORAMA[nivel - 1].segundos;
-    this.comodines = { vistazo: true, reloj: true, bufon: true };
     $("#mem-velo").classList.add("oculto");
     this.pintar();
-    this.mensaje("Nivel " + nivel + ": encuentra las " + (this.cartas.length / 2) + " parejas.");
+    this.mensaje("Nivel " + nivel + ": encuentra las " + this.totalParejas() +
+      " parejas. En el tablero hay 3 cartas comodín escondidas: 👁️ vistazo, ⏰ reloj y 🃏 bufón.");
     if (this.timer) clearInterval(this.timer);
     var self = this;
     this.timer = setInterval(function () {
@@ -1102,33 +1159,47 @@ var Memorama = {
     tablero.style.gridAutoRows = lado + "px";
     var self = this;
     tablero.innerHTML = this.cartas.map(function (carta, i) {
+      var esComodin = carta.tipo === "comodin";
+      var dato = esComodin ? buscar(COMODINES_MEMORAMA, carta.comodin) : null;
+      var frente = esComodin
+        ? '<span class="carta-simbolo">' + carta.simbolo + '</span>' +
+          '<span class="carta-comodin-nombre">' + dato.nombre + "</span>" +
+          '<span class="carta-comodin-efecto">' + dato.efecto + "</span>"
+        : '<span class="carta-simbolo">' + carta.simbolo + "</span>";
       return '<button class="carta' + (carta.volteada || carta.emparejada ? " volteada" : "") +
-        (carta.emparejada ? " emparejada" : "") + '" data-carta="' + i + '" aria-label="Carta ' + (i + 1) + '">' +
+        (carta.emparejada ? " emparejada" : "") + (esComodin ? " carta-comodin" : "") +
+        (carta.usada ? " usada" : "") + '" data-carta="' + i + '" aria-label="Carta ' + (i + 1) + '">' +
         '<span class="carta-interior" style="display:block">' +
         '<span class="carta-cara carta-dorso"></span>' +
-        '<span class="carta-cara carta-frente"><span class="carta-simbolo">' + carta.simbolo + "</span></span>" +
+        '<span class="carta-cara carta-frente">' + frente + "</span>" +
         "</span></button>";
     }).join("");
     $$("#mem-tablero .carta").forEach(function (btn) {
       btn.addEventListener("click", function () { self.tocarCarta(parseInt(btn.dataset.carta, 10)); });
     });
-    this.pintarMarcador(); this.pintarComodines();
+    this.pintarMarcador();
   },
   pintarMarcador: function () {
     $("#mem-nivel").textContent = this.nivel;
     $("#mem-puntos").textContent = this.puntos;
-    $("#mem-parejas").textContent = this.parejas + "/" + (this.cartas.length / 2);
+    $("#mem-parejas").textContent = this.parejas + "/" + this.totalParejas();
     $("#mem-tiempo").textContent = Math.max(0, this.segundos);
-  },
-  pintarComodines: function () {
-    $("#mem-vistazo").disabled = !this.comodines.vistazo;
-    $("#mem-reloj").disabled = !this.comodines.reloj;
-    $("#mem-bufon").disabled = !this.comodines.bufon;
   },
   mensaje: function (texto) { $("#mem-mensaje").textContent = texto; },
   tocarCarta: function (i) {
     var carta = this.cartas[i];
-    if (this.bloqueado || carta.volteada || carta.emparejada || this.segundos <= 0) return;
+    if (this.bloqueado || carta.volteada || carta.emparejada || carta.usada || this.segundos <= 0) return;
+    /* Carta comodín del tablero (como el original): se voltea, hace su
+       efecto y queda usada; no cuenta como carta de pareja ni tapa la
+       que ya estuviera abierta (salvo el bufón, que mezcla todo). */
+    if (carta.tipo === "comodin") {
+      carta.volteada = true; carta.usada = true;
+      AudioJuego.volteo(); this.pintar();
+      if (carta.comodin === "vistazo") this.usarVistazo();
+      else if (carta.comodin === "reloj") this.usarReloj();
+      else this.usarBufon();
+      return;
+    }
     carta.volteada = true; this.abiertas.push(i);
     AudioJuego.volteo(); this.pintar();
     if (this.abiertas.length < 2) return;
@@ -1139,7 +1210,7 @@ var Memorama = {
       this.puntos += 50; guardarRecord("memorama", this.puntos);
       AudioJuego.pareja(); this.pintar();
       this.mensaje("¡Pareja encontrada! +50 ⭐");
-      if (this.parejas === this.cartas.length / 2) this.ganarNivel();
+      if (this.parejas === this.totalParejas()) this.ganarNivel();
     } else {
       this.bloqueado = true;
       this.mensaje("No es pareja… ¡recuerda dónde estaban!");
@@ -1165,41 +1236,39 @@ var Memorama = {
     if (this.timer) clearInterval(this.timer);
     AudioJuego.error();
     $("#mem-velo-titulo").textContent = "⏰ ¡Se acabó el tiempo!";
-    $("#mem-velo-texto").textContent = "Encontraste " + this.parejas + " de " + (this.cartas.length / 2) +
+    $("#mem-velo-texto").textContent = "Encontraste " + this.parejas + " de " + this.totalParejas() +
       " parejas. Puntos: " + this.puntos + ". ¡Inténtalo otra vez!";
     $("#mem-siguiente").querySelector("strong").textContent = "Reintentar el nivel " + this.nivel;
     this.nivel = this.nivel - 1; /* «siguiente» reintenta este nivel */
     $("#mem-velo").classList.remove("oculto");
   },
   usarVistazo: function () {
-    if (!this.comodines.vistazo || this.bloqueado) return;
-    this.comodines.vistazo = false; this.bloqueado = true;
+    this.bloqueado = true;
     AudioJuego.volteo();
     this.cartas.forEach(function (c) { if (!c.emparejada) c.volteada = true; });
-    this.pintar(); this.mensaje("👀 ¡Memoriza rápido!");
+    this.pintar(); this.mensaje("👁️ ¡Carta ojo! Memoriza rápido: todas se voltean 2 segundos.");
     var self = this;
     setTimeout(function () {
-      self.cartas.forEach(function (c) {
-        if (!c.emparejada && self.abiertas.indexOf(self.cartas.indexOf(c)) < 0) c.volteada = false;
+      self.cartas.forEach(function (c, i) {
+        if (!c.emparejada && !c.usada && self.abiertas.indexOf(i) < 0) c.volteada = false;
       });
       self.bloqueado = false; self.pintar();
     }, 2000);
   },
   usarReloj: function () {
-    if (!this.comodines.reloj) return;
-    this.comodines.reloj = false; this.segundos += 20;
-    AudioJuego.campana(); this.pintarMarcador(); this.pintarComodines();
-    this.mensaje("⏰ ¡20 segundos extra!");
+    this.segundos += 20;
+    AudioJuego.campana(); this.pintarMarcador();
+    this.mensaje("⏰ ¡Carta reloj! 20 segundos extra.");
   },
   usarBufon: function () {
-    if (!this.comodines.bufon || this.bloqueado) return;
-    this.comodines.bufon = false;
-    var libres = this.cartas.filter(function (c) { return !c.emparejada; });
+    /* Solo se mezclan los símbolos de las parejas que faltan; las
+       cartas comodín (usadas o no) se quedan en su sitio. */
+    var libres = this.cartas.filter(function (c) { return c.tipo === "pareja" && !c.emparejada; });
     var simbolos = barajar(libres.map(function (c) { return c.simbolo; }));
     libres.forEach(function (c, i) { c.simbolo = simbolos[i]; c.volteada = false; });
     this.abiertas = [];
     AudioJuego.volteo(); this.pintar();
-    this.mensaje("🃏 El bufón mezcló las cartas que faltan.");
+    this.mensaje("🃏 ¡Carta bufón! Mezcló las cartas que faltan.");
   }
 };
 
@@ -1233,7 +1302,7 @@ var Personaje = {
     this.intentosRestantes = 6; this.terminado = false;
     $("#per-cortina").classList.remove("abierta");
     $("#per-historial").innerHTML = "";
-    $("#per-mensaje").textContent = "Elige los rasgos y toca «¡Ese es!»";
+    $("#per-mensaje").textContent = "Elige ojos, nariz, boca y sombrero. Cada intento dice cuántos rasgos coinciden, no cuáles.";
     $("#per-adivinar").textContent = "¡Ese es! ➜";
     this.pintar();
   },
@@ -1250,22 +1319,22 @@ var Personaje = {
   },
   adivinar: function () {
     if (this.terminado) { this.nuevo(); return; }
+    /* Pista del original (Purble Shop): solo CUÁNTOS rasgos coinciden,
+       nunca cuáles. El historial guarda cada intento con su número. */
     var aciertos = coincidenciasPersonaje(this.secreto, this.intento);
-    var titulosRasgo = { ojos: "ojos", nariz: "nariz", boca: "boca", sombrero: "sombrero" };
-    var rasgosBien = Object.keys(RASGOS).filter(function (r) {
-      return Personaje.secreto[r] === Personaje.intento[r];
-    }).map(function (r) { return titulosRasgo[r]; });
     this.intentosRestantes--;
+    var numeroIntento = 6 - this.intentosRestantes;
     var fila = document.createElement("div");
     fila.className = "intento";
     var puntos = "";
     for (var i = 0; i < 4; i++) puntos += i < aciertos ? "🟢" : "⚪";
     fila.innerHTML = '<span class="intento-cara">' + personajeSVG(this.intento) + "</span>" +
-      "<span>" + (aciertos === 4 ? "¡Es ese personaje!" : aciertos + " de 4 rasgos coinciden") + "</span>" +
+      "<span>Intento " + numeroIntento + ": " +
+      (aciertos === 4 ? "¡es ese personaje!" : aciertos + " de 4 coinciden") + "</span>" +
       '<span class="intento-puntos">' + puntos + "</span>";
     var historial = $("#per-historial");
     historial.insertBefore(fila, historial.firstChild);
-    while (historial.children.length > 3) historial.removeChild(historial.lastChild);
+    while (historial.children.length > 6) historial.removeChild(historial.lastChild);
     if (aciertos === 4) {
       var ganados = 100 + this.intentosRestantes * 40;
       this.puntos += ganados; guardarRecord("personaje", this.puntos);
@@ -1281,9 +1350,9 @@ var Personaje = {
       $("#per-adivinar").textContent = "Otro personaje ➜";
       AudioJuego.error();
     } else {
-      $("#per-mensaje").textContent = aciertos === 0
-        ? "Ningún rasgo coincide. ¡Cambia todo!"
-        : "Ya coinciden: " + rasgosBien.join(", ") + ". Te quedan " + this.intentosRestantes + " intentos.";
+      $("#per-mensaje").textContent = "Coinciden " + aciertos + " de 4 rasgos… " +
+        "pero no te digo cuáles. Te quedan " + this.intentosRestantes +
+        (this.intentosRestantes === 1 ? " intento." : " intentos.");
       AudioJuego.toque();
     }
     this.pintar();
@@ -1296,7 +1365,8 @@ function iniciarJuego() {
   $("#pas-eli-foto").src = window.ELI_RETRATO || "";
   if (window.ESCENA_PASTELERIA) $("#pantalla-pasteleria").style.backgroundImage = "url(" + window.ESCENA_PASTELERIA + ")";
   $("#pas-fer-foto").src = window.FER_RETRATO || "";
-  $("#pas-liam-foto").src = window.LIAM_PASTELERO || "";
+  $("#pas-liam-foto").src = window.LIAM_CAMINA || "";
+  if (window.LOGO_FER_Y_ELI) $("#pas-reglas-arte").src = window.LOGO_FER_Y_ELI;
   if (cargarGuardado().silenciado && !AudioJuego.estaSilenciado()) AudioJuego.alternarSilencio();
   Pasteleria.construir(); Memorama.construir(); Personaje.construir();
   pintarRecords(); ajustarEscala(); pintarSonido();
