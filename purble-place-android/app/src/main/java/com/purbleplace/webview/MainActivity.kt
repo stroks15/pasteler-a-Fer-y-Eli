@@ -56,11 +56,24 @@ class MainActivity : AppCompatActivity() {
         }
 
         configureWebView()
+        fillWideScreen()
         configureBackButton()
         hideSystemBars()
 
         if (savedInstanceState == null || webView.restoreState(savedInstanceState) == null) {
             webView.loadUrl(GAME_URL)
+        }
+    }
+
+    // El juego es 16:9. En pantallas mas anchas se estira a lo ancho para tapar las franjas
+    // laterales. Android ajusta los toques a la misma escala.
+    private fun fillWideScreen() {
+        webView.addOnLayoutChangeListener { view, left, top, right, bottom, _, _, _, _ ->
+            val width = right - left
+            val height = bottom - top
+            if (height > 0) {
+                view.scaleX = maxOf(1f, width.toFloat() / height / GAME_ASPECT)
+            }
         }
     }
 
@@ -182,6 +195,7 @@ class MainActivity : AppCompatActivity() {
         const val GAME_URL = "https://www.madkidgames.com/full/purble-place"
         const val SITE = "madkidgames.com"
         const val BLOCK_ADS = true
+        const val GAME_ASPECT = 16f / 9f
         val AD_HOSTS = listOf(
             "doubleclick.net",
             "googlesyndication.com",
